@@ -89,6 +89,14 @@ jobs:
           uv run python ../scripts/audit_osm_road_condition_tag_coverage.py \
             --output /tmp/osm_road_condition_tag_coverage.json
 
+      - name: Lint and audit Savar N5 RHD chainage crosswalk
+        working-directory: backend
+        run: |
+          uv run ruff check ../scripts/audit_savar_n5_chainage_crosswalk.py ../scripts/tests/test_savar_n5_chainage_crosswalk.py
+          uv run ruff format --check ../scripts/audit_savar_n5_chainage_crosswalk.py ../scripts/tests/test_savar_n5_chainage_crosswalk.py
+          uv run pytest ../scripts/tests/test_savar_n5_chainage_crosswalk.py -q
+          uv run python ../scripts/audit_savar_n5_chainage_crosswalk.py
+
       - name: Smoke test the running HTTP API and committed study data
         working-directory: backend
         run: |

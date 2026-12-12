@@ -80,3 +80,8 @@ A confirmed facility-to-OSM match must cite two evidence sources issued by **dif
 - Part 3 lists Sterling Hospitals Bhyali Vadodra, behind Waves Club, Bhayli, Vadodara 391410 (record 45155; 45156 is a duplicate row).
 - These records materially strengthen facility identity/address evidence. The national publication may reproduce state-submitted records; duplicate rows are not independent corroboration. Neither record includes coordinates, so both OSM point matches remain pending.
 - The secondary ABDM HFR ID/NIN lead for Bhayli PHC remains unverified against the primary HFR portal. No current operating status, staffing, emergency availability, public access or capacity is inferred.
+
+
+### Savar N5 chainage cross-check — 12 December 2026
+
+The official RHD N5 linear-reference-point page lists LRP 014e (foot over bridge) at chainage 14.195 km and coordinates 23.8499441 N, 90.2582222 E. This is approximately 53.43 m from the project's nearest mapped N5 road reference for the 6 October 2023 media-reported waterlogging landmark. The cited RHD 2025-26 IRI maintenance row covers chainage 17.00–22.34 km, which begins 2.805 km after that nearest LRP. Therefore the IRI 3.89 value is **not spatially matched to the reported event road proxy** and must not be attributed to it. The new reproducible audit preserves this mismatch and its uncertainty in `data/processed/savar_n5_chainage_crosswalk/`. The event coordinate remains a landmark-derived proxy, not event GPS; LRP 014e is a reference marker, not a surveyed event location. A carriageway- and survey-aligned road-section geometry is still required before any IRI attribution.
