@@ -39,9 +39,6 @@ def test_crosswalk_rejects_mixed_event_proxy_coordinates():
 
 
 def test_crosswalk_rejects_wrong_issuing_authority():
-    import csv
-    from audit_savar_n5_chainage_crosswalk import INPUT
-
     with INPUT.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     rows[0]["source_authority"] = "Unknown"
