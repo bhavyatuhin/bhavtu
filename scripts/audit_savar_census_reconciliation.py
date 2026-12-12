@@ -77,8 +77,7 @@ def reconcile(
         ) != integer(c01, "population_hijra"):
             errors.append("C01 versus Yearbook population difference must equal C01 hijra count")
         if (
-            integer(yearbook, "households_total")
-            - integer(c01, "households_total_excl_floating")
+            integer(yearbook, "households_total") - integer(c01, "households_total_excl_floating")
             != 75
         ):
             errors.append("expected the documented 75-household source discrepancy")
