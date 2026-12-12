@@ -28,6 +28,7 @@ export function buildIncidentDecisionRecord(input: {
   watchThresholdCm: number;
   warningThresholdCm: number;
   alertState: AlertState;
+  inputQualityState: "no_samples" | "fresh" | "stale" | "corrupt" | "feed_unavailable" | "invalid_thresholds";
   operatorAcknowledged: boolean;
   scenarioAssumptionReviewed: boolean;
   scenarioResult: NetworkScenarioResult | null;
@@ -45,6 +46,7 @@ export function buildIncidentDecisionRecord(input: {
       warning: input.warningThresholdCm,
     },
     alert_state: input.alertState,
+    input_quality_state: input.inputQualityState,
     operator_acknowledged: input.operatorAcknowledged,
     scenario_assumption_reviewed: input.scenarioAssumptionReviewed,
     network_scenario: input.scenarioResult
@@ -217,6 +219,17 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
       watchThresholdCm: watchThreshold,
       warningThresholdCm: warningThreshold,
       alertState,
+      inputQualityState: !sensorAvailable
+        ? "feed_unavailable"
+        : staleInput
+          ? "stale"
+          : corruptInput
+            ? "corrupt"
+            : !thresholdsValid
+              ? "invalid_thresholds"
+              : samples.length === 0
+                ? "no_samples"
+                : "fresh",
       operatorAcknowledged: reviewed,
       scenarioAssumptionReviewed: scenarioAssumptionReviewed,
       scenarioResult: serverResult,
