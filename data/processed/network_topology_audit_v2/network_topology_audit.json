@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "audit_version": "road-network-topology-v2",
-  "generated_utc": "2026-12-12T16:18:26.684056+00:00",
+  "generated_utc": "2026-12-12T16:19:03.151573+00:00",
   "near_miss_threshold_m": 15.0,
   "studies": {
     "savar": {
@@ -918,7 +918,7 @@
       },
       "population_access_context": {
         "source_analysis_revision": 6,
-        "generated_utc": "2026-12-11T13:35:19.089979+00:00",
+        "generated_utc": "2026-12-12T16:18:18.325164+00:00",
         "population_year": 2025,
         "population_source": "WorldPop Global2 R2025A constrained population, 100 m",
         "population_cell_count": 1737,
@@ -948,7 +948,7 @@
       "population_access_source": "data/processed/savar/engineering/population_weighted_access_v2/population_access_metrics.json",
       "population_access_source_status": "configured",
       "population_access_analysis_revision": 6,
-      "population_access_metrics_sha256": "68c65d523ea1508b63e87c5e655369477103afc655640c47991e8f5e55d310ef",
+      "population_access_metrics_sha256": "ff4c29f280e274f49a3a33da3dceee9241be9824f68c07cb7b7dbbb6b6d6cd80",
       "near_miss_endpoint_candidates": {
         "threshold_m": 15.0,
         "candidate_pair_count": 2,
