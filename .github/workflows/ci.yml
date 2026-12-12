@@ -74,8 +74,8 @@ jobs:
       - name: Lint and audit remote census intake provenance
         working-directory: backend
         run: |
-          uv run ruff check ../scripts/audit_census_intake.py ../scripts/tests/test_census_intake.py ../scripts/audit_savar_census_reconciliation.py ../scripts/tests/test_savar_census_reconciliation.py
-          uv run ruff format --check ../scripts/audit_census_intake.py ../scripts/tests/test_census_intake.py ../scripts/audit_savar_census_reconciliation.py ../scripts/tests/test_savar_census_reconciliation.py
+          uv run ruff check ../scripts/audit_census_intake.py ../scripts/tests/test_census_intake.py ../scripts/audit_savar_census_reconciliation.py ../scripts/tests/test_savar_census_reconciliation.py ../scripts/audit_osm_road_condition_tag_coverage.py ../scripts/tests/test_osm_road_condition_tag_coverage.py
+          uv run ruff format --check ../scripts/audit_census_intake.py ../scripts/tests/test_census_intake.py ../scripts/audit_savar_census_reconciliation.py ../scripts/tests/test_savar_census_reconciliation.py ../scripts/audit_osm_road_condition_tag_coverage.py ../scripts/tests/test_osm_road_condition_tag_coverage.py
           uv run python ../scripts/audit_census_intake.py \
             --savar-csv ../data/validation/savar_bbs_2022_union_census_u01_mirror.csv \
             --bhayli-secondary-csv ../data/validation/bhayli_census_2011_ward_secondary_lead.csv \
@@ -86,6 +86,8 @@ jobs:
             --u01-csv ../data/validation/savar_bbs_2022_union_census_u01_mirror.csv \
             --yearbook-csv ../data/validation/savar_bbs_yearbook_2024_paurashava_crosscheck.csv \
             --output /tmp/savar_census_reconciliation.json
+          uv run python ../scripts/audit_osm_road_condition_tag_coverage.py \
+            --output /tmp/osm_road_condition_tag_coverage.json
 
       - name: Smoke test the running HTTP API and committed study data
         working-directory: backend
