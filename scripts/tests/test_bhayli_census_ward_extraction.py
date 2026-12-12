@@ -58,8 +58,6 @@ def test_preserves_multiple_matches_for_fail_closed_caller():
 
 
 def test_header_detection_uses_official_pca_field_names_not_nearest_data_row():
-    from extract_bhayli_census_ward_row import find_header_row
-
     header = (
         "State", "District", "Subdistt", "Town/Village", "Ward", "Level",
         "Name", "TRU", "No_HH", "TOT_P", "TOT_M", "TOT_F",
@@ -69,7 +67,7 @@ def test_header_detection_uses_official_pca_field_names_not_nearest_data_row():
         "Urban", 1929, 8750, 4553, 4197,
     )
     sheet = FakeSheet([header, data, data])
-    assert find_header_row(sheet, 2) == 1
+    assert EXTRACTOR.find_header_row(sheet, 2) == 1
 
 
 def test_header_detection_fails_closed_without_unique_pca_header():
@@ -85,11 +83,9 @@ def test_header_detection_fails_closed_without_unique_pca_header():
 
 
 def test_population_extraction_uses_exact_official_headers_and_checks_sex_totals():
-    from extract_bhayli_census_ward_row import extract_population_values
-
     headers = ["No_HH", "TOT_P", "TOT_M", "TOT_F"]
     row = [1929, 8750, 4553, 4197]
-    assert extract_population_values(headers, row) == {
+    assert EXTRACTOR.extract_population_values(headers, row) == {
         "households_total": 1929,
         "population_total": 8750,
         "population_male": 4553,
@@ -101,7 +97,7 @@ def test_population_extraction_rejects_inconsistent_sex_totals():
     from extract_bhayli_census_ward_row import extract_population_values
 
     try:
-        extract_population_values(
+        EXTRACTOR.extract_population_values(
             ["No_HH", "TOT_P", "TOT_M", "TOT_F"],
             [1929, 8750, 4553, 4196],
         )
