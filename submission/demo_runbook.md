@@ -23,9 +23,8 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 2. In the water-level input control, set the test value to 50 cm.
 3. Select **Add synthetic sample** three times. The state should move from UNKNOWN to WARNING under the illustrative 30 cm watch / 45 cm warning thresholds.
 4. Select **Acknowledge advisory**, then **Confirm scenario assumption**. Explain that this is remote human review of a fixed hypothetical closure, not a site inspection or road-status confirmation.
-5. Select **Run Savar N5 server scenario**. Wait for the FastAPI recomputation. The same scenario should produce facility routes, exact removed OSM segment identities and population-weighted healthcare-access impact.
-6. Select **Simulate stale reading** or **Simulate feed outage**. The state must return to UNKNOWN, and any prior scenario result/map overlay must be invalidated. Add a fresh sample to restore the test alert state before continuing.
-7. State explicitly that readings and thresholds are synthetic/uncalibrated; the selected closure is not inferred from them; and no live sensor, site inspection, road closure or public warning is connected.
+5. Select **Simulate stale reading** or **Simulate feed outage**. The state must return to UNKNOWN, and any prior scenario result/map overlay must be invalidated. Add a fresh sample to restore the test alert state before continuing.
+6. State explicitly that readings and thresholds are synthetic/uncalibrated; the selected closure is not inferred from them; and no live sensor, site inspection, road closure or public warning is connected.
 
 ## 3. Demonstrate browser-side network recomputation
 
