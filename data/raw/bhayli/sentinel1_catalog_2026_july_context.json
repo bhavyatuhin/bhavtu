@@ -1,0 +1,131 @@
+{
+  "study_id": "bhayli",
+  "catalogue_provider": "NASA Alaska Satellite Facility DAAC",
+  "catalogue_endpoint": "https://api.daac.asf.alaska.edu/services/search/param",
+  "retrieved_utc": "2026-12-12T15:11:08.498592+00:00",
+  "dataset": "Sentinel-1",
+  "beam_mode_filter": "IW",
+  "processing_level_filter": "GRD_HD,GRD_MD,GRD_MS,GRD_FD",
+  "boundary": {
+    "source_boundary": "data/boundaries/bhayli_study_area.geojson",
+    "source_boundary_sha256": "d533900afa1cd6feef7aa709d7efdfd7092ea44914b8c1f6fab60cbade1f94fd",
+    "source_geometry_type": "Polygon",
+    "source_vertex_count": 513,
+    "query_vertex_count": 129,
+    "simplification_tolerance_degrees": 1e-05,
+    "query_geometry_sha256": "514bfd4576362a8760c0bbb7bd54b4ab8c2527a1edc2170ba461b0678f48326d"
+  },
+  "report_contexts": {
+    "bhayli_evacuation_report": {
+      "source_url": "https://timesofindia.indiatimes.com/city/vadodara/rain-takes-a-breather-in-vadodara/articleshow/132613921.cms",
+      "publication_date": "2026-07-25",
+      "reported_action_date": "2026-07-24",
+      "interpretation": "Article says VMC evacuated 24 people from waterlogged areas in Bhayli on Friday; no street coordinates, measured depth or road closure are supplied."
+    },
+    "bhayli_pump_deployment_report": {
+      "source_url": "https://timesofindia.indiatimes.com/city/vadodara/rain-returns-emergency-response-mitigates-pain/articleshow/132776382.cms",
+      "publication_date": "2026-08-01",
+      "reported_action_date": "2026-07-31",
+      "interpretation": "Article says VMC deployed pumps in Bhayli and Bil where stormwater drainage was incomplete; no pump coordinates or road passability observations are supplied."
+    }
+  },
+  "search_window_utc": {
+    "start": "2026-07-17T00:00:00Z",
+    "end": "2026-08-08T23:59:59Z"
+  },
+  "search_result": {
+    "http_status": 200,
+    "request_parameters": {
+      "dataset": "SENTINEL-1",
+      "beamMode": "IW",
+      "processingLevel": "GRD_HD,GRD_MD,GRD_MS,GRD_FD",
+      "start": "2026-07-17T00:00:00Z",
+      "end": "2026-08-08T23:59:59Z",
+      "output": "geojson",
+      "maxResults": 500
+    },
+    "records": [
+      {
+        "scene_name": "S1D_IW_GRDH_1SDV_20260801T010146_20260801T010211_003925_0071AB_642E",
+        "file_name": "S1D_IW_GRDH_1SDV_20260801T010146_20260801T010211_003925_0071AB_642E.zip",
+        "start_time_utc": "2026-08-01T01:01:46Z",
+        "start_date_india": "2026-08-01",
+        "stop_time_utc": "2026-08-01T01:02:11Z",
+        "platform": "Sentinel-1D",
+        "beam_mode": "IW",
+        "processing_level": "GRD_HD",
+        "polarization": "VV+VH",
+        "flight_direction": "DESCENDING",
+        "path_number": 34,
+        "frame_number": 520,
+        "bytes": 1038834830,
+        "md5sum": "283a9ee2d8ad07ee9b331ed4088cc697",
+        "download_url": "https://datapool.asf.alaska.edu/GRD_HD/SD/S1D_IW_GRDH_1SDV_20260801T010146_20260801T010211_003925_0071AB_642E.zip"
+      },
+      {
+        "scene_name": "S1D_IW_GRDH_1SDV_20260801T010121_20260801T010146_003925_0071AB_E69D",
+        "file_name": "S1D_IW_GRDH_1SDV_20260801T010121_20260801T010146_003925_0071AB_E69D.zip",
+        "start_time_utc": "2026-08-01T01:01:21Z",
+        "start_date_india": "2026-08-01",
+        "stop_time_utc": "2026-08-01T01:01:46Z",
+        "platform": "Sentinel-1D",
+        "beam_mode": "IW",
+        "processing_level": "GRD_HD",
+        "polarization": "VV+VH",
+        "flight_direction": "DESCENDING",
+        "path_number": 34,
+        "frame_number": 515,
+        "bytes": 1059434516,
+        "md5sum": "143c5eb181028328616dc62e6938d233",
+        "download_url": "https://datapool.asf.alaska.edu/GRD_HD/SD/S1D_IW_GRDH_1SDV_20260801T010121_20260801T010146_003925_0071AB_E69D.zip"
+      },
+      {
+        "scene_name": "S1D_IW_GRDH_1SDV_20260720T010145_20260720T010210_003750_006BA0_D28F",
+        "file_name": "S1D_IW_GRDH_1SDV_20260720T010145_20260720T010210_003750_006BA0_D28F.zip",
+        "start_time_utc": "2026-07-20T01:01:45Z",
+        "start_date_india": "2026-07-20",
+        "stop_time_utc": "2026-07-20T01:02:10Z",
+        "platform": "Sentinel-1D",
+        "beam_mode": "IW",
+        "processing_level": "GRD_HD",
+        "polarization": "VV+VH",
+        "flight_direction": "DESCENDING",
+        "path_number": 34,
+        "frame_number": 520,
+        "bytes": 1024727319,
+        "md5sum": "27bfd66519dba39fe2a9c1ce9762a773",
+        "download_url": "https://datapool.asf.alaska.edu/GRD_HD/SD/S1D_IW_GRDH_1SDV_20260720T010145_20260720T010210_003750_006BA0_D28F.zip"
+      },
+      {
+        "scene_name": "S1D_IW_GRDH_1SDV_20260720T010120_20260720T010145_003750_006BA0_7056",
+        "file_name": "S1D_IW_GRDH_1SDV_20260720T010120_20260720T010145_003750_006BA0_7056.zip",
+        "start_time_utc": "2026-07-20T01:01:20Z",
+        "start_date_india": "2026-07-20",
+        "stop_time_utc": "2026-07-20T01:01:45Z",
+        "platform": "Sentinel-1D",
+        "beam_mode": "IW",
+        "processing_level": "GRD_HD",
+        "polarization": "VV+VH",
+        "flight_direction": "DESCENDING",
+        "path_number": 34,
+        "frame_number": 515,
+        "bytes": 1017126429,
+        "md5sum": "4d27352d09a8f3ae3d129df0040b4fff",
+        "download_url": "https://datapool.asf.alaska.edu/GRD_HD/SD/S1D_IW_GRDH_1SDV_20260720T010120_20260720T010145_003750_006BA0_7056.zip"
+      }
+    ]
+  },
+  "reported_action_date_acquisition_counts_india": {
+    "2026-07-24": 0,
+    "2026-07-31": 0
+  },
+  "unique_scene_count": 4,
+  "status": "catalogue_inventory_only_no_imagery_downloaded_or_classified",
+  "limitations": [
+    "The reports identify area-level municipal actions, not exact flooded road segments or event polygons.",
+    "A scene footprint intersecting the study area does not establish water detection.",
+    "No imagery is downloaded, calibrated, terrain-corrected or classified by this script.",
+    "No road depth, velocity, closure or passability is inferred from catalogue metadata.",
+    "A satellite non-detection is not proof that a road was dry; urban SAR omission and overpass timing remain important."
+  ]
+}
