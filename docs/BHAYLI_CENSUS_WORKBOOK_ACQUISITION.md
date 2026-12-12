@@ -64,3 +64,15 @@ The Vadodara District Administration's official document page links directly to 
 - ORGI also lists a 2011 Gujarat administrative-division map (catalog 1377), authored by the Map Division. This is a state administrative map lead, not a ward-26 boundary layer.
 
 The official district page confirms the direct handbook resource, but the PDF endpoint returned an access error during remote retrieval. The document has therefore **not** been downloaded or visually inspected, and no ward map plate has been digitised. This improves the source trail but does not close the spatial gate. The required output remains an exact Ward 0026 outline with georeferencing control points and residual-error report, or an ORGI/municipal vector with an explicit census geocode and boundary vintage.
+
+
+## Official Vadodara district handbook link re-check — 13 December 2026
+
+The Vadodara District Administration's official document page links to the Census of India 2011 Vadodara District Census Handbook Part XII-A PDF:
+
+- District administration page: https://vadodara.nic.in/document/census-2011-handbook-vadodara/
+- Linked ORGI PDF: https://censusindia.gov.in/2011census/dchb/DCHB_A/24/2419_PART_A_DCHB_VADODARA.pdf
+- ORGI Digital Library record: catalog 398, DH_2011_2419_PART_A_DCHB_VADODARA.
+- ORGI PCA TV catalog 6677 independently identifies Bhayli (OG) Ward 0026, town code 802596, Rural MDDS 519925; the PCA C.D. Block catalog 41164 also lists the same ward code.
+
+The district administration page confirms the official download link, but the PDF endpoint returned an access error in remote retrieval. The PDF has not been downloaded or visually inspected, and no ward map plate has been digitised. This strengthens the source trail but does not close the spatial gate. The required output remains the exact Ward 0026 outline with documented georeferencing control points and residual error, or an authoritative vector with explicit census geocode and boundary vintage.
