@@ -67,3 +67,14 @@ Before running the comparison:
 ## Current acquisition status
 
 As of 11 December 2026, the BBS official tables and Census India PCA workbook are identified, but neither the official local census extract nor a compatible administrative boundary layer has been archived and spatially matched in this repository. No new census population values or local population validation results are claimed by this protocol.
+
+
+## Remote intake update — 12 December 2026
+
+A partial Savar Census 2022 intake is now staged in `data/validation/savar_bbs_2022_union_census_u01_mirror.csv`. It contains 12 union-level U01 rows transcribed from the Wikimedia Commons structured mirror of the Dhaka Division table, with BBS geocodes, household totals, sex totals and age bands. These 12 rows sum to 1,914,920 people and 627,632 households. This is **not** the full Savar Upazila total: Savar Paurashava/ward records are not represented in the 12-row extract, and no administrative polygon crosswalk has been completed. The official BBS portal lists the Union Statistics and Urban Area Report publications, but the original BBS table file is not yet archived locally.
+
+For Bhayli, the official ORGI catalog confirms Ward 26 and its exact code. A separate secondary transcription lead reports 8,750 residents and 1,929 households; it is isolated in `data/validation/bhayli_census_2011_ward_secondary_lead.csv` and is **not accepted** as the official PCA workbook extraction. The official crosswalk's population fields remain blank until the ORGI workbook is downloaded and reconciled.
+
+The new `scripts/audit_census_intake.py` checks the Savar mirror arithmetic/provenance, prevents duplicate geocodes, keeps the Bhayli secondary lead separate, and rejects numeric values in the primary Bhayli crosswalk while its official workbook is unacquired. It does not spatially match the project circles or generate a census-to-WorldPop comparison.
+
+See `docs/REMOTE_VALIDATION_DATA_INTEGRATION_20261212.md` for the complete remote acquisition status and road/hazard/facility validation registers.
