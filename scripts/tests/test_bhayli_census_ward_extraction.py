@@ -59,12 +59,32 @@ def test_preserves_multiple_matches_for_fail_closed_caller():
 
 def test_header_detection_uses_official_pca_field_names_not_nearest_data_row():
     header = (
-        "State", "District", "Subdistt", "Town/Village", "Ward", "Level",
-        "Name", "TRU", "No_HH", "TOT_P", "TOT_M", "TOT_F",
+        "State",
+        "District",
+        "Subdistt",
+        "Town/Village",
+        "Ward",
+        "Level",
+        "Name",
+        "TRU",
+        "No_HH",
+        "TOT_P",
+        "TOT_M",
+        "TOT_F",
     )
     data = (
-        "24", "486", "03898", "802596", "0026", "WARD", "Bhayli (OG)",
-        "Urban", 1929, 8750, 4553, 4197,
+        "24",
+        "486",
+        "03898",
+        "802596",
+        "0026",
+        "WARD",
+        "Bhayli (OG)",
+        "Urban",
+        1929,
+        8750,
+        4553,
+        4197,
     )
     sheet = FakeSheet([header, data, data])
     assert EXTRACTOR.find_header_row(sheet, 2) == 1
