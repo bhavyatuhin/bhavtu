@@ -1,6 +1,6 @@
 # Independent evidence validation audit
 
-Generated: 2026-12-12T14:49:35.259911+00:00
+Generated: 2026-12-12T14:49:58.267040+00:00
 
 **Status:** limited_independent_evidence; no local satellite flood classification.
 
@@ -56,6 +56,8 @@ Generated: 2026-12-12T14:49:35.259911+00:00
 | Sterling Hospitals official Bhayli facility listing | operator_published_address_and_listing_reviewed | First-party operator cross-check of the named Bhayli site and address against NABH and HWBF documentary records. It supports facility identity/address but does not geocode the OSM node. |
 | Bhayli Primary Health Centre — secondary transcription of ABDM HFR and legacy MoHFW directory | secondary_lead_not_verified_against_primary_registry | Search key and address lead for a direct primary-registry retrieval and reconciliation with the generic OSM Primary Health Centre node 7866013236. Do not treat this secondary transcription as a verified registry extract. |
 | Ministry of Health and Family Welfare — Gujarat clinical-establishment register publication (October 2026 dataset) | official_national_publication_entries_reviewed | Official central-government publication corroborating named facilities and locality/address. Reconcile these records with NHM, NABH, HWBF, operator records and OSM candidates; do not treat duplicate rows within the same publication as independent sources. |
+| CRP Bangladesh — Savar head-office contact and location page | official_operator_page_and_map_link_verified | Remote location evidence for the CRP Savar candidate; map point is approximately 41.5 m from OSM node 621454326. |
+| WHO South-East Asia Digital Online Database of Public Health Institutions — CRP Savar | official_institution_record_verified | Independent institutional-name and address corroboration for the CRP Savar location candidate. |
 
 ## Limitations
 
