@@ -39,7 +39,7 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 
 1. Complete the synthetic advisory and remote scenario-assumption review steps above.
 2. Select **Run Savar N5 server scenario**. Wait for the backend response. The panel should show graph diagnostics, the fixed closure assumption, exact removed segment IDs, origin snap basis, both facility-route directions and population-weighted access impacts.
-3. Confirm that the result identifies the same closure graph for facility routes and population impacts. Show modelled population total, baseline and disrupted reachable population, newly unreachable population, longer-route population and weighted network distances. Keep the WorldPop source/year and limitations visible.
+3. Confirm the UI displays **Closure identity: MATCH**. In the downloaded decision record, verify `population_closure_identity_matches` is `true`; this is the guard that facility routes and population impacts use the exact same removed OSM segment keys. Show modelled population total, baseline and disrupted reachable population, newly unreachable population, longer-route population and weighted network distances. Keep the WorldPop source/year and limitations visible.
 4. The Savar reference scenario is a hypothetical removal of one 111.08 m one-way OSM segment. Its existing facility-route reference result is 95 mapped healthcare features reachable, 30 routes longer and a 322.77 m median detour among affected routes. Population-impact values must be read from the current backend response; do not reuse a separate browser-side closure result or describe the removal as an observed event.
 5. Show the returned route geometry on the shared map, then search the facility matrix. Use **Download facility impact CSV**, **Download full server JSON** and **Download incident decision record**. The decision record should include synthetic provenance, remote review state, exact scenario outputs and limitations.
 6. If demonstrating Bhayli instead, use **Run Bhayli ford server scenario** and report only values returned by that response. The mapped ford is a hypothetical scenario assumption, not proof of a flooded crossing.
@@ -71,7 +71,7 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 - [ ] Browser-side road selection visibly recalculates route/facility impacts.
 - [ ] Facility matrix search/filter works.
 - [ ] Server-side Savar or Bhayli scenario returns a fresh response.
-- [ ] Facility-route and population-impact metrics refer to the same backend closure graph.
+- [ ] UI displays **Closure identity: MATCH**, and the decision record contains `population_closure_identity_matches: true`.
 - [ ] Exact removed OSM segment identities and route geometry are visible.
 - [ ] Shared map shows backend-computed baseline/alternative routes.
 - [ ] JSON and CSV exports download and open.
