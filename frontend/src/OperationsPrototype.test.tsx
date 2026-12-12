@@ -202,6 +202,8 @@ describe("OperationsPrototype", () => {
     expect(screen.getByText(/30 longer routes/)).toBeInTheDocument();
     expect(screen.getByText(/100 newly unreachable/)).toBeInTheDocument();
     expect(screen.getByText(/same closure graph/)).toBeInTheDocument();
+    expect(screen.getByText(/384957857:123:456:0/)).toBeInTheDocument();
+    expect(screen.getByText(/Modelled population total: 1,000/)).toBeInTheDocument();
     expect(screen.getByText(/Hypothetical road closure only/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Download full server JSON" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Download facility impact CSV" })).toBeInTheDocument();
