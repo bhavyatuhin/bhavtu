@@ -1,8 +1,16 @@
 from __future__ import annotations
 
+import importlib.util
+from pathlib import Path
+
 import pytest
 
-from scripts.extract_bhayli_census_ward_row import find_bhayli_ward_rows
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "extract_bhayli_census_ward_row.py"
+SPEC = importlib.util.spec_from_file_location("bhayli_census_extractor", SCRIPT_PATH)
+assert SPEC is not None and SPEC.loader is not None
+EXTRACTOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(EXTRACTOR)
+find_bhayli_ward_rows = EXTRACTOR.find_bhayli_ward_rows
 
 
 class FakeSheet:
