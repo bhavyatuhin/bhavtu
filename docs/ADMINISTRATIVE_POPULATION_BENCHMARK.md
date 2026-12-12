@@ -78,3 +78,28 @@ For Bhayli, the official ORGI catalog confirms Ward 26 and its exact code. A sep
 The new `scripts/audit_census_intake.py` checks the Savar mirror arithmetic/provenance, prevents duplicate geocodes, keeps the Bhayli secondary lead separate, and rejects numeric values in the primary Bhayli crosswalk while its official workbook is unacquired. It does not spatially match the project circles or generate a census-to-WorldPop comparison.
 
 See `docs/REMOTE_VALIDATION_DATA_INTEGRATION_20261212.md` for the complete remote acquisition status and road/hazard/facility validation registers.
+
+
+### Savar C01/U01/Yearbook reconciliation — 12 December 2026
+
+The U01 age/sex-band intake contains 12 Savar union records totalling 1,914,920 persons. A separate C01 structured mirror contains the same 12 unions at 1,915,092 persons, plus 172 Hijra residents. The **172-person difference is fully explained** by the C01 Hijra category; the U01 age/sex-band values equal the C01 male + female sums.
+
+The C01 hierarchy also closes arithmetically:
+
+- Savar Upazila: **2,311,796**.
+- 12 unions: **1,915,092**.
+- Savar Paurashava: **384,105**.
+- Savar Cantonment: **12,599**.
+- 12 unions + Paurashava + Cantonment = **2,311,796**.
+- The nine C01 Paurashava ward records sum to **384,105 people** and **113,484 households**, matching the Paurashava C01 row.
+
+The official BBS *Bangladesh Statistical Yearbook 2024*, Table 2.06, reports Savar Paurashava population **384,093** (male 198,719 + female 185,374) and **113,559 households**. The 12-person population difference from C01 is explained by C01's 12 Hijra residents. The 75-household difference (Yearbook above C01) is **unresolved** and is retained in `data/validation/savar_bbs_yearbook_2024_paurashava_crosscheck.csv`; it may reflect definition or revision differences, but no explanation is assumed.
+
+Reproducible files:
+
+- `data/validation/savar_bbs_2022_union_census_u01_mirror.csv`
+- `data/validation/savar_bbs_2022_c01_household_population_mirror.csv`
+- `data/validation/savar_bbs_yearbook_2024_paurashava_crosscheck.csv`
+- `scripts/audit_savar_census_reconciliation.py`
+
+C01/U01 are structured mirrors, not the original BBS files. The BBS Yearbook is an official publication. The population hierarchy reconciles, but this is **not yet a project-circle comparison**: the exact 2022 administrative polygons have not been acquired and spatially overlaid with the project-defined Savar circle.
