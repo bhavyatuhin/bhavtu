@@ -28,6 +28,7 @@ SAVAR_CATALOGUE = ROOT / "data/raw/savar/sentinel1_catalog_2023-10.json"
 SAVAR_PAIRS = ROOT / "data/processed/savar/sentinel1_scene_pair_candidates_2023-10.json"
 BHAYLI_CATALOGUE = ROOT / "data/raw/bhayli/sentinel1_catalog_2019_context.json"
 BHAYLI_2026_CATALOGUE = ROOT / "data/raw/bhayli/sentinel1_catalog_2026_july_context.json"
+HAZARD_REGISTER = ROOT / "data/validation/hazard_event_validation_register.csv"
 OUTPUT = ROOT / "data/processed/independent_validation_audit_v1"
 
 
@@ -364,6 +365,41 @@ def validate_bhayli_2026_catalogue(catalogue: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+
+def validate_hazard_event_register(path: Path, catalogue_summary: dict[str, Any]) -> dict[str, Any]:
+    """Ensure the human-readable hazard register reflects the acquired 2026 catalogue."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    expected_ids = {
+        "SAV-N5-2023-10-06",
+        "BHY-TP3-TP4-2019-07",
+        "BHY-WATERLOGGING-2026-07-24",
+        "BHY-PUMP-DEPLOYMENT-2026-07-31",
+    }
+    by_id = {row.get("event_id"): row for row in rows}
+    if len(rows) != len(expected_ids) or set(by_id) != expected_ids:
+        raise ValueError("Hazard event register must contain the four expected unique event records.")
+    if any(None in row for row in rows):
+        raise ValueError("Hazard event register contains a row with inconsistent CSV columns.")
+    for event_id in ("BHY-WATERLOGGING-2026-07-24", "BHY-PUMP-DEPLOYMENT-2026-07-31"):
+        row = by_id[event_id]
+        satellite = row.get("satellite_status", "")
+        if "pending CI execution" in satellite:
+            raise ValueError("Bhayli 2026 hazard register still has a stale pending catalogue status.")
+        if "four ASF Sentinel-1" not in satellite or "no imagery downloaded or classified" not in satellite:
+            raise ValueError("Bhayli 2026 hazard register must reflect four catalogue scenes only.")
+        if "No measured road depth" not in row.get("road_condition_status", ""):
+            raise ValueError("Bhayli 2026 road-condition evidence must remain unmeasured.")
+    if catalogue_summary.get("candidate_pair_count") != 2:
+        raise ValueError("Hazard register cannot be validated without two matched catalogue pairs.")
+    return {
+        "event_record_count": len(rows),
+        "unique_event_ids": sorted(by_id),
+        "bhayli_2026_records_reflect_catalogue": True,
+        "road_passability_not_inferred": True,
+    }
+
+
 def build_audit(root: Path = ROOT) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
     registry_path = root / SOURCE_REGISTRY.relative_to(ROOT)
     savar_event_path = root / SAVAR_EVENT.relative_to(ROOT)
@@ -390,8 +426,15 @@ def build_audit(root: Path = ROOT) -> tuple[dict[str, Any], list[dict[str, Any]]
     ) if bhayli_2026_catalogue_path.exists() else None
     if bhayli_2026 is not None:
         bhayli["sentinel1_2026_july_context"] = bhayli_2026
+    hazard_register_path = root / HAZARD_REGISTER.relative_to(ROOT)
+    hazard_register = validate_hazard_event_register(
+        hazard_register_path, bhayli_2026 or {}
+    )
     source_rows = registry["sources"]
-    inputs = [registry_path, savar_event_path, bhayli_event_path, catalogue_path, pairs_path]
+    inputs = [
+        registry_path, savar_event_path, bhayli_event_path, catalogue_path, pairs_path,
+        hazard_register_path,
+    ]
     if bhayli_catalogue_path.exists():
         inputs.append(bhayli_catalogue_path)
     if bhayli_2026_catalogue_path.exists():
@@ -402,6 +445,7 @@ def build_audit(root: Path = ROOT) -> tuple[dict[str, Any], list[dict[str, Any]]
         "generated_utc": datetime.now(UTC).isoformat(),
         "audit_status": "limited_independent_evidence; no local satellite flood classification",
         "studies": {"savar": savar, "bhayli": bhayli},
+        "hazard_event_register": hazard_register,
         "source_counts": {
             "total": len(source_rows),
             "independent_source_leads": sum(
@@ -442,6 +486,12 @@ def build_audit(root: Path = ROOT) -> tuple[dict[str, Any], list[dict[str, Any]]
                     not bhayli_2026["imagery_downloaded"]
                     and not bhayli_2026["imagery_classified"]
                 )
+            ),
+            "hazard_register_matches_catalogue": (
+                hazard_register["bhayli_2026_records_reflect_catalogue"]
+            ),
+            "hazard_register_does_not_infer_passability": (
+                hazard_register["road_passability_not_inferred"]
             ),
             "study_areas_kept_separate": (
                 savar["study_id"] == "savar" and bhayli["study_id"] == "bhayli"
