@@ -902,6 +902,321 @@
         "WHO institutional listing does not prove current operating status, staffing, emergency availability, public access or capacity.",
         "Does not independently verify the OSM point geometry."
       ]
+    },
+    {
+      "source_id": "bbs_phc_2022_u01_dhaka_mirror",
+      "name": "Bangladesh Population and Housing Census 2022 — U01 Dhaka Division union table (Wikimedia structured mirror)",
+      "provider": "Wikimedia Commons structured-data mirror of BBS Population and Housing Census 2022",
+      "url": "https://commons.wikimedia.org/wiki/Data:Bangladesh_Population_and_Housing_Census_2022/U01_Union_households_and_population_by_age_group/Dhaka_Division.tab",
+      "related_source_urls": [
+        "https://bbs.portal.gov.bd/pages/static-pages/6922e073933eb65569e27220",
+        "https://pcs.icms.gov.bd/"
+      ],
+      "geography": [
+        "Savar",
+        "Dhaka Division",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "census_population",
+        "households",
+        "age_structure",
+        "administrative_aggregates"
+      ],
+      "status": "structured_mirror_rows_transcribed_locally_official_BBS_file_not_archived",
+      "independent_of_current_model": true,
+      "spatial_detail": "12 Savar union rows with BBS geocodes, household totals, total/male/female population and age bands are transcribed to data/validation/savar_bbs_2022_union_census_u01_mirror.csv. The 12 rows sum to 1,914,920 persons and 627,632 households; this is only the sum of listed union records, not a complete Savar Upazila or project-circle total. Savar Paurashava/ward population is not included in this file.",
+      "validation_use": "Administrative context and source-coverage inventory; later compare only after acquiring compatible official 2022 union/ward polygons and matching them to the project boundary.",
+      "limitations": [
+        "This is a Wikimedia Commons structured mirror, not the original BBS workbook/table download; official BBS portal and publication page are separately linked.",
+        "Union-level totals cannot be assigned to the project-defined circle without exact 2022 boundaries and a spatial crosswalk.",
+        "Savar Paurashava/ward data are not represented by the 12 union rows; do not call their sum the full upazila total.",
+        "WorldPop R2025A is a 2025 model while census reference year is 2022; differences are temporal and methodological, not direct raster accuracy."
+      ]
+    },
+    {
+      "source_id": "lged_rsdms_road_condition_savar",
+      "name": "LGED Road and Structure Database Management System — road condition and asset inventory",
+      "provider": "Local Government Engineering Department, Government of Bangladesh",
+      "url": "https://rsdms.lged.gov.bd/home/landingpage",
+      "related_source_urls": [
+        "https://gis.lged.gov.bd/Map/Public/published-map"
+      ],
+      "geography": [
+        "Savar",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "road_condition",
+        "IRI",
+        "CVD",
+        "AADT",
+        "construction_history",
+        "maintenance_history",
+        "bridge_inventory",
+        "culvert_inventory"
+      ],
+      "status": "official_portal_verified_local_savar_extract_not_acquired",
+      "independent_of_current_model": true,
+      "spatial_detail": "Official RSDMS documentation describes road location, condition, CVD, IRI, AADT, construction/maintenance history, bridges and culverts. Public dashboard exposes district/upazila filters and road-list export controls.",
+      "validation_use": "Priority independent road-condition source for LGED-managed rural roads in Savar. Acquire filtered road records with stable road codes, geometry/chainage, survey date, IRI/CVD/AADT, pavement condition and bridge/culvert attributes; match by road code and spatial overlap, not name alone.",
+      "limitations": [
+        "No Savar-filtered extract or geometry was downloaded in this audit.",
+        "RSDMS coverage is LGED-managed rural roads; it does not replace RHD national-road or municipal street inventories.",
+        "Condition indicators are survey-date dependent; retain the observation date and method.",
+        "Portal visibility is not evidence that all attributes are publicly exportable."
+      ]
+    },
+    {
+      "source_id": "rhd_digital_mapping_savar_n5",
+      "name": "Roads and Highways Department digital mapping and road maintenance information",
+      "provider": "Road Transport and Highways Division / Roads and Highways Department, Government of Bangladesh",
+      "url": "https://eservices.rthd.gov.bd/live_rhd_road_distance.php",
+      "related_source_urls": [
+        "https://rhd.gov.bd/RoadDatabase/default.asp",
+        "https://gis.rhd.gov.bd/trafficsurvey/Report"
+      ],
+      "geography": [
+        "Savar",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "national_road_geometry",
+        "road_classification",
+        "road_condition",
+        "maintenance_status",
+        "traffic_survey"
+      ],
+      "status": "official_interactive_sources_verified_local_n5_extract_not_acquired",
+      "independent_of_current_model": true,
+      "spatial_detail": "RHD digital mapping describes national, regional and zilla road coverage with road information including condition/classification/maintenance; legacy RMMS is view-only and explicitly says database information is under review.",
+      "validation_use": "Independent authority source for N5 and any RHD-managed links. Request or export dated road-section geometry, chainage, pavement/condition and maintenance records, then match to OSM ways using route/chainage and geometry.",
+      "limitations": [
+        "No dated Savar/N5 road-condition record or vector export acquired.",
+        "Legacy RMMS warns its information is under review and generally collected annually; it must not be treated as a live road-condition feed.",
+        "Road condition is not flood-time passability; no closure or water-depth inference is allowed.",
+        "RHD and LGED manage different road classes; do not assume their inventories cover the same links."
+      ]
+    },
+    {
+      "source_id": "gujarat_rnb_gujrams_bhayli",
+      "name": "Government of Gujarat Roads and Buildings Department — GujRAMS road and bridge asset management system",
+      "provider": "Roads and Buildings Department, Government of Gujarat",
+      "url": "https://rnbdashboard.com/",
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "road_asset_inventory",
+        "bridge_asset_inventory",
+        "maintenance_management",
+        "road_condition_lead"
+      ],
+      "status": "official_departmental_platform_discovered_no_bhayli_extract_acquired",
+      "independent_of_current_model": true,
+      "spatial_detail": "Department dashboard identifies GujRAMS as a road and bridge asset management application; public landing page is a login dashboard and does not expose a study-area dataset.",
+      "validation_use": "Priority official source lead for state-managed road assets and maintenance. Determine whether the Bhayli links fall under R&B, VMC or VUDA jurisdiction before requesting a section-level condition export.",
+      "limitations": [
+        "No public Bhayli road records, geometry or condition measurements retrieved.",
+        "The dashboard landing page is not a dataset or proof that a given Bhayli road is managed by R&B.",
+        "Do not infer pothole condition, passability or maintenance status from OSM tags or general city reporting."
+      ]
+    },
+    {
+      "source_id": "vmc_gis_infrastructure_bhayli",
+      "name": "Vadodara Municipal Corporation GIS-based urban infrastructure platform",
+      "provider": "Vadodara Municipal Corporation; platform described by NITI for States",
+      "url": "https://frontiertech.niti.gov.in/story/security-on-the-map-how-vadodaras-gis-system-is-reinventing-urban-safety/",
+      "related_source_urls": [
+        "https://vmc.gov.in/"
+      ],
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "municipal_road_inventory",
+        "stormwater_drainage_inventory",
+        "public_utilities",
+        "municipal_asset_gis"
+      ],
+      "status": "municipal_gis_platform_documented_local_export_not_publicly_acquired",
+      "independent_of_current_model": true,
+      "spatial_detail": "NITI for States describes a Vadodara GIS platform integrating road, stormwater-line and public-utility assets; the public article describes city-scale coverage but provides no downloadable feature layer.",
+      "validation_use": "Potential highest-value municipal source for Bhayli streets, drains, stormwater assets and road-condition/maintenance records. Request dated feature-level exports and clarify whether the project circle lies within VMC or VUDA asset jurisdiction.",
+      "limitations": [
+        "No public study-area GIS export, asset IDs, survey dates or road-condition attributes acquired.",
+        "City-wide platform coverage statements do not establish that individual Bhayli streets are included or current.",
+        "Municipal GIS presence is not evidence of a specific drain, culvert or road condition."
+      ]
+    },
+    {
+      "source_id": "toi_bhayli_evacuation_2026_07_24",
+      "name": "Times of India — Bhayli waterlogging evacuation report",
+      "provider": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/vadodara/rain-takes-a-breather-in-vadodara/articleshow/132613921.cms",
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "media_reported_waterlogging",
+        "municipal_evacuation"
+      ],
+      "status": "report_reviewed_area_level_no_road_coordinates",
+      "independent_of_current_model": true,
+      "spatial_detail": "Published 25 July 2026; article says VMC evacuated 24 people from waterlogged areas in Bhayli on Friday 24 July. No exact street, flood polygon, water depth or road closure location is supplied.",
+      "validation_use": "Dated area-level event context for a new Sentinel-1 catalogue search window; not a geocoded flood observation.",
+      "limitations": [
+        "Publication and reported action dates are distinct and retained separately.",
+        "No exact road or coordinate is identified.",
+        "Evacuation does not prove any specific road segment was flooded or impassable.",
+        "Media report is not an official incident log or measured water-depth record."
+      ]
+    },
+    {
+      "source_id": "toi_bhayli_pump_deployment_2026_07_31",
+      "name": "Times of India — VMC pump deployment in Bhayli and Bil",
+      "provider": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/vadodara/rain-returns-emergency-response-mitigates-pain/articleshow/132776382.cms",
+      "geography": [
+        "Bhayli",
+        "Bil",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "media_reported_municipal_response",
+        "pump_deployment_context"
+      ],
+      "status": "report_reviewed_area_level_no_asset_coordinates",
+      "independent_of_current_model": true,
+      "spatial_detail": "Published 1 August 2026; article says VMC deployed pumps in Bhayli and Bil on Friday 31 July where stormwater drainage was incomplete. No pump locations, flooded street geometry or road-condition measurements are supplied.",
+      "validation_use": "Dated municipal response context for the July 2026 event window; informs requests for official VMC pump logs and drainage asset records.",
+      "limitations": [
+        "No pump capacity, exact location or operating time is published in the inspected report.",
+        "No road-depth or passability observation is supplied.",
+        "Pump deployment is not a flood extent classification or proof that all nearby roads were impassable."
+      ]
+    },
+    {
+      "source_id": "asf_sentinel1_bhayli_2026_july",
+      "name": "ASF Sentinel-1 catalogue window for Bhayli July 2026 waterlogging report context",
+      "provider": "NASA Alaska Satellite Facility DAAC",
+      "url": "https://api.daac.asf.alaska.edu/services/search/param",
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "satellite_catalogue_metadata"
+      ],
+      "status": "automated_query_added_pending_CI_execution",
+      "independent_of_current_model": true,
+      "spatial_detail": "A new automated query covers the project boundary from 17 July through 8 August 2026 and counts Sentinel-1 IW GRD acquisitions on the reported action dates 24 July and 31 July (India local dates). Output path is data/raw/bhayli/sentinel1_catalog_2026_july_context.json.",
+      "validation_use": "Determine whether date-matched or nearest pre/post Sentinel-1 scenes exist for the area-level Bhayli reports. Candidate metadata only; imagery classification requires a separate processing and quality-review stage.",
+      "limitations": [
+        "Catalogue footprints and dates do not prove inundation.",
+        "The media reports do not provide exact road coordinates.",
+        "No imagery has yet been downloaded, calibrated or classified by this workflow.",
+        "No road passability, depth or closure is inferred from a satellite acquisition."
+      ]
+    },
+    {
+      "source_id": "bbs_phc_2022_c01_dhaka_mirror",
+      "name": "Bangladesh Population and Housing Census 2022 — C01 Dhaka Division household, population and sex-ratio table",
+      "provider": "Wikimedia Commons structured-data mirror of BBS Population and Housing Census 2022",
+      "url": "https://commons.wikimedia.org/wiki/Data:Bangladesh_Population_and_Housing_Census_2022/C01_Household,_population_and_sex_ratio/Dhaka_Division.tab",
+      "related_source_urls": [
+        "https://bbs.portal.gov.bd/pages/static-pages/6922e073933eb65569e27220",
+        "https://pcs.icms.gov.bd/"
+      ],
+      "geography": [
+        "Savar Upazila",
+        "Savar Paurashava",
+        "Savar Cantonment",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "census_population",
+        "households",
+        "sex_disaggregation",
+        "administrative_aggregates"
+      ],
+      "status": "structured_mirror_rows_transcribed_and_cross_checked_official_yearbook",
+      "independent_of_current_model": true,
+      "spatial_detail": "Includes C01 aggregate rows for Savar Upazila (2,311,796), 12 unions, Savar Paurashava (384,105), nine Paurashava wards and Savar Cantonment (12,599). The 12 unions + Paurashava + cantonment sum exactly to the Upazila total; nine wards sum to the Paurashava total.",
+      "validation_use": "Administrative population source reconciliation and nested-unit arithmetic checks; use only after obtaining matching official polygons for a project-circle crosswalk.",
+      "limitations": [
+        "This is a Wikimedia Commons structured mirror, not the original BBS C01 table file archived locally.",
+        "C01 population includes Hijra; U01 age/sex-band total excludes that category in this extract, explaining a 172-person union difference.",
+        "The project-defined circle is not the Savar Upazila, Paurashava or ward boundary.",
+        "No census-to-WorldPop spatial comparison is claimed."
+      ]
+    },
+    {
+      "source_id": "bbs_statistical_yearbook_2024_savar_paurashava",
+      "name": "Bangladesh Statistical Yearbook 2024, Table 2.06 — Savar Paurashava 2022",
+      "provider": "Bangladesh Bureau of Statistics, Statistics and Informatics Division, Ministry of Planning",
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/eca101901c5f41329d08ce583e842be8.pdf#page=100",
+      "geography": [
+        "Savar Paurashava",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "official_census_population",
+        "households",
+        "sex_disaggregation"
+      ],
+      "status": "official_publication_table_extracted_and_cross_checked",
+      "independent_of_current_model": true,
+      "spatial_detail": "Table 2.06 reports Savar Paurashava 2022 population 384,093 (male 198,719; female 185,374) and 113,559 households. C01 mirror reports 384,105 and 113,484; the 12-person population difference equals C01's 12 Hijra residents, while the 75-household difference remains unresolved.",
+      "validation_use": "Official BBS published administrative benchmark and cross-source discrepancy audit.",
+      "limitations": [
+        "The 75-household difference from C01 remains unresolved; do not silently harmonise the figures.",
+        "Paurashava total cannot be assigned to the project circle without the exact 2022 Paurashava polygon and spatial overlay.",
+        "The Yearbook value is not a direct estimate for the project-defined analytical circle."
+      ]
+    },
+    {
+      "source_id": "amrut2_vmc_bhayli_sevasi_drainage_project",
+      "name": "AMRUT 2.0 approved project — VMC sewerage system and drainage network in Sevasi & Bhayli",
+      "provider": "Ministry of Housing and Urban Affairs, Government of India",
+      "url": "https://www.amrut.mohua.gov.in/approvedProjects/list/c3cwOVlFOG1BckF5cE9mQVVFbWhSdz09/OUplZzdIT2gxeVZvaE5KU29rMndRdz09",
+      "geography": [
+        "Bhayli",
+        "Sevasi",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "official_drainage_project_context",
+        "stormwater_infrastructure_planning"
+      ],
+      "status": "official_approved_project_list_verified_contract_awarded",
+      "independent_of_current_model": true,
+      "spatial_detail": "The approved-project list names 'AMRUT 2.0: TRANCHE 2: VMC: Sewerage system and Drainage network in Sevasi & Bhayli', cost ₹74.25 crore, milestone 'Contract Awarded'.",
+      "validation_use": "Dated institutional context and request lead for project alignment, drainage design drawings, work orders, asset geometry and commissioning records.",
+      "limitations": [
+        "Contract Awarded is not evidence of completion, operational performance or coverage of a specific road.",
+        "The public list provides no asset-level drainage geometry, invert levels or commissioning date.",
+        "Do not infer current flood risk or road passability from project approval status."
+      ]
     }
   ]
 }
