@@ -33,7 +33,7 @@ def find_bhayli_ward_rows(workbook: Any) -> list[dict[str, Any]]:
             values = ["" if value is None else str(value).strip() for value in cells]
             combined = " ".join(_normalise(value) for value in values)
             has_name = "bhayli (og)" in combined or "bhayli og" in combined
-            has_ward = bool(re.search(r"(?:ward\s*no\.?\s*)?0026\b", combined))
+            has_ward = bool(re.search(r"(?:ward\s*no\.?\s*)?0*26\b", combined))
             has_code = bool(re.search(r"(?<!\d)802596(?!\d)", combined))
             if has_name and has_ward and has_code:
                 matches.append(
