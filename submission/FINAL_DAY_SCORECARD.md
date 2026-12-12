@@ -50,7 +50,7 @@ The official page lists the deadline as **12 December 2026, 23:59 UTC** (13 Dece
 - No surveyed flood depth, road passability observation, drain/culvert invert survey, calibrated hydraulic model, or measured water-level time series.
 - No live sensor-to-routing connection; the monitor uses synthetic/manual readings and session-only state.
 - No independent facility-by-facility reconciliation or facility capacity/operating-status validation.
-- No completed official Census workbook extraction and spatial crosswalk for Bhayli; no matched BBS administrative benchmark for Savar.
+- The official Bhayli Ward 26 Census 2011 workbook acquisition and fail-closed row-extraction workflow is now merged, but its first successful workbook download/extraction artifact and the required ward-to-study-circle spatial crosswalk are not yet evidenced; no matched BBS administrative benchmark is established for Savar.
 - Study circles are project-defined analytical extents, not official municipal boundaries.
 
 Do not attempt to erase these gaps with stronger wording, synthetic observations, guessed population values, or visualisations that look like measurements.
