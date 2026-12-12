@@ -29,7 +29,9 @@ def test_committed_census_intake_passes_arithmetic_and_provenance():
     assert result["savar_union_record_count"] == 12
     assert result["savar_partial_union_population_sum"] == 1_914_920
     assert result["savar_partial_union_households_sum"] == 627_632
-    assert result["bhayli_primary_official_population_accepted"] is False
+    assert result["bhayli_primary_official_population_accepted"] is True
+    assert result["bhayli_official_population_total"] == 8_750
+    assert result["bhayli_official_households"] == 1_929
     assert result["project_circle_spatial_crosswalk_complete"] is False
 
 
@@ -54,12 +56,12 @@ def test_census_intake_does_not_promote_secondary_bhayli_value():
     bhayli[0]["acceptance_status"] = "verified_official_workbook_extraction"
     result = audit_census_intake(savar, bhayli, official)
     assert result["status"] == "fail"
-    assert any("cannot be promoted" in error for error in result["errors"])
+    assert any("must remain labelled as secondary" in error for error in result["errors"])
 
 
-def test_census_intake_rejects_numeric_values_in_unacquired_official_crosswalk():
+def test_census_intake_rejects_inconsistent_official_bhayli_sex_totals():
     savar, bhayli, official = _inputs()
-    official[0]["population_total"] = "8750"
+    official[0]["population_female"] = "4196"
     result = audit_census_intake(savar, bhayli, official)
     assert result["status"] == "fail"
-    assert any("keep numeric fields blank" in error for error in result["errors"])
+    assert any("male + female" in error for error in result["errors"])
