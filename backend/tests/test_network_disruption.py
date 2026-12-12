@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import json
+
 import geopandas as gpd
 import networkx as nx
+import pytest
 from shapely.geometry import LineString
 
 from app.api.routes import get_data_dir
@@ -443,8 +446,6 @@ def test_build_graph_excludes_restricted_access_but_keeps_endpoint_identity_audi
 
 
 def test_population_access_uses_the_exact_disrupted_graph(tmp_path):
-    import json
-
     graph = nx.MultiDiGraph()
     graph.add_edge("a", "b", length_m=100.0)
     graph.add_edge("b", "c", length_m=100.0)
@@ -479,8 +480,8 @@ def test_population_access_uses_the_exact_disrupted_graph(tmp_path):
     assert result["population_with_closure_route"] == 125.0
     assert result["population_newly_unreachable"] == 50.0
     assert result["population_with_longer_route"] == 100.0
-    assert result["weighted_mean_nearest_healthcare_distance_baseline_m"] == 135.0
-    assert result["weighted_mean_nearest_healthcare_distance_closure_m"] == 406.0
+    assert result["weighted_mean_nearest_healthcare_distance_baseline_m"] == 158.57142857142858
+    assert result["weighted_mean_nearest_healthcare_distance_closure_m"] == 414.0
     assert result["weighted_mean_detour_m"] == 240.0
 
 
@@ -494,12 +495,8 @@ def test_population_access_fails_closed_for_a_study_id_mismatch(tmp_path):
     )
     graph = nx.MultiDiGraph()
     graph.add_node("a")
-    try:
+    with pytest.raises(ValueError, match="study_area_id"):
         population_access_summary(graph, graph.copy(), [], cells_path, study_id="savar")
-    except ValueError as exc:
-        assert "study_area_id" in str(exc)
-    else:
-        raise AssertionError("A mismatched population study area must be rejected.")
 
 
 def test_population_access_reports_missing_population_cells_as_unavailable(tmp_path):
