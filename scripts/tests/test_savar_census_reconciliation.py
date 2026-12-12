@@ -42,9 +42,7 @@ def test_c01_u01_and_yearbook_reconcile_with_explicit_boundaries():
 def test_census_reconciliation_rejects_a_broken_ward_sum():
     c01, u01, yearbook = inputs()
     ward = next(row for row in c01 if row["level"] == "ward")
-    ward["population_total_incl_floating"] = str(
-        int(ward["population_total_incl_floating"]) + 1
-    )
+    ward["population_total_incl_floating"] = str(int(ward["population_total_incl_floating"]) + 1)
     result = reconcile(c01, u01, yearbook)
     assert result["status"] == "fail"
     assert any("ward population_total_incl_floating" in error for error in result["errors"])
