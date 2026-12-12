@@ -32,8 +32,8 @@ The CI-generated hardware report is a readiness audit, not a hardware test. Synt
 
 **Status: incomplete — two pending Savar candidates and two pending Bhayli candidates, zero verified matches.**
 
-- DGHS profile record 79 / facility code 10000083 identifies Savar Upazila Health Complex and provides a coordinate.
-- The separate DGHS facility-head dashboard corroborates the institution name within the same health authority; it is not an independent-agency or field-location confirmation.
+- The current Ministry of Health and Family Welfare-hosted DGHS profile (facility record 79 / code 10000083; last updated 9 December 2026) identifies Savar Upazila Health Complex and provides a coordinate. It reports 50 latest beds and lists Emergency, OPD, IPD, pharmacy, pathology and ambulance services. These are registry-reported attributes, not independently observed current operations, staffing or capacity.
+- The separate DGHS facility-head dashboard corroborates the institution name within the same health authority; it is not independent-agency or field-location confirmation. The OSM candidate remains 87.68 m from the registry coordinate, so the spatial match remains pending.
 - The Savar Upazila Health Complex OSM node candidate is approximately 87.68 m from the DGHS coordinate. The match remains 'pending'.
 - A second Savar candidate, CRP node `621454326`, is approximately 41.5 m from the map pin linked by CRP's official contact page. The WHO SEARO public-health-institution database independently lists CRP at the same Chapain, Savar address. It remains pending until a second-person review confirms the map pin and OSM geometry relationship; rehabilitation services are not treated as general emergency-hospital capability.
 - The older Savar Upazila administration page reports 29 community clinics and 8 union health/family-planning centres. The DGHS aggregate reports 37 Community Clinics and 9 Union Health Centers. The historical page and DGHS categories may differ in date and definition; neither is silently treated as ground truth.
