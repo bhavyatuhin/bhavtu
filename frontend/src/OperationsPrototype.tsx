@@ -100,6 +100,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     return () => {
       serverRequestRef.current?.abort();
       serverRequestRef.current = null;
+      onScenarioResult?.(null);
     };
   }, [isBhayli, apiBase, onScenarioResult]);
   const [log, setLog] = useState<string[]>([
