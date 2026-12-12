@@ -14,6 +14,29 @@ function prepareReviewedWarning() {
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
+describe("buildIncidentDecisionRecord", () => {
+  it("preserves corrupt-input provenance and keeps synthetic data explicit", () => {
+    const record = buildIncidentDecisionRecord({
+      studyId: "savar",
+      generatedUtc: "2026-12-12T18:00:00Z",
+      samplesCm: [50, 50, 50],
+      watchThresholdCm: 30,
+      warningThresholdCm: 45,
+      alertState: "unknown",
+      inputQualityState: "corrupt",
+      operatorAcknowledged: false,
+      scenarioAssumptionReviewed: false,
+      scenarioResult: null,
+    });
+
+    expect(record.evidence_class).toBe("synthetic");
+    expect(record.live_sensor_connected).toBe(false);
+    expect(record.alert_state).toBe("unknown");
+    expect(record.input_quality_state).toBe("corrupt");
+    expect(record.network_scenario).toBeNull();
+  });
+});
+
 describe("OperationsPrototype", () => {
   it("starts unknown, exposes the explicit server action, and makes no backend requests", () => {
     const fetchMock = vi.fn();
@@ -102,6 +125,26 @@ describe("OperationsPrototype", () => {
     expect(screen.getByText("WARNING")).toBeInTheDocument();
     expect(screen.getByText(/Latest synthetic reading · relative level only/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Acknowledge advisory" })).toBeEnabled();
+  });
+
+  it("forces UNKNOWN for corrupt synthetic payloads until a fresh sample arrives", () => {
+    render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} />);
+    fireEvent.change(screen.getByRole("slider", { name: "Synthetic water level reading" }), { target: { value: "50" } });
+    const add = screen.getByRole("button", { name: "Add synthetic sample" });
+    fireEvent.click(add);
+    fireEvent.click(add);
+    fireEvent.click(add);
+    expect(screen.getByText("WARNING")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Simulate corrupt payload" }));
+    expect(screen.getByText("UNKNOWN")).toBeInTheDocument();
+    expect(screen.getByText(/Latest synthetic payload marked corrupt/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Acknowledge advisory" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Confirm scenario assumption" })).toBeDisabled();
+
+    fireEvent.click(add);
+    expect(screen.getByText("WARNING")).toBeInTheDocument();
+    expect(screen.getByText(/Latest synthetic reading · relative level only/)).toBeInTheDocument();
   });
 
   it("rejects invalid threshold ordering", () => {
@@ -320,6 +363,7 @@ describe("incident decision record", () => {
     const record = buildIncidentDecisionRecord({
       studyId: "savar", generatedUtc: "2026-12-11T12:00:00Z", samplesCm: [50, 50, 50],
       watchThresholdCm: 30, warningThresholdCm: 45, alertState: "warning",
+      inputQualityState: "fresh",
       operatorAcknowledged: true, scenarioAssumptionReviewed: true, scenarioResult: null,
     });
     expect(record.evidence_class).toBe("synthetic");
