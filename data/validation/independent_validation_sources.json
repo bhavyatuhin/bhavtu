@@ -1056,6 +1056,83 @@
         "City-wide platform coverage statements do not establish that individual Bhayli streets are included or current.",
         "Municipal GIS presence is not evidence of a specific drain, culvert or road condition."
       ]
+    },
+    {
+      "source_id": "toi_bhayli_evacuation_2026_07_24",
+      "name": "Times of India — Bhayli waterlogging evacuation report",
+      "provider": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/vadodara/rain-takes-a-breather-in-vadodara/articleshow/132613921.cms",
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "media_reported_waterlogging",
+        "municipal_evacuation"
+      ],
+      "status": "report_reviewed_area_level_no_road_coordinates",
+      "independent_of_current_model": true,
+      "spatial_detail": "Published 25 July 2026; article says VMC evacuated 24 people from waterlogged areas in Bhayli on Friday 24 July. No exact street, flood polygon, water depth or road closure location is supplied.",
+      "validation_use": "Dated area-level event context for a new Sentinel-1 catalogue search window; not a geocoded flood observation.",
+      "limitations": [
+        "Publication and reported action dates are distinct and retained separately.",
+        "No exact road or coordinate is identified.",
+        "Evacuation does not prove any specific road segment was flooded or impassable.",
+        "Media report is not an official incident log or measured water-depth record."
+      ]
+    },
+    {
+      "source_id": "toi_bhayli_pump_deployment_2026_07_31",
+      "name": "Times of India — VMC pump deployment in Bhayli and Bil",
+      "provider": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/vadodara/rain-returns-emergency-response-mitigates-pain/articleshow/132776382.cms",
+      "geography": [
+        "Bhayli",
+        "Bil",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "media_reported_municipal_response",
+        "pump_deployment_context"
+      ],
+      "status": "report_reviewed_area_level_no_asset_coordinates",
+      "independent_of_current_model": true,
+      "spatial_detail": "Published 1 August 2026; article says VMC deployed pumps in Bhayli and Bil on Friday 31 July where stormwater drainage was incomplete. No pump locations, flooded street geometry or road-condition measurements are supplied.",
+      "validation_use": "Dated municipal response context for the July 2026 event window; informs requests for official VMC pump logs and drainage asset records.",
+      "limitations": [
+        "No pump capacity, exact location or operating time is published in the inspected report.",
+        "No road-depth or passability observation is supplied.",
+        "Pump deployment is not a flood extent classification or proof that all nearby roads were impassable."
+      ]
+    },
+    {
+      "source_id": "asf_sentinel1_bhayli_2026_july",
+      "name": "ASF Sentinel-1 catalogue window for Bhayli July 2026 waterlogging report context",
+      "provider": "NASA Alaska Satellite Facility DAAC",
+      "url": "https://api.daac.asf.alaska.edu/services/search/param",
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "satellite_catalogue_metadata"
+      ],
+      "status": "automated_query_added_pending_CI_execution",
+      "independent_of_current_model": true,
+      "spatial_detail": "A new automated query covers the project boundary from 17 July through 8 August 2026 and counts Sentinel-1 IW GRD acquisitions on the reported action dates 24 July and 31 July (India local dates). Output path is data/raw/bhayli/sentinel1_catalog_2026_july_context.json.",
+      "validation_use": "Determine whether date-matched or nearest pre/post Sentinel-1 scenes exist for the area-level Bhayli reports. Candidate metadata only; imagery classification requires a separate processing and quality-review stage.",
+      "limitations": [
+        "Catalogue footprints and dates do not prove inundation.",
+        "The media reports do not provide exact road coordinates.",
+        "No imagery has yet been downloaded, calibrated or classified by this workflow.",
+        "No road passability, depth or closure is inferred from a satellite acquisition."
+      ]
     }
   ]
 }
