@@ -369,6 +369,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
             <strong>Server recomputation complete · {new Date(serverResult.generated_utc).toLocaleString()}</strong>
             <span>Graph: {serverResult.graph.nodes.toLocaleString()} nodes · {serverResult.graph.directed_edges.toLocaleString()} directed edges</span>
             <span>Closure assumption: OSM way {serverResult.closure.way_id} · {serverResult.closure.physical_segments_removed} physical segment(s) removed · {serverResult.closure.total_removed_edge_length_m.toFixed(1)} m</span>
+            <details><summary>Exact removed OSM segment identities ({serverResult.closure.segments.length})</summary><ul>{serverResult.closure.segments.map((segment) => <li key={segment.segment_key}>Way {segment.way_id} · nodes {segment.source_u}–{segment.source_v} · {segment.length_m.toFixed(1)} m · {segment.segment_key}</li>)}</ul></details>
             <div className="ops-server-directions">
               {(["origin_to_facility", "facility_to_origin"] as const).map((direction) => {
                 const summary = serverResult.directions[direction];
@@ -384,7 +385,9 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
               {serverResult.population_access.status === "computed" ? <>
                 <span>WorldPop {serverResult.population_access.population_year ?? "year not stated"} · {serverResult.population_access.population_source ?? "source metadata unavailable"} · {serverResult.population_access.cell_count.toLocaleString()} cells</span>
                 {serverResult.population_access.population_method && <span>Method: {serverResult.population_access.population_method}</span>}
+                <span>Modelled population total: {Math.round(serverResult.population_access.population_estimate).toLocaleString()} · cell-weight sum: {Math.round(serverResult.population_access.population_cell_weight_total).toLocaleString()}</span>
                 <span>{Math.round(serverResult.population_access.population_with_baseline_route).toLocaleString()} reachable at baseline → {Math.round(serverResult.population_access.population_with_closure_route).toLocaleString()} after closure</span>
+                <span>Baseline unreachable: {Math.round(serverResult.population_access.baseline_unreachable_population).toLocaleString()}</span>
                 <span>{Math.round(serverResult.population_access.population_newly_unreachable).toLocaleString()} newly unreachable · {Math.round(serverResult.population_access.population_with_longer_route).toLocaleString()} with longer routes</span>
                 <span>Weighted mean distance: {serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m / 1000).toFixed(2) + " km"} baseline → {serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m / 1000).toFixed(2) + " km"} disrupted · mean detour {serverResult.population_access.weighted_mean_detour_m === null ? "—" : Math.round(serverResult.population_access.weighted_mean_detour_m).toLocaleString() + " m"}</span>
                 <details><summary>Population-impact limitations</summary><ul>{serverResult.population_access.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
