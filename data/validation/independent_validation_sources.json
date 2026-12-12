@@ -308,15 +308,20 @@
         "census_population",
         "administrative_aggregates"
       ],
-      "status": "official_catalogue_verified_not_downloaded",
+      "status": "official_catalogue_and_population_finder_verified_workbook_not_downloaded_secondary_numeric_lead_separate",
       "independent_of_current_model": true,
       "spatial_detail": "Official PCA TV catalog covers district, sub-district, village, town and ward. The catalog lists Bhayli (OG) Ward No. 0026 under Vadodara (M Corp.), BBS/ORGI location code 24 486 03898 802596 0026 and rural MDDS code 519925; the PCA workbook is downloadable but was not extracted.",
       "validation_use": "Potential independent 2011 population benchmark for the complete Bhayli (OG) Ward 26 unit after obtaining its compatible ward polygon. It is not the same geography as TP-3/TP-4 or the project circle.",
       "limitations": [
-        "The 2011 PCA spreadsheet was not downloaded or extracted; no population value is reported here.",
-        "Bhayli (OG) Ward 26 is an urban outgrowth/municipal ward, not necessarily equivalent to the project study circle or TP-3/TP-4 planning-scheme boundaries.",
-        "2011 is older than the WorldPop R2025A model and subsequent urban development.",
-        "No ward polygon or spatial crosswalk has been acquired."
+        "The official ORGI PCA TV workbook is not downloaded or extracted; the primary crosswalk numeric fields remain blank.",
+        "A secondary transcription lead reports 8,750 population and 1,929 households for Bhayli (OG) Ward 26; it is stored separately and not accepted as primary census data.",
+        "Bhayli (OG) Ward 26 is not necessarily equivalent to the project circle or TP-3/TP-4 planning-scheme boundaries.",
+        "No ward polygon or spatial crosswalk has been acquired.",
+        "2011 is older than WorldPop R2025A and subsequent urban development."
+      ],
+      "related_source_urls": [
+        "https://www.censusindia.mha.gov.in/census.website/en/data/population-finder",
+        "https://censusindia.mha.gov.in/nada/index.php/catalog/6677"
       ]
     },
     {
@@ -928,10 +933,10 @@
       "spatial_detail": "12 Savar union rows with BBS geocodes, household totals, total/male/female population and age bands are transcribed to data/validation/savar_bbs_2022_union_census_u01_mirror.csv. The 12 rows sum to 1,914,920 persons and 627,632 households; this is only the sum of listed union records, not a complete Savar Upazila or project-circle total. Savar Paurashava/ward population is not included in this file.",
       "validation_use": "Administrative context and source-coverage inventory; later compare only after acquiring compatible official 2022 union/ward polygons and matching them to the project boundary.",
       "limitations": [
-        "This is a Wikimedia Commons structured mirror, not the original BBS workbook/table download; official BBS portal and publication page are separately linked.",
-        "Union-level totals cannot be assigned to the project-defined circle without exact 2022 boundaries and a spatial crosswalk.",
-        "Savar Paurashava/ward data are not represented by the 12 union rows; do not call their sum the full upazila total.",
-        "WorldPop R2025A is a 2025 model while census reference year is 2022; differences are temporal and methodological, not direct raster accuracy."
+        "This is a Wikimedia Commons structured mirror, not the original BBS workbook/table file.",
+        "The 12 Savar union rows sum to 1,914,920 male/female age-band population; C01 separately reports 1,915,092 including 172 Hijra residents.",
+        "The 12 union records exclude Paurashava and Cantonment units; use the separate C01 table for the complete Upazila component reconciliation.",
+        "No project-circle spatial crosswalk is complete."
       ]
     },
     {
@@ -1216,6 +1221,36 @@
         "Contract Awarded is not evidence of completion, operational performance or coverage of a specific road.",
         "The public list provides no asset-level drainage geometry, invert levels or commissioning date.",
         "Do not infer current flood risk or road passability from project approval status."
+      ]
+    },
+    {
+      "source_id": "census_india_population_finder_2011",
+      "name": "Population Finder 2011 — Primary Census Abstract indicators by ward",
+      "provider": "Office of the Registrar General and Census Commissioner, Ministry of Home Affairs, Government of India",
+      "url": "https://www.censusindia.mha.gov.in/census.website/en/data/population-finder",
+      "related_source_urls": [
+        "https://censusindia.mha.gov.in/nada/index.php/catalog/6677"
+      ],
+      "geography": [
+        "Bhayli (OG) Ward 26",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "official_census_population",
+        "households",
+        "sex_disaggregation",
+        "age_and_work_indicators"
+      ],
+      "status": "official_query_interface_documented_direct_bhayli_record_not_yet_retrieved",
+      "independent_of_current_model": true,
+      "spatial_detail": "Official Population Finder page states it retrieves 85 PCA indicators for districts, sub-districts, towns, villages and wards. Bhayli (OG) Ward 26 is listed in the linked ORGI PCA TV catalog.",
+      "validation_use": "Potential alternative official online route to retrieve Bhayli Ward 26 PCA values if the XLSX download remains inaccessible; values must be captured with exact ward code and indicator definitions.",
+      "limitations": [
+        "No Bhayli Ward 26 Population Finder result was successfully retrieved in this pass.",
+        "The secondary values remain lead-only until an official result or workbook row is captured.",
+        "No ward polygon or project-circle spatial crosswalk is available."
       ]
     }
   ]
