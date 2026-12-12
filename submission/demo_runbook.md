@@ -22,9 +22,10 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 1. Keep the **DEMONSTRATION MODE · SYNTHETIC INPUTS** banner visible.
 2. In the water-level input control, set the test value to 50 cm.
 3. Select **Add synthetic sample** three times. The state should move from UNKNOWN to WARNING under the illustrative 30 cm watch / 45 cm warning thresholds.
-4. Select **Acknowledge advisory**, then **Record demo field check**.
-5. Select **Simulate stale reading**. The state must return to UNKNOWN until a fresh sample is added. Add one fresh sample to restore the test alert state, then select **Simulate feed outage** to show the independent feed-loss path to UNKNOWN.
-6. State explicitly that the values and thresholds are synthetic/uncalibrated, the field-check action is not a real inspection, and the sample stream is not connected to routing.
+4. Select **Acknowledge advisory**, then **Confirm scenario assumption**. Explain that this is remote human review of a fixed hypothetical closure, not a site inspection or road-status confirmation.
+5. Select **Run Savar N5 server scenario**. Wait for the FastAPI recomputation. The same scenario should produce facility routes, exact removed OSM segment identities and population-weighted healthcare-access impact.
+6. Select **Simulate stale reading** or **Simulate feed outage**. The state must return to UNKNOWN, and any prior scenario result/map overlay must be invalidated. Add a fresh sample to restore the test alert state before continuing.
+7. State explicitly that readings and thresholds are synthetic/uncalibrated; the selected closure is not inferred from them; and no live sensor, site inspection, road closure or public warning is connected.
 
 ## 3. Demonstrate browser-side network recomputation
 
@@ -37,11 +38,12 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 
 ## 4. Demonstrate independent backend recomputation
 
-1. In the Operations panel, select **Run Savar N5 server scenario** (recommended for the recording because its documented reference result is compact and interpretable).
-2. Wait for the backend response. The panel should show graph diagnostics, the fixed closure assumption, origin snap basis, both travel directions, the searchable facility matrix and scenario limitations.
-3. The Savar reference scenario is a hypothetical removal of one 111.08 m one-way OSM segment. Its documented event-side result is 95 mapped healthcare features reachable, 30 routes longer and a 322.77 m median detour among affected routes. Do not describe this as an observed closure.
-4. Search the returned facility matrix and use **Download facility impact CSV** and **Download full server JSON**. The JSON contains the complete server response, including route geometries and limitations.
-5. If demonstrating Bhayli instead, use **Run Bhayli ford server scenario** and report only the values returned by that live response. The mapped ford is a scenario assumption, not proof of a flooded crossing.
+1. Complete the synthetic advisory and remote scenario-assumption review steps above.
+2. Select **Run Savar N5 server scenario**. Wait for the backend response. The panel should show graph diagnostics, the fixed closure assumption, exact removed segment IDs, origin snap basis, both facility-route directions and population-weighted access impacts.
+3. Confirm that the result identifies the same closure graph for facility routes and population impacts. Show modelled population total, baseline and disrupted reachable population, newly unreachable population, longer-route population and weighted network distances. Keep the WorldPop source/year and limitations visible.
+4. The Savar reference scenario is a hypothetical removal of one 111.08 m one-way OSM segment. Its existing facility-route reference result is 95 mapped healthcare features reachable, 30 routes longer and a 322.77 m median detour among affected routes. Population-impact values must be read from the current backend response; do not reuse a separate browser-side closure result or describe the removal as an observed event.
+5. Show the returned route geometry on the shared map, then search the facility matrix. Use **Download facility impact CSV**, **Download full server JSON** and **Download incident decision record**. The decision record should include synthetic provenance, remote review state, exact scenario outputs and limitations.
+6. If demonstrating Bhayli instead, use **Run Bhayli ford server scenario** and report only values returned by that response. The mapped ford is a hypothetical scenario assumption, not proof of a flooded crossing.
 
 ## 5. Failure handling
 
@@ -55,10 +57,11 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 - No live sensor is connected.
 - Thresholds are illustrative and not locally calibrated.
 - The monitoring log is session-only, not a persistent operational audit record.
-- The demo field-check action is not a field inspection.
+- The remote scenario-assumption review is not a field inspection or independent verification.
 - No road closure or reopening is authorised or changed by the prototype.
 - Terrain-derived screening does not prove inundation, hydraulic connectivity or road passability.
 - Network distances are not emergency-vehicle travel times.
+- The backend's population-weighted result is a modelled estimate using WorldPop cells and mapped healthcare features, not a census count or observed access outcome.
 - No field validation, deployment performance, lives saved or avoided losses are claimed.
 
 ## Recording acceptance checklist
@@ -69,6 +72,9 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 - [ ] Browser-side road selection visibly recalculates route/facility impacts.
 - [ ] Facility matrix search/filter works.
 - [ ] Server-side Savar or Bhayli scenario returns a fresh response.
+- [ ] Facility-route and population-impact metrics refer to the same backend closure graph.
+- [ ] Exact removed OSM segment identities and route geometry are visible.
+- [ ] Shared map shows backend-computed baseline/alternative routes.
 - [ ] JSON and CSV exports download and open.
 - [ ] All scenario assumptions and limitations are stated.
 - [ ] Final video is no longer than five minutes.
