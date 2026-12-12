@@ -398,8 +398,14 @@ def population_access_summary(
         "cell_count": valid_cell_count,
         "limitations": [
             "Population weights are modelled gridded estimates, not census observations.",
-            "Healthcare features and their road-network snaps are not independently field verified.",
-            "Population-cell and facility snap offsets are included in the reported network distances.",
+            (
+                "Healthcare features and their road-network snaps are not independently "
+                "field verified."
+            ),
+            (
+                "Population-cell and facility snap offsets are included in the "
+                "reported network distances."
+            ),
             "Distances are network distances, not travel times or proof of service availability.",
             "The same exact directed closure graph used for route recomputation is used here.",
         ],
