@@ -28,7 +28,7 @@ const OPEN_METEO_FLOOD = 'https://flood-api.open-meteo.com';
 const GIBS_MODIS =
   'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default';
 
-const PROJECT_TAG = 'WFEO 2027 · Challenge 4';
+const PROJECT_TAG = 'BhavTu · Flood Resilience & Essential-Service Access';
 const FALLBACK = { name: 'Savar', country: 'Bangladesh', lat: 23.85, lng: 90.26, zoom: 12 };
 const AMBER = '#e8a63d';
 
@@ -1739,7 +1739,7 @@ ro?.observe(host);
       <header className="topbar">
         <div className="brand">
           <GaugeMark />
-          <span>R-ACCESS · Transport resilience</span>
+          <span>BhavTu · Flood resilience & essential-service access</span>
         </div>
         <nav className="tabs" aria-label="Workspace sections">
           {TABS.map((t) => (
