@@ -45,10 +45,11 @@ Added `data/validation/hazard_event_validation_register.csv` to keep the four cu
 
 - Savar N5, 6 October 2023: reported disruption near a named landmark; 11 ASF catalogue scenes intersect the proxy, none acquired on the reported date, and no imagery has been classified.
 - Bhayli TP-3/TP-4 2019 report: publication date is not a precise event date; the 31 July regional rainfall context has no same-day scene in the existing five-scene catalogue, and the first later scene is 31 days afterward.
-- Bhayli 25 July 2026 evacuation report: area-level only, without street coordinates or measured depths.
-- Bhayli 1 August 2026 pump-deployment report: municipal response context, not a mapped flood polygon or road-condition observation.
+- Bhayli evacuation: the 25 July 2026 article says VMC evacuated 24 people from waterlogged Bhayli areas on Friday 24 July. This is area-level evidence without street coordinates or measured depths.
+- Bhayli pump deployment: the 1 August 2026 article says VMC deployed pumps in Bhayli and Bil on Friday 31 July where stormwater drainage was incomplete. This is response context, not a mapped flood polygon or road-condition observation.
+- Added `scripts/query_bhayli_sentinel1_catalog_2026.py` and `.github/workflows/bhayli-sentinel1-2026-catalog.yml` to search ASF Sentinel-1 IW GRD metadata for the Bhayli boundary from 17 July through 8 August 2026, and count acquisitions on 24 and 31 July (India local dates). The workflow output is `data/raw/bhayli/sentinel1_catalog_2026_july_context.json`; the first run is still being debugged/validated and no scene classification is claimed.
 
-The next remote hazard gate is to acquire date-matched satellite scenes where they exist, preserve acquisition time/orbit/polarisation and quality masks, classify only with a documented method, and compare detections with independent event reports. A non-detection must not be described as proof of dry roads. No event-scale classified flood extent is claimed by this update.
+The next remote hazard gate is to inspect the returned scene metadata, identify the nearest valid pre/post acquisitions, obtain imagery only where a defensible comparison exists, preserve acquisition time/orbit/polarisation and quality masks, and classify only with a documented method. A non-detection must not be described as proof of dry roads. No event-scale classified flood extent is claimed by this update.
 
 ### Facility validation
 
