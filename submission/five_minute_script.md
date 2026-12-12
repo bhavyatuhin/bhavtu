@@ -1,4 +1,4 @@
-# R-ACCESS — Five-minute presentation script
+# BhavTu — Five-minute presentation script
 
 **Target runtime:** 5:00  
 **Language:** English (if recording in another language, add checked English subtitles)  
@@ -7,7 +7,7 @@
 
 | Time | Visual | Narration |
 |---|---|---|
-| 0:00–0:30 | Opening: Savar and Bhayli study areas, title, road-to-healthcare graphic | “A road does not need to be destroyed to disconnect a community. A short water-related disruption can lengthen journeys to healthcare. R-ACCESS connects hazard evidence, a human-supervised decision and a reproducible assessment of essential-service access.” |
+| 0:00–0:30 | Opening: Savar and Bhayli study areas, title, road-to-healthcare graphic | “A road does not need to be destroyed to disconnect a community. A short water-related disruption can lengthen journeys to healthcare. BhavTu connects hazard evidence, a human-supervised decision and a reproducible assessment of essential-service access.” |
 | 0:30–1:00 | Architecture: evidence → advisory → remote review → network recomputation → access impact → decision record | “Our central rule is simple: a sensor alert never closes a road. The system keeps observed, modelled and synthetic evidence separate. It is designed around robustness, redundancy, resourcefulness and rapidity.” |
 | 1:00–1:35 | Savar event map and N5 location proxy; Bhayli area-level evidence | “In Savar, a 6 October 2023 report describes waterlogging-related vehicle disruption near an N5 landmark. Our mapped point is a location proxy, not event GPS. In Bhayli, reports identify recurring waterlogging, but not a surveyed road closure. We use these sources to motivate bounded stress tests, not to claim measured flood extents.” |
 | 1:35–2:15 | Live browser: synthetic banner, add three 50 cm samples, show WARNING, acknowledge advisory, confirm scenario assumption | “The monitoring interface demonstrates data-quality and human-review logic. These values are synthetic and the thresholds are illustrative. I acknowledge the advisory and remotely review the selected hypothetical disruption. This is not a site inspection, and it does not confirm a real road closure.” |
@@ -15,7 +15,7 @@
 | 3:10–3:45 | Show **Closure identity: MATCH**, same-scenario population access block and JSON decision record with `population_closure_identity_matches: true` | “The important integration is that population-weighted access is recalculated on the very same directed closure graph—not on a different scenario preset. We report modelled population reachable before and after, newly unreachable demand, longer routes and weighted network distances. These are WorldPop model estimates and remotely corroborated healthcare locations, not census counts, current operating status or verified service outcomes.” |
 | 3:45–4:15 | Show stale input/outage → UNKNOWN and cleared scenario result; optionally brief Bhayli scenario | “If readings become stale, a payload is corrupt or the feed fails, the state becomes UNKNOWN and the previous scenario result is cleared. The Bhayli ford scenario is a second, separate hypothetical case; its mapped ford tag is not proof of a flooded crossing.” |
 | 4:15–4:45 | Catchment sensitivity, topology uncertainty and indicative BOM | “Four official LGED notices and a 2017 inventory identify Savar roads planned for RCC and drainage works; they do not measure current condition. Official 2011 Census data records 8,750 people in Bhayli Ward 26, but its boundary is not yet matched to our study circle. Terrain remains sensitivity-tested; mapped crossings are not field-verified. The hardware concept is a ₹7,200 to ₹8,700 proposal. We validated the software fail-safe states remotely; we did not perform or claim physical hardware tests.” |
-| 4:45–5:00 | Closing title and four resilience dimensions | “R-ACCESS makes disruption consequences visible, preserves evidence and supports accountable decisions about essential-service access. It is a reproducible proof of concept; physical device commissioning and an authority-supervised pilot remain future work.” |
+| 4:45–5:00 | Closing title and four resilience dimensions | “BhavTu makes disruption consequences visible, preserves evidence and supports accountable decisions about essential-service access. It is a reproducible proof of concept; physical device commissioning and an authority-supervised pilot remain future work.” |
 
 ## Recording acceptance checklist
 
