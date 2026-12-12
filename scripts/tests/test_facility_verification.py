@@ -160,5 +160,5 @@ def test_archived_remote_candidates_are_not_promoted_to_verified(tmp_path: Path)
     candidate_file = repository_root / "data/validation/healthcare_facility_verification.csv"
     result = audit_facilities(candidate_file)
     assert result["status"] == "incomplete"
-    assert result["record_count"] == 3
+    assert result["record_count"] == 4
     assert result["verified_match_count"] == 0
