@@ -443,6 +443,7 @@ def test_build_graph_excludes_restricted_access_but_keeps_endpoint_identity_audi
     assert quality["routable_road_features"] == 1
     assert quality["unique_osm_node_ids"] == 3
 
+
 def test_population_access_uses_the_exact_disrupted_graph(tmp_path):
     graph = nx.MultiDiGraph()
     graph.add_edge("a", "b", length_m=100.0)
