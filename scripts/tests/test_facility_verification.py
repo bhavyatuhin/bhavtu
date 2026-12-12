@@ -122,6 +122,21 @@ def test_valid_record_requires_two_independent_source_types(tmp_path: Path):
     assert result["verified_match_count"] == 1
 
 
+def test_national_registry_publication_is_a_recognised_source_type(tmp_path: Path):
+    path = tmp_path / "facilities.csv"
+    row = verified_row(
+        verification_source_2="https://registry.gov.example/publication.pdf",
+        verification_source_2_type="national_registry_publication",
+        verification_source_2_authority="National Health Ministry",
+        field_visit_date="",
+        field_visit_evidence_path="",
+    )
+    write_rows(path, [row])
+    result = audit_facilities(path)
+    assert result["status"] == "pass"
+    assert result["verified_match_count"] == 1
+
+
 def test_two_records_from_same_authority_are_not_independent(tmp_path: Path):
     path = tmp_path / "facilities.csv"
     row = verified_row(
