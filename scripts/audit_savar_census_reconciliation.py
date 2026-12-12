@@ -117,10 +117,22 @@ def reconcile(
         ),
         "errors": errors,
         "limitations": [
-            "C01 and U01 rows are Wikimedia Commons structured mirrors, not the original BBS files.",
-            "The BBS Yearbook is an official publication; its 75-household difference from C01 is unresolved.",
-            "No 2022 administrative polygons have been overlaid with the project-defined Savar circle.",
-            "These administrative totals are not a census-to-WorldPop validation for the project circle.",
+            (
+                "C01 and U01 rows are Wikimedia Commons structured mirrors, "
+                "not the original BBS files."
+            ),
+            (
+                "The BBS Yearbook is an official publication; its 75-household "
+                "difference from C01 is unresolved."
+            ),
+            (
+                "No 2022 administrative polygons have been overlaid with "
+                "the project-defined Savar circle."
+            ),
+            (
+                "These administrative totals are not a census-to-WorldPop "
+                "validation for the project circle."
+            ),
         ],
     }
 
