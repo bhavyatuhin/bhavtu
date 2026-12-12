@@ -79,3 +79,11 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 - [ ] JSON and CSV exports download and open.
 - [ ] All scenario assumptions and limitations are stated.
 - [ ] Final video is no longer than five minutes.
+
+## 7. Prediction versus scenario analysis
+
+Do not demonstrate or describe the current prototype as a flood forecast. The monitoring panel classifies synthetic sample values against illustrative thresholds; the network engine recomputes deterministic consequences for a selected hypothetical closure/depth assumption. Neither predicts future rainfall, water level, flood probability, inundation timing or road closure.
+
+If asked where the prediction is, state: “This submission demonstrates scenario-based disruption analysis and an auditable fail-safe workflow. A calibrated flood forecast is not yet available because we do not have a suitable time-stamped local rainfall/water-level and independently observed event dataset. We do not present a fabricated prediction.”
+
+A forecast may be added only after a time-based independent validation dataset, explicit forecast horizon, baseline comparison and held-out event evaluation are available. Do not use the same events to tune and validate the model.
