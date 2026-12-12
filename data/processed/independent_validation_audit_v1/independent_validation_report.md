@@ -1,6 +1,6 @@
 # Independent evidence validation audit
 
-Generated: 2026-12-12T15:32:16.917445+00:00
+Generated: 2026-12-12T15:43:28.520145+00:00
 
 **Status:** limited_independent_evidence; no local satellite flood classification.
 
@@ -66,7 +66,7 @@ Generated: 2026-12-12T15:32:16.917445+00:00
 | Vadodara Municipal Corporation GIS-based urban infrastructure platform | municipal_gis_platform_documented_local_export_not_publicly_acquired | Potential highest-value municipal source for Bhayli streets, drains, stormwater assets and road-condition/maintenance records. Request dated feature-level exports and clarify whether the project circle lies within VMC or VUDA asset jurisdiction. |
 | Times of India — Bhayli waterlogging evacuation report | report_reviewed_area_level_no_road_coordinates | Dated area-level event context for a new Sentinel-1 catalogue search window; not a geocoded flood observation. |
 | Times of India — VMC pump deployment in Bhayli and Bil | report_reviewed_area_level_no_asset_coordinates | Dated municipal response context for the July 2026 event window; informs requests for official VMC pump logs and drainage asset records. |
-| ASF Sentinel-1 catalogue window for Bhayli July 2026 waterlogging report context | automated_query_added_pending_CI_execution | Determine whether date-matched or nearest pre/post Sentinel-1 scenes exist for the area-level Bhayli reports. Candidate metadata only; imagery classification requires a separate processing and quality-review stage. |
+| ASF Sentinel-1 catalogue window for Bhayli July 2026 waterlogging report context | catalogue_acquired_four_scenes_two_matched_frames_no_imagery_downloaded_or_classified | Four ASF Sentinel-1 IW GRD-HD scenes acquired in the catalogue for 17 July–8 August 2026: two on 20 July and two on 1 August, matching frames 515 and 520 on the same Sentinel-1D descending path 34. No acquisitions on reported action dates 24 or 31 July. Two 12-day same-frame pre/post candidates are available for suitability review only; metadata is not a flood detection. |
 | Bangladesh Population and Housing Census 2022 — C01 Dhaka Division household, population and sex-ratio table | structured_mirror_rows_transcribed_and_cross_checked_official_yearbook | Administrative population source reconciliation and nested-unit arithmetic checks; use only after obtaining matching official polygons for a project-circle crosswalk. |
 | Bangladesh Statistical Yearbook 2024, Table 2.06 — Savar Paurashava 2022 | official_publication_table_extracted_and_cross_checked | Official BBS published administrative benchmark and cross-source discrepancy audit. |
 | AMRUT 2.0 approved project — VMC sewerage system and drainage network in Sevasi & Bhayli | official_approved_project_list_verified_contract_awarded | Dated institutional context and request lead for project alignment, drainage design drawings, work orders, asset geometry and commissioning records. |

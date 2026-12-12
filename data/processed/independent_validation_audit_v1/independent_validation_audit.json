@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analysis_version": "independent-event-validation-audit-v1",
-  "generated_utc": "2026-12-12T15:32:16.917445+00:00",
+  "generated_utc": "2026-12-12T15:43:28.520145+00:00",
   "audit_status": "limited_independent_evidence; no local satellite flood classification",
   "studies": {
     "savar": {
@@ -47,8 +47,51 @@
       "sentinel1_after_regional_rain_date_scene_count": 2,
       "sentinel1_first_after_regional_rain_date_days": 31,
       "sentinel1_geometry_group_count": 1,
-      "interpretation": "The 1 July 2019 publication date is not an event date. The two point geometries are representative RERA parcel anchors, not event GPS. Nearby OSM roads are screening candidates only; none is confirmed flooded."
+      "interpretation": "The 1 July 2019 publication date is not an event date. The two point geometries are representative RERA parcel anchors, not event GPS. Nearby OSM roads are screening candidates only; none is confirmed flooded.",
+      "sentinel1_2026_july_context": {
+        "scene_count": 4,
+        "acquisition_dates_india": [
+          "2026-07-20",
+          "2026-08-01"
+        ],
+        "reported_action_date_acquisition_counts_india": {
+          "2026-07-24": 0,
+          "2026-07-31": 0
+        },
+        "matched_frame_candidates": [
+          {
+            "frame_number": 520,
+            "dates": [
+              "2026-07-20",
+              "2026-08-01"
+            ]
+          },
+          {
+            "frame_number": 515,
+            "dates": [
+              "2026-07-20",
+              "2026-08-01"
+            ]
+          }
+        ],
+        "candidate_pair_count": 2,
+        "candidate_interval_days": 12,
+        "imagery_downloaded": false,
+        "imagery_classified": false,
+        "interpretation": "Two same-frame, same-orbit 12-day catalogue pre/post candidates are available. They are not flood detections; imagery, quality masks and independent event validation remain outstanding."
+      }
     }
+  },
+  "hazard_event_register": {
+    "event_record_count": 4,
+    "unique_event_ids": [
+      "BHY-PUMP-DEPLOYMENT-2026-07-31",
+      "BHY-TP3-TP4-2019-07",
+      "BHY-WATERLOGGING-2026-07-24",
+      "SAV-N5-2023-10-06"
+    ],
+    "bhayli_2026_records_reflect_catalogue": true,
+    "road_passability_not_inferred": true
   },
   "source_counts": {
     "total": 50,
@@ -62,12 +105,17 @@
     "bhayli_publication_date_not_event_date": true,
     "bhayli_candidate_roads_not_promoted_to_observed_flood": true,
     "bhayli_catalogue_not_classified": true,
+    "bhayli_2026_catalogue_date_counts_validated": true,
+    "bhayli_2026_same_frame_pre_post_candidates_validated": true,
+    "bhayli_2026_imagery_not_classified": true,
+    "hazard_register_matches_catalogue": true,
+    "hazard_register_does_not_infer_passability": true,
     "study_areas_kept_separate": true
   },
   "provenance": {
     "data/validation/independent_validation_sources.json": {
-      "sha256": "6ade74eb5bd14406ed1397dade66e2a8c342ee379a4b90722110f73132f28821",
-      "bytes": 75805
+      "sha256": "4574d2a0c5be80707ceb9664aafa437ea2aacb43eebd9b802b2db74db797254b",
+      "bytes": 76406
     },
     "data/processed/savar/observed_flood_evidence/savar_reported_waterlogging_evidence_2023.geojson": {
       "sha256": "88c56f9f8e7ecffd2772e5f0d92abc0c410923fe75f4e04457a081b14499d422",
@@ -85,9 +133,17 @@
       "sha256": "739587a4c28ca470312d1eb94907065e06cf0bd15fb5d5a431dbec4ea03d8489",
       "bytes": 10885
     },
+    "data/validation/hazard_event_validation_register.csv": {
+      "sha256": "5087def86ff3e69e71e038e19ae7fdced2513a7c8984d89b762f1eff79e16dce",
+      "bytes": 3657
+    },
     "data/raw/bhayli/sentinel1_catalog_2019_context.json": {
       "sha256": "58fc5a4d0a545aa0418694a451d84a1f50dd6c0b878c00bb5eaf3350b407436b",
       "bytes": 8501
+    },
+    "data/raw/bhayli/sentinel1_catalog_2026_july_context.json": {
+      "sha256": "d0e9fac054f7c8fc03a3c365e98e21320af3d206dec589674f39e95544392527",
+      "bytes": 6076
     }
   },
   "limitations": [
