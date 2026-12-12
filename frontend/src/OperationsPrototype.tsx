@@ -7,7 +7,7 @@ type Props = {
   studyName: string;
   isBhayli: boolean;
   apiBase?: string;
-  onScenarioResult?: (result: null) => void;
+  onScenarioResult?: (result: NetworkScenarioResult | null) => void;
 };
 
 function classify(samples: number[], watch: number, warning: number): AlertState {
@@ -173,6 +173,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
       const result = await runNetworkScenario(scenarioId, apiBase, controller.signal);
       if (controller.signal.aborted) return;
       setServerResult(result);
+      onScenarioResult?.(result);
       addLog(`Backend recomputation completed · ${result.facility_count} mapped facilities · ${result.closure.physical_segments_removed} physical segment(s) removed in hypothetical scenario`);
     } catch (error) {
       if (controller.signal.aborted) return;
