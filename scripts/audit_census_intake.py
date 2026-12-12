@@ -145,7 +145,7 @@ def main() -> None:
         _read(args.savar_csv), _read(args.bhayli_secondary_csv), _read(args.bhayli_official_crosswalk_csv)
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"status": result["status"], "errors": result["errors"]}, indent=2))
     if result["status"] != "pass":
         raise SystemExit(2)
