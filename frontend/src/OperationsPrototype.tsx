@@ -7,7 +7,7 @@ type Props = {
   studyName: string;
   isBhayli: boolean;
   apiBase?: string;
-  onScenarioResult?: (result: null) => void;
+  onScenarioResult?: (result: NetworkScenarioResult | null) => void;
 };
 
 function classify(samples: number[], watch: number, warning: number): AlertState {
@@ -29,7 +29,7 @@ export function buildIncidentDecisionRecord(input: {
   warningThresholdCm: number;
   alertState: AlertState;
   operatorAcknowledged: boolean;
-  demoFieldCheckRecorded: boolean;
+  scenarioAssumptionReviewed: boolean;
   scenarioResult: NetworkScenarioResult | null;
 }) {
   return {
@@ -46,7 +46,7 @@ export function buildIncidentDecisionRecord(input: {
     },
     alert_state: input.alertState,
     operator_acknowledged: input.operatorAcknowledged,
-    demo_field_check_recorded: input.demoFieldCheckRecorded,
+    scenario_assumption_reviewed: input.scenarioAssumptionReviewed,
     network_scenario: input.scenarioResult
       ? {
           scenario_id: input.scenarioResult.scenario_id,
@@ -54,12 +54,13 @@ export function buildIncidentDecisionRecord(input: {
           generated_utc: input.scenarioResult.generated_utc,
           physical_segments_removed: input.scenarioResult.closure.physical_segments_removed,
           facility_count: input.scenarioResult.facility_count,
+          population_access: input.scenarioResult.population_access,
         }
       : null,
     network_result: input.scenarioResult,
     limitations: [
       "All water-level samples are synthetic manual test inputs, not sensor observations.",
-      "The demo field-check flag records a software workflow step, not a real inspection.",
+      "The scenario-assumption review flag records a software workflow step, not a field inspection or independent verification.",
       "The selected network scenario is a fixed hypothetical closure and is not inferred from sensor readings.",
       "No real road status, public warning, or authority decision is changed.",
     ],
@@ -74,7 +75,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
   const [sensorAvailable, setSensorAvailable] = useState(true);
   const [staleInput, setStaleInput] = useState(false);
   const [reviewed, setReviewed] = useState(false);
-  const [fieldChecked, setFieldChecked] = useState(false);
+  const [scenarioAssumptionReviewed, setScenarioAssumptionReviewed] = useState(false);
   const [serverRunning, setServerRunning] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [serverResult, setServerResult] = useState<NetworkScenarioResult | null>(null);
@@ -87,16 +88,17 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     setServerRunning(false);
     setServerError(null);
     setServerResult(null);
+    onScenarioResult?.(null);
     setServerFacilitySearch("");
     setSamples([]);
     setStaleInput(false);
     setReviewed(false);
-    setFieldChecked(false);
+    setScenarioAssumptionReviewed(false);
     return () => {
       serverRequestRef.current?.abort();
       serverRequestRef.current = null;
     };
-  }, [isBhayli, apiBase]);
+  }, [isBhayli, apiBase, onScenarioResult]);
   const [log, setLog] = useState<string[]>([
     "Prototype session opened · synthetic input only · no live device connected",
   ]);
@@ -130,7 +132,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     setSamples((current) => [...current, reading].slice(-20));
     setStaleInput(false);
     setReviewed(false);
-    setFieldChecked(false);
+    setScenarioAssumptionReviewed(false);
     clearScenarioResult();
     addLog(`Synthetic water-level sample recorded · ${reading} cm`);
   }
@@ -139,7 +141,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     if (!sensorAvailable || samples.length === 0 || staleInput) return;
     setStaleInput(true);
     setReviewed(false);
-    setFieldChecked(false);
+    setScenarioAssumptionReviewed(false);
     clearScenarioResult();
     addLog("Synthetic sample marked stale · state becomes UNKNOWN until a fresh sample arrives");
   }
@@ -149,19 +151,20 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     addLog("Operator acknowledged advisory · demonstration only");
   }
 
-  function completeFieldCheck() {
-    setFieldChecked(true);
-    addLog("Field-check step completed in prototype · not a real inspection");
+  function confirmScenarioAssumption() {
+    setScenarioAssumptionReviewed(true);
+    addLog("Hypothetical disruption assumption reviewed · remote evidence only; no site inspection claimed");
   }
 
   async function runReproducibleScenario() {
-    if (serverRunning || !reviewed || !fieldChecked || !["watch", "warning"].includes(alertState)) return;
+    if (serverRunning || !reviewed || !scenarioAssumptionReviewed || !["watch", "warning"].includes(alertState)) return;
     const controller = new AbortController();
     serverRequestRef.current?.abort();
     serverRequestRef.current = controller;
     setServerRunning(true);
     setServerError(null);
     setServerResult(null);
+    onScenarioResult?.(null);
     const scenarioId = isBhayli ? "bhayli_ford" : "savar_n5_2023";
     try {
       const catalog = await fetchNetworkScenarios(apiBase, controller.signal);
@@ -173,6 +176,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
       const result = await runNetworkScenario(scenarioId, apiBase, controller.signal);
       if (controller.signal.aborted) return;
       setServerResult(result);
+      onScenarioResult?.(result);
       addLog(`Backend recomputation completed · ${result.facility_count} mapped facilities · ${result.closure.physical_segments_removed} physical segment(s) removed in hypothetical scenario`);
     } catch (error) {
       if (controller.signal.aborted) return;
@@ -196,7 +200,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
       warningThresholdCm: warningThreshold,
       alertState,
       operatorAcknowledged: reviewed,
-      demoFieldCheckRecorded: fieldChecked,
+      scenarioAssumptionReviewed: scenarioAssumptionReviewed,
       scenarioResult: serverResult,
     });
     const blob = new Blob([JSON.stringify(record, null, 2)], { type: "application/json" });
@@ -255,7 +259,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
   }
 
   function completeRecovery() {
-    setFieldChecked(false);
+    setScenarioAssumptionReviewed(false);
     setReviewed(false);
     clearScenarioResult();
     addLog("Demonstration workflow reset · no real road status changed");
@@ -266,7 +270,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     setStaleInput(false);
     setSensorAvailable((available) => !available);
     setReviewed(false);
-    setFieldChecked(false);
+    setScenarioAssumptionReviewed(false);
     clearScenarioResult();
     addLog(sensorAvailable ? "Synthetic feed interrupted · status becomes UNKNOWN" : "Synthetic demo feed restored");
   }
@@ -325,8 +329,8 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
           </div>
           <p className="ops-muted">Illustrative thresholds for software testing only. A surveyed road datum and authority-approved safe-passage criteria are required before deployment.</p>
           <div className="ops-thresholds">
-            <label className="ops-field"><span>Watch threshold (cm)</span><input type="number" min="0" max="99" value={watchThreshold} onChange={(event) => { setWatchThreshold(Number(event.target.value)); setReviewed(false); setFieldChecked(false); clearScenarioResult(); }} /></label>
-            <label className="ops-field"><span>Warning threshold (cm)</span><input type="number" min="1" max="100" value={warningThreshold} onChange={(event) => { setWarningThreshold(Number(event.target.value)); setReviewed(false); setFieldChecked(false); clearScenarioResult(); }} /></label>
+            <label className="ops-field"><span>Watch threshold (cm)</span><input type="number" min="0" max="99" value={watchThreshold} onChange={(event) => { setWatchThreshold(Number(event.target.value)); setReviewed(false); setScenarioAssumptionReviewed(false); clearScenarioResult(); }} /></label>
+            <label className="ops-field"><span>Warning threshold (cm)</span><input type="number" min="1" max="100" value={warningThreshold} onChange={(event) => { setWarningThreshold(Number(event.target.value)); setReviewed(false); setScenarioAssumptionReviewed(false); clearScenarioResult(); }} /></label>
           </div>
           {!thresholdsValid && <p className="ops-error" role="alert">Warning threshold must be greater than the watch threshold. Alert state is UNKNOWN.</p>}
           <div className="ops-rule"><strong>Minimum 3 valid samples · 3 of the last 5</strong><span>are required to classify Watch or Warning. Fewer samples or stale data means UNKNOWN, never safe.</span></div>
@@ -341,14 +345,14 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
             <div><span className="ops-step">03 / VERIFY</span><h3>Human review</h3></div>
             <span className="ops-tag">AUTHORITY CONTROL</span>
           </div>
-          <p className="ops-muted">Sensor thresholds create an advisory, not a road closure. A designated person must review the signal and verify conditions on site.</p>
+          <p className="ops-muted">Sensor thresholds create an advisory, not a road closure. A designated reviewer must assess the data quality and explicitly accept the selected hypothetical disruption assumption. This remote workflow does not claim a site inspection.</p>
           <div className="ops-checklist">
             <div data-done={reviewed}><i>{reviewed ? "✓" : "1"}</i><span>Operator reviews alert and data quality</span></div>
-            <div data-done={fieldChecked}><i>{fieldChecked ? "✓" : "2"}</i><span>Field-check step is recorded</span></div>
+            <div data-done={scenarioAssumptionReviewed}><i>{scenarioAssumptionReviewed ? "✓" : "2"}</i><span>Scenario assumption review is recorded</span></div>
             
           </div>
           <button className="ops-primary" type="button" onClick={acknowledge} disabled={alertState === "normal" || alertState === "unknown" || reviewed}>Acknowledge advisory</button>
-          <button className="ops-secondary" type="button" onClick={completeFieldCheck} disabled={!reviewed || fieldChecked}>Record demo field check</button>
+          <button className="ops-secondary" type="button" onClick={confirmScenarioAssumption} disabled={!reviewed || scenarioAssumptionReviewed}>Confirm scenario assumption</button>
         </article>
 
         <article className="ops-card ops-network">
@@ -356,8 +360,8 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
             <div><span className="ops-step">04 / PRESERVE ACCESS</span><h3>Road-network response</h3></div>
             <span className="ops-tag">BACKEND RECOMPUTATION</span>
           </div>
-          <p className="ops-muted">After a Watch/Warning advisory is acknowledged and the demo field-check step is recorded, run the committed study scenario through FastAPI. This gates the workflow on human review; the fixed hypothetical closure is not inferred from the synthetic readings and does not change a real road status.</p>
-          <button className="ops-primary" type="button" onClick={runReproducibleScenario} disabled={serverRunning || !reviewed || !fieldChecked || (alertState !== "watch" && alertState !== "warning")}>
+          <p className="ops-muted">After a Watch/Warning advisory is acknowledged and the hypothetical disruption assumption is explicitly reviewed, run the committed study scenario through FastAPI. The fixed closure is a selected stress-test assumption, not a flood detection or road-status decision; synthetic readings do not infer the closure.</p>
+          <button className="ops-primary" type="button" onClick={runReproducibleScenario} disabled={serverRunning || !reviewed || !scenarioAssumptionReviewed || (alertState !== "watch" && alertState !== "warning")}>
             {serverRunning ? "Recomputing network…" : `Run ${isBhayli ? "Bhayli ford" : "Savar N5"} server scenario`}
           </button>
           {serverError && <p className="ops-error" role="alert">Backend scenario could not run: {serverError}. Check the API service and VITE_API_URL configuration.</p>}
@@ -365,6 +369,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
             <strong>Server recomputation complete · {new Date(serverResult.generated_utc).toLocaleString()}</strong>
             <span>Graph: {serverResult.graph.nodes.toLocaleString()} nodes · {serverResult.graph.directed_edges.toLocaleString()} directed edges</span>
             <span>Closure assumption: OSM way {serverResult.closure.way_id} · {serverResult.closure.physical_segments_removed} physical segment(s) removed · {serverResult.closure.total_removed_edge_length_m.toFixed(1)} m</span>
+            <details><summary>Exact removed OSM segment identities ({serverResult.closure.segments.length})</summary><ul>{serverResult.closure.segments.map((segment) => <li key={segment.segment_key}>Way {segment.way_id} · nodes {segment.source_u}–{segment.source_v} · {segment.length_m.toFixed(1)} m · {segment.segment_key}</li>)}</ul></details>
             <div className="ops-server-directions">
               {(["origin_to_facility", "facility_to_origin"] as const).map((direction) => {
                 const summary = serverResult.directions[direction];
@@ -374,6 +379,19 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
                   <span>Median detour among affected routes: {summary.median_detour_m_affected_routes === null ? "—" : `${summary.median_detour_m_affected_routes.toFixed(1)} m`}</span>
                 </div>;
               })}
+            </div>
+            <div className="ops-server-directions" aria-label="Population-weighted healthcare access impact">
+              <b>Population-weighted healthcare access · same closure graph</b>
+              {serverResult.population_access.status === "computed" ? <>
+                <span>WorldPop {serverResult.population_access.population_year ?? "year not stated"} · {serverResult.population_access.population_source ?? "source metadata unavailable"} · {serverResult.population_access.cell_count.toLocaleString()} cells</span>
+                {serverResult.population_access.population_method && <span>Method: {serverResult.population_access.population_method}</span>}
+                <span>Modelled population total: {Math.round(serverResult.population_access.population_estimate).toLocaleString()} · cell-weight sum: {Math.round(serverResult.population_access.population_cell_weight_total).toLocaleString()}</span>
+                <span>{Math.round(serverResult.population_access.population_with_baseline_route).toLocaleString()} reachable at baseline → {Math.round(serverResult.population_access.population_with_closure_route).toLocaleString()} after closure</span>
+                <span>Baseline unreachable: {Math.round(serverResult.population_access.baseline_unreachable_population).toLocaleString()}</span>
+                <span>{Math.round(serverResult.population_access.population_newly_unreachable).toLocaleString()} newly unreachable · {Math.round(serverResult.population_access.population_with_longer_route).toLocaleString()} with longer routes</span>
+                <span>Weighted mean distance: {serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m / 1000).toFixed(2) + " km"} baseline → {serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m / 1000).toFixed(2) + " km"} disrupted · mean detour {serverResult.population_access.weighted_mean_detour_m === null ? "—" : Math.round(serverResult.population_access.weighted_mean_detour_m).toLocaleString() + " m"}</span>
+                <details><summary>Population-impact limitations</summary><ul>{serverResult.population_access.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
+              </> : <span>Population impact unavailable: {serverResult.population_access.reason}. Route recomputation remains available; no substitute closure is used.</span>}
             </div>
             <span>Origin: OSM node {serverResult.origin.node_id} · snap offset {serverResult.origin.snap_distance_m.toFixed(1)} m · {serverResult.origin.location_basis}</span>
             <span>{serverResult.scenario_assumption}</span>
@@ -402,7 +420,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
           {!serverResult && !serverError && <div className="ops-placeholder" role="status">
             No server scenario has been run in this session. The static map analysis remains available independently; this action requires a reachable backend with committed study inputs.
           </div>}
-          <button className="ops-secondary" type="button" onClick={completeRecovery} disabled={!reviewed && !fieldChecked}>
+          <button className="ops-secondary" type="button" onClick={completeRecovery} disabled={!reviewed && !scenarioAssumptionReviewed}>
             Reset demonstration workflow
           </button>
         </article>      </div>
@@ -410,7 +428,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
       <div className="ops-footer-grid">
         <section className="ops-card ops-log">
           <div className="ops-card-head"><div><span className="ops-step">AUDIT TRAIL</span><h3>Session event log</h3><p className="ops-log-note">Local browser action time · session only, not persistent</p></div>
-            <button className="ops-text-button" type="button" onClick={() => { setSamples([]); setReviewed(false); setFieldChecked(false); clearScenarioResult(); setLog(["Prototype session reset · no live device connected"]); }}>Reset session</button>
+            <button className="ops-text-button" type="button" onClick={() => { setSamples([]); setReviewed(false); setScenarioAssumptionReviewed(false); clearScenarioResult(); setLog(["Prototype session reset · no live device connected"]); }}>Reset session</button>
           </div>
           <ol>{log.map((entry, index) => <li key={`${entry}-${index}`}>{entry}</li>)}</ol>
         </section>

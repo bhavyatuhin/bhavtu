@@ -105,6 +105,7 @@ export interface NetworkScenarioResult {
     physical_segments_removed: number;
     total_removed_edge_length_m: number;
     oneway_tags: string[];
+    segments: Array<{ segment_key: string; way_id: string; source_u: string; source_v: string; length_m: number }>;
   };
   graph: {
     nodes: number;
@@ -115,6 +116,27 @@ export interface NetworkScenarioResult {
     maximum_node_coordinate_spread_m: number;
   };
   facility_count: number;
+  population_access:
+    | {
+        status: "computed";
+        study_id: "savar" | "bhayli";
+        population_year: number | null;
+        population_source: string | null;
+        population_method: string | null;
+        population_estimate: number;
+        population_cell_weight_total: number;
+        population_with_baseline_route: number;
+        population_with_closure_route: number;
+        population_newly_unreachable: number;
+        population_with_longer_route: number;
+        baseline_unreachable_population: number;
+        weighted_mean_nearest_healthcare_distance_baseline_m: number | null;
+        weighted_mean_nearest_healthcare_distance_closure_m: number | null;
+        weighted_mean_detour_m: number | null;
+        cell_count: number;
+        limitations: string[];
+      }
+    | { status: "unavailable"; study_id: "savar" | "bhayli"; reason: string };
   directions: {
     origin_to_facility: NetworkDirectionSummary;
     facility_to_origin: NetworkDirectionSummary;

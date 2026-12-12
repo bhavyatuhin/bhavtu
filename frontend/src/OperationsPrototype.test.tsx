@@ -9,7 +9,7 @@ function prepareReviewedWarning() {
   fireEvent.click(add);
   fireEvent.click(add);
   fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-  fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+  fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
 }
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -28,7 +28,7 @@ describe("OperationsPrototype", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("requires three warning samples and human verification before recording the field check", () => {
+  it("requires three warning samples and human verification before confirming the scenario assumption", () => {
     render(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli />);
 
     const slider = screen.getByRole("slider", { name: "Synthetic water level reading" });
@@ -44,11 +44,11 @@ describe("OperationsPrototype", () => {
     expect(acknowledge).toBeEnabled();
     fireEvent.click(acknowledge);
 
-    const fieldCheck = screen.getByRole("button", { name: "Record demo field check" });
-    expect(fieldCheck).toBeEnabled();
-    fireEvent.click(fieldCheck);
-    expect(fieldCheck).toBeDisabled();
-    expect(screen.getByText(/Field-check step completed in prototype/)).toBeInTheDocument();
+    const scenarioReview = screen.getByRole("button", { name: "Confirm scenario assumption" });
+    expect(scenarioReview).toBeEnabled();
+    fireEvent.click(scenarioReview);
+    expect(scenarioReview).toBeDisabled();
+    expect(screen.getByText(/Hypothetical disruption assumption reviewed/)).toBeInTheDocument();
   });
 
   it("shows UNKNOWN during a synthetic feed outage and restores without inventing samples", () => {
@@ -77,14 +77,14 @@ describe("OperationsPrototype", () => {
     fireEvent.click(add);
     expect(screen.getByText("WARNING")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-    fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Simulate stale reading" }));
     expect(screen.getByText("UNKNOWN")).toBeInTheDocument();
     expect(screen.getByText(/Latest synthetic reading marked stale/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Stale input · add a fresh sample/ })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Acknowledge advisory" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Record demo field check" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Confirm scenario assumption" })).toBeDisabled();
 
     fireEvent.click(add);
     expect(screen.getByText("WARNING")).toBeInTheDocument();
@@ -108,10 +108,10 @@ describe("OperationsPrototype", () => {
     fireEvent.click(add);
     fireEvent.click(add);
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-    fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
 
     fireEvent.change(screen.getByLabelText("Warning threshold (cm)"), { target: { value: "55" } });
-    expect(screen.getByRole("button", { name: "Record demo field check" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Confirm scenario assumption" })).toBeDisabled();
   });
 
   it("resets the demonstration workflow without contacting a service", () => {
@@ -126,12 +126,12 @@ describe("OperationsPrototype", () => {
     fireEvent.click(add);
     fireEvent.click(add);
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-    fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
     fireEvent.click(screen.getByRole("button", { name: "Reset demonstration workflow" }));
 
     expect(screen.getByText("WARNING")).toBeInTheDocument();
     expect(screen.getByText(/Demonstration workflow reset/)).toBeInTheDocument();
-    expect(screen.getByText("Field-check step is recorded").closest("div")).toHaveAttribute("data-done", "false");
+    expect(screen.getByText("Scenario assumption review is recorded").closest("div")).toHaveAttribute("data-done", "false");
     expect(onScenarioResult).toHaveBeenCalledWith(null);
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -144,9 +144,28 @@ describe("OperationsPrototype", () => {
       generated_utc: "2026-12-10T18:00:00Z",
       scenario_assumption: "Hypothetical full closure of the selected mapped road segment.",
       origin: { node_id: "123", snap_distance_m: 4, location_basis: "mapped event landmark proxy" },
-      closure: { way_id: "384957857", directed_edges_removed: 1, physical_segments_removed: 1, total_removed_edge_length_m: 111.08, oneway_tags: ["yes"] },
+      closure: { way_id: "384957857", directed_edges_removed: 1, physical_segments_removed: 1, total_removed_edge_length_m: 111.08, oneway_tags: ["yes"], segments: [{ segment_key: "384957857:123:456:0", way_id: "384957857", source_u: "123", source_v: "456", length_m: 111.08 }] },
       graph: { nodes: 5537, directed_edges: 11583, directed_edges_after_closure: 11582, skipped_road_features: 0, nodes_spread_over_1m: 0, maximum_node_coordinate_spread_m: 0 },
       facility_count: 95,
+      population_access: {
+        status: "computed",
+        study_id: "savar",
+        population_year: 2025,
+        population_source: "WorldPop test fixture",
+        population_method: "Boundary-weighted test fixture",
+        population_estimate: 1000,
+        population_cell_weight_total: 1000,
+        population_with_baseline_route: 1000,
+        population_with_closure_route: 900,
+        population_newly_unreachable: 100,
+        population_with_longer_route: 250,
+        baseline_unreachable_population: 0,
+        weighted_mean_nearest_healthcare_distance_baseline_m: 1200,
+        weighted_mean_nearest_healthcare_distance_closure_m: 1500,
+        weighted_mean_detour_m: 300,
+        cell_count: 12,
+        limitations: ["Population weights are modelled gridded estimates, not census observations."],
+      },
       directions: {
         origin_to_facility: { baseline_reachable: 95, closure_reachable: 95, newly_unreachable: 0, facilities_with_longer_routes: 30, median_detour_m_all_routes: 0, median_detour_m_affected_routes: 322.77, maximum_detour_m: 800 },
         facility_to_origin: { baseline_reachable: 93, closure_reachable: 93, newly_unreachable: 0, facilities_with_longer_routes: 0, median_detour_m_all_routes: 0, median_detour_m_affected_routes: null, maximum_detour_m: null },
@@ -170,15 +189,21 @@ describe("OperationsPrototype", () => {
       .mockResolvedValueOnce({ ok: true, json: async () => result });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} apiBase="https://api.example.test" />);
+    const onScenarioResult = vi.fn();
+    render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} apiBase="https://api.example.test" onScenarioResult={onScenarioResult} />);
     expect(fetchMock).not.toHaveBeenCalled();
     prepareReviewedWarning();
     expect(screen.getByRole("button", { name: "Run Savar N5 server scenario" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Run Savar N5 server scenario" }));
 
     expect(await screen.findByText(/Server recomputation complete/)).toBeInTheDocument();
+    expect(onScenarioResult).toHaveBeenCalledWith(result);
     expect(screen.getByText(/95 mapped facilities/)).toBeInTheDocument();
     expect(screen.getByText(/30 longer routes/)).toBeInTheDocument();
+    expect(screen.getByText(/100 newly unreachable/)).toBeInTheDocument();
+    expect(screen.getByText(/same closure graph/)).toBeInTheDocument();
+    expect(screen.getByText(/384957857:123:456:0/)).toBeInTheDocument();
+    expect(screen.getByText(/Modelled population total: 1,000/)).toBeInTheDocument();
     expect(screen.getByText(/Hypothetical road closure only/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Download full server JSON" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Download facility impact CSV" })).toBeInTheDocument();
@@ -211,8 +236,9 @@ describe("OperationsPrototype", () => {
     expect(decisionRecord.evidence_class).toBe("synthetic");
     expect(decisionRecord.live_sensor_connected).toBe(false);
     expect(decisionRecord.operator_acknowledged).toBe(true);
-    expect(decisionRecord.demo_field_check_recorded).toBe(true);
+    expect(decisionRecord.scenario_assumption_reviewed).toBe(true);
     expect(decisionRecord.network_scenario.scenario_id).toBe("savar_n5_2023");
+    expect(decisionRecord.network_scenario.population_access.population_newly_unreachable).toBe(100);
     expect(decisionRecord.limitations).toContain("The selected network scenario is a fixed hypothetical closure and is not inferred from sensor readings.");
 
     fireEvent.click(screen.getByText(/Facility route matrix/));
@@ -225,21 +251,24 @@ describe("OperationsPrototype", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Add synthetic sample" }));
     expect(screen.queryByLabelText("Server-side network scenario result")).not.toBeInTheDocument();
+    expect(onScenarioResult).toHaveBeenLastCalledWith(null);
     expect(screen.getByRole("button", { name: "Run Savar N5 server scenario" })).toBeDisabled();
   });
 
   it("aborts an in-flight scenario and clears results when the study area changes", () => {
     const fetchMock = vi.fn((_input: RequestInfo | URL, _init?: RequestInit) => new Promise<Response>(() => undefined));
+    const onScenarioResult = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const { rerender } = render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} />);
+    const { rerender } = render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} onScenarioResult={onScenarioResult} />);
     prepareReviewedWarning();
     fireEvent.click(screen.getByRole("button", { name: "Run Savar N5 server scenario" }));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const signal = fetchMock.mock.calls[0][1]?.signal as AbortSignal;
     expect(signal.aborted).toBe(false);
 
-    rerender(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli />);
+    rerender(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli onScenarioResult={onScenarioResult} />);
     expect(signal.aborted).toBe(true);
+    expect(onScenarioResult).toHaveBeenLastCalledWith(null);
     expect(screen.getByRole("button", { name: "Run Bhayli ford server scenario" })).toBeDisabled();
     expect(screen.queryByLabelText("Server-side network scenario result")).not.toBeInTheDocument();
   });
@@ -276,11 +305,11 @@ describe("incident decision record", () => {
     const record = buildIncidentDecisionRecord({
       studyId: "savar", generatedUtc: "2026-12-11T12:00:00Z", samplesCm: [50, 50, 50],
       watchThresholdCm: 30, warningThresholdCm: 45, alertState: "warning",
-      operatorAcknowledged: true, demoFieldCheckRecorded: true, scenarioResult: null,
+      operatorAcknowledged: true, scenarioAssumptionReviewed: true, scenarioResult: null,
     });
     expect(record.evidence_class).toBe("synthetic");
     expect(record.live_sensor_connected).toBe(false);
-    expect(record.demo_field_check_recorded).toBe(true);
+    expect(record.scenario_assumption_reviewed).toBe(true);
     expect(record.network_scenario).toBeNull();
     expect(record.limitations).toHaveLength(4);
   });

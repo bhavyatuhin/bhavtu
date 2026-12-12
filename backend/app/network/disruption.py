@@ -6,6 +6,7 @@ hydraulic capacity, emergency travel time or a real-world road closure.
 
 from __future__ import annotations
 
+import json
 import math
 from collections import defaultdict
 from datetime import UTC, datetime
@@ -275,6 +276,136 @@ def nearest_node(point: Any, graph: nx.MultiDiGraph) -> tuple[str, float]:
     if best_id is None:
         raise ValueError("Cannot snap to an empty road graph.")
     return str(best_id), float(best_distance)
+
+
+def population_access_summary(
+    graph: nx.MultiDiGraph,
+    graph_closed: nx.MultiDiGraph,
+    facilities: list[dict[str, Any]],
+    population_cells_path: Path,
+    *,
+    study_id: str,
+) -> dict[str, Any]:
+    """Recompute population-weighted nearest-healthcare access on this exact closure graph."""
+    if not population_cells_path.is_file():
+        return {
+            "status": "unavailable",
+            "reason": "Population-cell dataset is not present in this deployment.",
+            "study_id": study_id,
+        }
+
+    with population_cells_path.open(encoding="utf-8") as stream:
+        dataset = json.load(stream)
+    if dataset.get("study_area_id") != study_id:
+        raise ValueError("Population-cell dataset study_area_id does not match the scenario.")
+    cells = dataset.get("cells")
+    if not isinstance(cells, list) or not cells:
+        raise ValueError("Population-cell dataset must contain a non-empty cells array.")
+
+    def nearest_facility_distances(network: nx.MultiDiGraph) -> dict[str, float]:
+        reverse = network.reverse(copy=True)
+        source = ("__r_access_population_source__", study_id)
+        while source in reverse:
+            source = (*source, "unique")
+        reverse.add_node(source)
+        for facility in facilities:
+            node = str(facility["facility_node"])
+            if node not in reverse:
+                continue
+            snap_distance = float(facility["facility_snap_distance_m"])
+            if not math.isfinite(snap_distance) or snap_distance < 0:
+                raise ValueError("Facility snap distances must be finite and non-negative.")
+            reverse.add_edge(source, node, length_m=snap_distance)
+        if reverse.out_degree(source) == 0:
+            return {}
+        distances = nx.single_source_dijkstra_path_length(reverse, source, weight="length_m")
+        return {
+            str(node): float(distance) for node, distance in distances.items() if node != source
+        }
+
+    baseline_distances = nearest_facility_distances(graph)
+    closure_distances = nearest_facility_distances(graph_closed)
+    total = 0.0
+    baseline_reachable = 0.0
+    closure_reachable = 0.0
+    newly_unreachable = 0.0
+    longer_route = 0.0
+    baseline_weighted = 0.0
+    closure_weighted = 0.0
+    detour_weighted = 0.0
+    comparison_weight = 0.0
+    valid_cell_count = 0
+
+    for cell in cells:
+        if not isinstance(cell, dict):
+            raise ValueError("Population-cell entries must be objects.")
+        node_value = normalize_id(cell.get("node_id"))
+        population = float(cell.get("population", 0))
+        snap_distance = float(cell.get("snap_distance_m", 0) or 0)
+        if not math.isfinite(population) or population < 0:
+            raise ValueError("Population cell weights must be finite and non-negative.")
+        if not math.isfinite(snap_distance) or snap_distance < 0:
+            raise ValueError("Population cell snap distances must be finite and non-negative.")
+        if population <= 0:
+            continue
+        valid_cell_count += 1
+        total += population
+        if node_value is None:
+            continue
+        before = baseline_distances.get(node_value)
+        after = closure_distances.get(node_value)
+        if before is not None:
+            baseline_reachable += population
+            baseline_weighted += population * (before + snap_distance)
+        if after is not None:
+            closure_reachable += population
+            closure_weighted += population * (after + snap_distance)
+        if before is not None and after is None:
+            newly_unreachable += population
+        if before is not None and after is not None:
+            comparison_weight += population
+            delta = after - before
+            detour_weighted += population * delta
+            if delta > 5:
+                longer_route += population
+
+    return {
+        "status": "computed",
+        "study_id": study_id,
+        "population_year": dataset.get("population_year"),
+        "population_source": dataset.get("population_source"),
+        "population_method": dataset.get("method"),
+        "population_estimate": float(dataset.get("population_total", total)),
+        "population_cell_weight_total": total,
+        "population_with_baseline_route": baseline_reachable,
+        "population_with_closure_route": closure_reachable,
+        "population_newly_unreachable": newly_unreachable,
+        "population_with_longer_route": longer_route,
+        "baseline_unreachable_population": max(0.0, total - baseline_reachable),
+        "weighted_mean_nearest_healthcare_distance_baseline_m": (
+            baseline_weighted / baseline_reachable if baseline_reachable else None
+        ),
+        "weighted_mean_nearest_healthcare_distance_closure_m": (
+            closure_weighted / closure_reachable if closure_reachable else None
+        ),
+        "weighted_mean_detour_m": (
+            detour_weighted / comparison_weight if comparison_weight else None
+        ),
+        "cell_count": valid_cell_count,
+        "limitations": [
+            "Population weights are modelled gridded estimates, not census observations.",
+            (
+                "Healthcare features and their road-network snaps are not independently "
+                "field verified."
+            ),
+            (
+                "Population-cell and facility snap offsets are included in the "
+                "reported network distances."
+            ),
+            "Distances are network distances, not travel times or proof of service availability.",
+            "The same exact directed closure graph used for route recomputation is used here.",
+        ],
+    }
 
 
 def route_result(
@@ -582,6 +713,34 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
         data["segment_key"]: data["length_m"] for _, _, _, data in closure_edges
     }
     target_length = sum(unique_closed_segments.values())
+    closure_segment_records = [
+        {
+            "segment_key": data["segment_key"],
+            "way_id": data["way_id"],
+            "source_u": data["source_u"],
+            "source_v": data["source_v"],
+            "length_m": float(data["length_m"]),
+        }
+        for data in sorted(
+            {data["segment_key"]: data for _, _, _, data in closure_edges}.values(),
+            key=lambda item: item["segment_key"],
+        )
+    ]
+    population_cells_path = (
+        data_dir
+        / "processed"
+        / config["study_id"]
+        / "engineering"
+        / "population_weighted_access_v1"
+        / "population_cells.json"
+    )
+    population_access = population_access_summary(
+        graph,
+        graph_closed,
+        facilities_rows,
+        population_cells_path,
+        study_id=config["study_id"],
+    )
     for segment_key in unique_closed_segments:
         edge_data = next(
             data for _, _, _, data in closure_edges if data["segment_key"] == segment_key
@@ -642,6 +801,7 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             "physical_segments_removed": len(closure_segment_keys),
             "total_removed_edge_length_m": target_length,
             "oneway_tags": closure_oneway,
+            "segments": closure_segment_records,
         },
         "graph": {
             **graph_quality,
@@ -663,6 +823,7 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             ),
         },
         "facility_count": len(results),
+        "population_access": population_access,
         "facility_snap_summary": {
             "count": len(facility_snap_distances),
             "median_m": float(pd.Series(facility_snap_distances).median())
@@ -687,5 +848,10 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             "roads": str(roads_path.relative_to(data_dir)),
             "facilities": str(facilities_path.relative_to(data_dir)),
             "origin": str(origin_path.relative_to(data_dir)) if origin_path else None,
+            "population_cells": (
+                str(population_cells_path.relative_to(data_dir))
+                if population_cells_path.is_file()
+                else None
+            ),
         },
     }
