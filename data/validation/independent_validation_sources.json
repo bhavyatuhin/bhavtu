@@ -827,6 +827,52 @@
         "Registry listing does not establish current opening, staffing, emergency service availability, public eligibility, response time or capacity.",
         "Dataset is labelled through 7 October 2026; it is not a real-time operational feed."
       ]
+    },
+    {
+      "source_id": "crp_savar_operator_location",
+      "name": "CRP Bangladesh — Savar head-office contact and location page",
+      "provider": "Centre for the Rehabilitation of the Paralysed (CRP)",
+      "url": "https://www.crp-bangladesh.org/contact",
+      "geography": [
+        "Savar",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "healthcare_facility_location",
+        "operator_contact"
+      ],
+      "status": "official_operator_page_and_map_link_verified",
+      "independent_of_current_model": true,
+      "spatial_detail": "Official contact page identifies CRP Savar, Chapain, Savar, Dhaka-1343 and links to a Google Maps place pin resolving to 23.8566069 N, 90.2657922 E.",
+      "validation_use": "Remote location evidence for the CRP Savar candidate; map point is approximately 41.5 m from OSM node 621454326.",
+      "limitations": [
+        "Map pin is operator-linked third-party map content, not a surveyed facility footprint or entrance.",
+        "Coordinate proximity does not alone prove that the OSM node represents the full facility or its access point.",
+        "Operator information does not independently establish current staffing, emergency service, public eligibility or capacity.",
+        "CRP is a rehabilitation institution; it must not be assumed to provide general emergency-hospital services."
+      ]
+    },
+    {
+      "source_id": "who_searo_crp_savar",
+      "name": "WHO South-East Asia Digital Online Database of Public Health Institutions — CRP Savar",
+      "provider": "World Health Organization Regional Office for South-East Asia",
+      "url": "https://apps.searo.who.int/PHI/Institute/Details/30",
+      "geography": [
+        "Savar",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "health_institution_registry"
+      ],
+      "status": "official_institution_record_verified",
+      "independent_of_current_model": true,
+      "spatial_detail": "WHO SEARO Institute ID 30 identifies The Centre for the Rehabilitation of the Paralysed (CRP), Savar, at CRP-Chapain, Savar, Dhaka 1343.",
+      "validation_use": "Independent institutional-name and address corroboration for the CRP Savar location candidate.",
+      "limitations": [
+        "Record supplies an address but no coordinates or facility-footprint geometry.",
+        "WHO institutional listing does not prove current operating status, staffing, emergency availability, public access or capacity.",
+        "Does not independently verify the OSM point geometry."
+      ]
     }
   ]
 }
