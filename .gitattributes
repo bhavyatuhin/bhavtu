@@ -40,3 +40,13 @@ data/processed/healthcare_intervention_optimisation_v1/*.csv -filter -diff -merg
 data/validation/bhayli_census_2011_ward_crosswalk.csv -filter -diff -merge text
 data/validation/dghs_savar_single_profile_record_20261212.csv -filter -diff -merge text
 data/validation/healthcare_facility_verification.csv -filter -diff -merge text
+
+# Small validation CSVs are reviewable source tables, not LFS payloads.
+data/validation/bhayli_census_2011_ward_secondary_lead.csv -filter -diff -merge text
+data/validation/hazard_event_validation_register.csv -filter -diff -merge text
+data/validation/osm_road_condition_tag_coverage.csv -filter -diff -merge text
+data/validation/road_condition_source_register.csv -filter -diff -merge text
+data/validation/savar_bbs_2022_c01_household_population_mirror.csv -filter -diff -merge text
+data/validation/savar_bbs_2022_union_census_u01_mirror.csv -filter -diff -merge text
+data/validation/savar_bbs_yearbook_2024_paurashava_crosscheck.csv -filter -diff -merge text
+data/validation/savar_rhd_n5_2025_26_iri_candidate_sections.csv -filter -diff -merge text
