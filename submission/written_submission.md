@@ -1,4 +1,4 @@
-# R-ACCESS: Resilient Access Continuity and Early-warning Support System
+# BhavTu: A Community-Centred Geospatial Platform for Flood Resilience and Essential-Service Accessibility
 
 **WFEO 2027 Hackathon — Challenge 4: Resilient Urban and Territorial Transport Systems**  
 **Submission draft · 13 December 2026 · English**
@@ -11,7 +11,7 @@ Our project studies two independent candidate areas: Bhayli, Vadodara (India) an
 
 ## 2. Proposed solution
 
-**R-ACCESS** is a low-cost, human-supervised transport-continuity system. It combines:
+**BhavTu** is a low-cost, human-supervised transport-continuity system. It combines:
 
 1. GIS screening to identify road pinch points and nearby essential facilities for further inspection.
 2. A proposed roadside water-level node using a waterproof non-contact sensor, microcontroller, power supply and locally compliant communications.
@@ -45,7 +45,7 @@ Once an authorised operator confirms a closure, the network module removes the a
 
 ### Savar, Bangladesh
 
-Dhaka Tribune reported that on 6 October 2023 waterlogging disrupted vehicle movement in front of the Mushroom Development Institute near Savar bus stand on the Dhaka–Aricha Highway (N5). We geocoded the named landmark using its mapped OpenStreetMap location. The nearest mapped N5 road-edge segment in the project road inventory is about 57.24 m from the landmark; the segment's nearest endpoint is about 59.88 m away. This is a landmark-based location proxy, not event GPS: the article gives no exact flood coordinate, depth, duration or polygon. The same report separately describes knee-deep water on the Baipail–Jamgora–Narsinghpur corridor. Those anchors are about 10.24 km and 10.54 km from the Savar circle centre, outside our 2.111 km-radius candidate area; their reported depth is not attributed to the N5 event. The Savar Municipality Climate Action Plan identifies heavy rainfall/waterlogging as a municipal hazard and reports its own overall ward exposure indices highest in Wards 6 and 9 (13.15 and 13.04). These are municipal-plan indices, not R-ACCESS scores and have not been joined to our candidate circle.
+Dhaka Tribune reported that on 6 October 2023 waterlogging disrupted vehicle movement in front of the Mushroom Development Institute near Savar bus stand on the Dhaka–Aricha Highway (N5). We geocoded the named landmark using its mapped OpenStreetMap location. The nearest mapped N5 road-edge segment in the project road inventory is about 57.24 m from the landmark; the segment's nearest endpoint is about 59.88 m away. This is a landmark-based location proxy, not event GPS: the article gives no exact flood coordinate, depth, duration or polygon. The same report separately describes knee-deep water on the Baipail–Jamgora–Narsinghpur corridor. Those anchors are about 10.24 km and 10.54 km from the Savar circle centre, outside our 2.111 km-radius candidate area; their reported depth is not attributed to the N5 event. The Savar Municipality Climate Action Plan identifies heavy rainfall/waterlogging as a municipal hazard and reports its own overall ward exposure indices highest in Wards 6 and 9 (13.15 and 13.04). These are municipal-plan indices, not BhavTu scores and have not been joined to our candidate circle.
 
 The official BWDB water-level availability report lists tidal Dhaleswari gauge SW69 (Savar) at 23.8403 N, 90.2439 E, about 1.55 km from our project centre and inside the project-defined study circle. The report lists water-level records from 1 April 1945 through 30 September 2026. We have georeferenced the station metadata and added it to the Savar map as river-stage context. The actual time series has not yet been acquired or quality-controlled. Because the gauge is tidal and measures river stage, it is not a local roadside-drain or street-water sensor.
 
@@ -97,7 +97,7 @@ Before deployment, the team must survey the site, measure node power consumption
 
 ## 8. Inclusion, impact and scalability
 
-R-ACCESS focuses on continuity of access to essential services rather than a hazard score alone. A deployment should include local-language alerts, clear location names, more than one communication channel and community feedback. People without smartphones or reliable data access must not be excluded. The road authority retains responsibility for closure and reopening decisions.
+BhavTu focuses on continuity of access to essential services rather than a hazard score alone. A deployment should include local-language alerts, clear location names, more than one communication channel and community feedback. People without smartphones or reliable data access must not be excluded. The road authority retains responsibility for closure and reopening decisions.
 
 A pilot should measure sensor uptime, valid-reading fraction, alert latency, false and missed alerts, time to human verification, route availability to essential facilities, detour changes and time to inspected reopening. We do not claim lives saved, economic losses avoided or population impact until these outcomes are measured with suitable denominators and a documented observation period.
 
@@ -105,7 +105,7 @@ The system is modular: local authorities can start with one critical site, learn
 
 ## 9. Conclusion
 
-R-ACCESS turns location-specific monitoring into an accountable transport response. Its contribution is the complete decision chain: identify where to inspect, observe conditions, validate the signal, assess essential-service access, communicate an approved action and document recovery. The current prototype and GIS analysis establish a reproducible proof of concept. Field calibration, authority partnership and a monitored pilot remain necessary before operational deployment.
+BhavTu turns location-specific monitoring into an accountable transport response. Its contribution is the complete decision chain: identify where to inspect, observe conditions, validate the signal, assess essential-service access, communicate an approved action and document recovery. The current prototype and GIS analysis establish a reproducible proof of concept. Field calibration, authority partnership and a monitored pilot remain necessary before operational deployment.
 
 ## References
 
