@@ -11,7 +11,7 @@
 | 5. Backend recomputation and shared map | 2:15–3:10 | Run Savar N5; show exact removed OSM segment, graph diagnostics, alternative routes on map and facility matrix | “One scenario · one closure graph · mapped alternatives” | Fixed hypothetical removal; route distances are not travel times |
 | 6. Population access impact | 3:10–3:45 | Same scenario population impact block and JSON decision record | “Population impact from the same closure graph” | WorldPop model weights; healthcare features and entrances unverified |
 | 7. Unknown state and uncertainty | 3:45–4:15 | Stale/outage → UNKNOWN; clear result; optional Bhayli scenario; terrain sensitivity chart | “Unknown is not safe” | No live sensor; mapped ford/catchments do not prove flood passability |
-| 8. Feasibility and close | 4:15–5:00 | Indicative BOM, pilot gates, four resilience dimensions, title | “Accountable access continuity” | ₹7.2k–₹8.7k indicative hardware planning only; excludes labour and commissioning |
+| 8. Feasibility and close | 4:15–5:00 | Four official LGED Savar tender records, indicative BOM, pilot gates, four resilience dimensions, title | “Accountable access continuity” | Tender notices identify planned RCC/drainage works, not completed works or measured condition; ₹7.2k–₹8.7k indicative hardware planning only |
 
 ## Production notes
 
