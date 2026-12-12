@@ -1,6 +1,6 @@
 # Independent evidence validation audit
 
-Generated: 2026-12-12T17:02:03.424629+00:00
+Generated: 2026-12-12T19:08:32.440475+00:00
 
 **Status:** limited_independent_evidence; no local satellite flood classification.
 
@@ -73,6 +73,12 @@ Generated: 2026-12-12T17:02:03.424629+00:00
 | Population Finder 2011 — Primary Census Abstract indicators by ward | official_query_interface_documented_direct_bhayli_record_not_yet_retrieved | Potential alternative official online route to retrieve Bhayli Ward 26 PCA values if the XLSX download remains inaccessible; values must be captured with exact ward code and indicator definitions. |
 | RHD Annual Maintenance and Rehabilitation Needs Report 2026-27 | official_2026_27_report_reviewed_two_Dhaka_N5_chainage_rows_extracted | First-party dated road-roughness evidence for N5 in Dhaka Division. Match the 17.00-22.34 km chainage to the Savar N5 event landmark and project OSM segment before assigning a local road condition. |
 | VMC citywide pothole repair and road-damage response after 2024 waterlogging | citywide_media_report_reviewed_not_localised_to_bhayli | Citywide context only; request VMC ward/road-specific maintenance register and dated pothole/repair records for Bhayli. |
+| Census of India 2011 — Vadodara District Census Handbook Part XII-A | official_catalog_resource_identified_pdf_not_retrieved_no_boundary_extracted | Authoritative map-resource lead to acquire the Bhayli (OG) Census Ward 0026 outline, subject to retrieving and georeferencing the relevant map plate. |
+| ORGI Map Division — administrative mapping mandate | official_mapping_mandate_verified_contact_or_export_not_acquired | Official authority pathway for requesting or retrieving the Census 2011 Bhayli town/ward map geometry. |
+| RHD hosted Union/Ward Boundary ArcGIS feature layer | service_metadata_reviewed_no_feature_export_or_vintage_crosswalk | Potential government-hosted geometry source to check administrative footprint around the Savar circle after obtaining and verifying exact features and reference date. |
+| Union Boundary [BBS,2022] — third-party hosted ArcGIS layer 123 | third_party_metadata_only_no_Savar_feature_export | Secondary lead only for broad administrative-context research; not accepted as Savar municipal ward geometry. |
+| PCA TV Vadodara Census 2011 — official ORGI workbook row for Bhayli (OG) Ward 26 | official_workbook_acquired_and_unique_ward_row_extracted | Official historical Ward 26 administrative population value; not a project-circle total until boundary crosswalk is completed. |
+| BBS PHC 2022 / Bangladesh Statistical Yearbook 2024 — Savar Paurashava benchmark and source reconciliation | official_yearbook_row_crosschecked_structured_mirror_arithmetic_pass_boundary_crosswalk_pending | Administrative benchmark and arithmetic cross-check; do not transfer full Paurashava or Upazila population totals to the project-defined study circle. |
 
 ## Limitations
 
