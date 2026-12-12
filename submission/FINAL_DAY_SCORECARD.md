@@ -1,7 +1,7 @@
 # Final-day submission scorecard — WFEO 2027 Challenge 4
 
 **Review date:** 12 December 2026  
-**Repository revision reviewed:** `0ffb4ce2b216d2179b9ae9585320b57217e717cc`  
+**Repository revision reviewed:** current main after the integrated incident-to-access workflow merge  
 **Purpose:** distinguish demonstrated strengths from submission blockers; this is not a claim that the entry is complete.
 
 ## Executive judgement
@@ -21,7 +21,7 @@ The published weights are Innovation 15%, Engineering Design 20%, Feasibility 20
 | Feasibility & implementation (20%) | Component-level BOM, indicative cost, deployment/maintenance discussion, staged pilot | No field installation, measured power budget, authority partner, or calibrated threshold | Present a modest one-site pilot plan with explicit commissioning/maintenance gates; do not imply procurement-ready design |
 | Affordability & sustainability (15%) | Indicative hardware subtotal around ₹5,716; planning range ₹7,216–₹8,716 excluding installation and other costs | Desktop listing estimates, not supplier quotations or total lifecycle cost | State exactly what the estimate excludes and how modular repair/replacement works |
 | Inclusion, scalability & impact (20%) | Focus on healthcare access; modelled population-weighted analysis; local-language/multi-channel design intent | No beneficiary interviews, service capacity verification, or measured outcomes | Explain who benefits and how non-smartphone users are included; state that impact is a target, not measured |
-| Prototype & demonstration (10%) | Working browser-side link selection/recomputation, fixed backend scenarios, synthetic alert state machine, JSON/CSV exports | Recording is still a draft; no evidence in repo that the final clean-browser demo/video has been captured and checked | Record the real application, show a successful route recomputation and export, show stale/outage -> UNKNOWN, keep synthetic banner visible |
+| Prototype & demonstration (10%) | Operator-reviewed backend scenario; exact removed OSM segment identities; facility routes and population-weighted access computed on the same closure graph; backend route geometry on the shared map; downloadable decision record; synthetic alert state machine | Live deployment/API verification and final clean-browser recording are not evidenced in the repository; no live sensor or authority feed | On the deployed Vercel application, run the Savar backend scenario, show the closure identity MATCH, same-scenario population impact and map routes, export the decision record, then show stale/outage -> UNKNOWN |
 
 ## Strongest defensible results to foreground
 
@@ -59,9 +59,9 @@ Do not attempt to erase these gaps with stronger wording, synthetic observations
 
 1. **Problem (30 s):** a short water-related road disruption can damage access to essential services.
 2. **Core innovation (30 s):** R-ACCESS separates sensor advisory, human verification and authorised road action.
-3. **Engineering chain (60 s):** proposed low-cost node -> data-quality/freshness checks -> UNKNOWN on stale/outage -> human verification -> network impact.
+3. **Engineering chain (60 s):** synthetic advisory -> data-quality/freshness checks -> UNKNOWN on stale/outage -> remote human review of a hypothetical closure -> backend recomputation -> same-closure population access impact.
 4. **One strongest case (75 s):** Savar N5 reported incident, location-proxy caveat, reproducible hypothetical route impact. Use Bhayli as a short transferability comparison, not an equally validated second flood case.
-5. **Live prototype (75 s):** select a road link, recompute routes and facility access, inspect matrix, export JSON/CSV; then show synthetic monitor's UNKNOWN failure state.
+5. **Live prototype (75 s):** run the Savar backend scenario, show exact removed segment identity, shared-map alternative routes, facility matrix and population impact from the same closure graph, export the incident decision record; then show synthetic monitor's UNKNOWN failure state.
 6. **Feasibility and close (30 s):** indicative hardware cost, one-site pilot gates, who benefits, and what must be validated next.
 
 ## Final acceptance gate
@@ -71,7 +71,10 @@ The entry is ready to submit only when all are true:
 - [ ] Final English written submission is the actual file uploaded.
 - [ ] Final video is no longer than five minutes, plays correctly, and shows the real prototype.
 - [ ] Synthetic-data and hypothetical-closure labels remain visible/audible.
-- [ ] A successful browser-side route recomputation and JSON/CSV export are shown.
+- [ ] A successful backend Savar or Bhayli scenario is shown on the deployed application.
+- [ ] The removed-segment identity matches between facility routing and population-impact calculations.
+- [ ] Shared map, facility matrix and same-scenario population impacts are visible.
+- [ ] Incident decision record export is shown.
 - [ ] Stale reading and feed outage both produce UNKNOWN.
 - [ ] Team photo, member details, eligibility and required consent are complete.
 - [ ] All Zealous fields are complete and a submission receipt is saved.
