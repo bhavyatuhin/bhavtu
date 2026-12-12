@@ -101,6 +101,7 @@ def query_catalogue(wkt: str) -> dict[str, object]:
             "download_url": properties.get("url"),
         })
     return {
+        "http_status": status,
         "request_parameters": {
             key: value for key, value in parameters.items() if key != "intersectsWith"
         },
