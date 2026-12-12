@@ -795,6 +795,38 @@
         "The page explicitly does not record current hours, emergency care or bed capacity; none is inferred.",
         "The reported HFR registration does not prove present operation, staffing, service availability or public access."
       ]
+    },
+    {
+      "source_id": "mohfw_gujarat_clinical_establishments_2026",
+      "name": "Ministry of Health and Family Welfare — Gujarat clinical-establishment register publication (October 2026 dataset)",
+      "provider": "Clinical Establishments Division, Directorate General of Health Services, Ministry of Health and Family Welfare, Government of India",
+      "url": "https://clinicalestablishments.mohfw.gov.in/en/node/1390",
+      "related_source_urls": [
+        "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2026-10/gujarat%20with%20date%20october%202026%20WITH%20Date%20part%202%20801-1600_compressed.pdf"
+      ],
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "national_clinical_establishment_register_publication",
+        "facility_name",
+        "published_address",
+        "facility_type"
+      ],
+      "status": "official_national_publication_entries_reviewed",
+      "independent_of_current_model": true,
+      "spatial_detail": "The Ministry's national data page lists three Gujarat PDF parts. Part 2 includes Bhayli Urban Primary Health Centre at Near Bhayli D Mart, Bhayli, Vadodara 391410 (record 23392; a duplicate entry 23393 repeats the same facility/address). Part 3 includes Sterling Hospitals Bhyali Vadodra at Opp. Radheshyam Avenue, behind Waves Club, Bhayli, Vadodara 391410 (record 45155; duplicate entry 45156 repeats the same facility/address).",
+      "validation_use": "Official central-government publication corroborating named facilities and locality/address. Reconcile these records with NHM, NABH, HWBF, operator records and OSM candidates; do not treat duplicate rows within the same publication as independent sources.",
+      "limitations": [
+        "The national page describes the Gujarat files as state data; the publication may reproduce state-submitted records and is not necessarily an independent underlying registry from Gujarat's own portal.",
+        "The duplicate entries for each facility are repeated records within one publication, not independent corroboration or separate facilities.",
+        "No latitude/longitude or entrance geometry is supplied; neither OSM point is spatially confirmed.",
+        "Registry listing does not establish current opening, staffing, emergency service availability, public eligibility, response time or capacity.",
+        "Dataset is labelled through 7 October 2026; it is not a real-time operational feed."
+      ]
     }
   ]
 }
