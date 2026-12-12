@@ -134,3 +134,12 @@ The script fails closed if Savar catalogue counts disagree, if the Bhayli public
 8. Obtain timestamped road-level field/agency observations (depth, passability, location accuracy and vehicle class) before fitting a local depth-speed or closure model.
 
 No satellite water detection, modelled terrain corridor, or media landmark alone proves a road was impassable. Observed flood extent, road passability and emergency access must remain separate evidence variables.
+
+
+## 6. Savar N5 RHD chainage crosswalk (12 December 2026)
+
+The official RHD Online Road Network records the Dhaka N5 section from chainage 0.000 to 22.343 km, starting at Gabtoli. The RHD LRP table places LRP014e at 14.195 km; its published coordinate is approximately 77.8 m from the mapped event-landmark proxy. LRP015 at 14.296 km is approximately 108.5 m away. The nearest OSM N5 edge in the committed Savar road snapshot is way 384957857 (edge nodes 5619406354–2987573545), approximately 57.2 m from the proxy.
+
+These are proximity checks only. The event point is derived from a mapped landmark, not surveyed event GPS; the nearest LRP is not an assigned event chainage, and the OSM edge is not a verified carriageway match. Crucially, the two RHD 2025–26 IRI candidate sections (0.00–10.00 km and 17.00–22.34 km) do not cover the nearest LRP context near 14.195 km. The reported IRI average of 3.89 therefore cannot be used as the road-condition value at the reported event location. No flood-time passability is established.
+
+Machine-readable crosswalk: `data/validation/savar_n5_event_chainage_crosswalk.csv`. Run `uv run python scripts/audit_savar_n5_chainage_crosswalk.py` to validate that the nearest-LRP context remains outside the currently listed IRI sections. A future IRI section covering this context will intentionally fail the audit and require review.
