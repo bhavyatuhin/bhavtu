@@ -14,6 +14,29 @@ function prepareReviewedWarning() {
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
+describe("buildIncidentDecisionRecord", () => {
+  it("preserves corrupt-input provenance and keeps synthetic data explicit", () => {
+    const record = buildIncidentDecisionRecord({
+      studyId: "savar",
+      generatedUtc: "2026-12-12T18:00:00Z",
+      samplesCm: [50, 50, 50],
+      watchThresholdCm: 30,
+      warningThresholdCm: 45,
+      alertState: "unknown",
+      inputQualityState: "corrupt",
+      operatorAcknowledged: false,
+      scenarioAssumptionReviewed: false,
+      scenarioResult: null,
+    });
+
+    expect(record.evidence_class).toBe("synthetic");
+    expect(record.live_sensor_connected).toBe(false);
+    expect(record.alert_state).toBe("unknown");
+    expect(record.input_quality_state).toBe("corrupt");
+    expect(record.network_scenario).toBeNull();
+  });
+});
+
 describe("OperationsPrototype", () => {
   it("starts unknown, exposes the explicit server action, and makes no backend requests", () => {
     const fetchMock = vi.fn();
