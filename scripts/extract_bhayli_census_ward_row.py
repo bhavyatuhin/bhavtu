@@ -5,6 +5,7 @@ The extractor fails closed unless exactly one row matches the catalogue's
 published geographic identifiers. It preserves source headers and raw cell
 values; it does not silently equate Ward 26 with the project study circle.
 """
+
 from __future__ import annotations
 
 import argparse
