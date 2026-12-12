@@ -6,7 +6,7 @@
 
 ## Executive judgement
 
-R-ACCESS has a stronger-than-typical digital engineering prototype and a substantial reproducible GIS/network analysis. Its most defensible differentiator is the chain from location-specific hazard evidence, through explicit human verification, to population-weighted essential-service access consequences under a hypothetical road disruption.
+BhavTu has a stronger-than-typical digital engineering prototype and a substantial reproducible GIS/network analysis. Its most defensible differentiator is the chain from location-specific hazard evidence, through explicit human verification, to population-weighted essential-service access consequences under a hypothetical road disruption.
 
 The main award risk is **proof and presentation**, not missing software volume. The repository is unusually careful about uncertainty, but the judges must be able to see one coherent, working, useful result in five minutes. Do not try to present every pipeline or both case studies at equal depth.
 
@@ -67,7 +67,7 @@ Do not attempt to erase these gaps with stronger wording, synthetic observations
 ## Recommended five-minute narrative
 
 1. **Problem (30 s):** a short water-related road disruption can damage access to essential services.
-2. **Core innovation (30 s):** R-ACCESS separates sensor advisory, human verification and authorised road action.
+2. **Core innovation (30 s):** BhavTu separates sensor advisory, human verification and authorised road action.
 3. **Engineering chain (60 s):** synthetic advisory -> data-quality/freshness checks -> UNKNOWN on stale/outage -> remote human review of a hypothetical closure -> backend recomputation -> same-closure population access impact.
 4. **One strongest case (75 s):** Savar N5 reported incident, location-proxy caveat, reproducible hypothetical route impact. Use Bhayli as a short transferability comparison, not an equally validated second flood case.
 5. **Live prototype (75 s):** run the Savar backend scenario, show exact removed segment identity, shared-map alternative routes, facility matrix and population impact from the same closure graph, export the incident decision record; then show synthetic monitor's UNKNOWN failure state.
