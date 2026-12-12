@@ -78,6 +78,9 @@ def validate_project_source_register(registry: dict[str, Any]) -> list[str]:
         "census_india_vadodara_2011": "24 486 03898 802596 0026",
         "bbs_census_2022_u01_dhaka_mirror": "not a direct benchmark",
         "asf_sentinel1_bhayli_2019": "catalogue_acquired_imagery_not_downloaded",
+        "asf_sentinel1_bhayli_2026_july": (
+            "catalogue_acquired_four_scenes_two_matched_frames_no_imagery_downloaded_or_classified"
+        ),
     }
     for source_id, expected in required.items():
         source = by_id.get(source_id)
