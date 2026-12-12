@@ -386,9 +386,9 @@ def validate_hazard_event_register(path: Path, catalogue_summary: dict[str, Any]
         satellite = row.get("satellite_status", "")
         if "pending CI execution" in satellite:
             raise ValueError("Bhayli 2026 hazard register still has a stale pending catalogue status.")
-        if "four ASF Sentinel-1" not in satellite or "no imagery downloaded or classified" not in satellite:
+        if "four ASF Sentinel-1" not in satellite.lower() or "no imagery downloaded or classified" not in satellite:
             raise ValueError("Bhayli 2026 hazard register must reflect four catalogue scenes only.")
-        if "No measured road depth" not in row.get("road_condition_status", ""):
+        if "No measured depth" not in row.get("road_condition_status", ""):
             raise ValueError("Bhayli 2026 road-condition evidence must remain unmeasured.")
     if catalogue_summary.get("candidate_pair_count") != 2:
         raise ValueError("Hazard register cannot be validated without two matched catalogue pairs.")
