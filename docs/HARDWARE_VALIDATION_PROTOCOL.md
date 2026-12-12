@@ -30,6 +30,8 @@ Measure the complete assembled node in sleep, measurement, radio transmit and ra
 After regulatory review, record test configuration, antenna, distance, line-of-sight/obstruction, packets sent/received, RSSI, SNR and timestamps at representative distances. Record retransmissions and outages. A successful bench link does not prove roadside coverage.
 
 ### E. Data integrity and fail-safe behaviour
+
+The browser prototype now includes separate synthetic simulations for stale input, feed outage and corrupt payload. Each forces the visible state to UNKNOWN, clears any prior scenario result and requires a fresh synthetic sample before classification resumes. Frontend tests cover these three software paths. This validates the application state machine only; it does not test a physical sensor, firmware parser, communications link or deployed device.
 Test stale timestamps, feed outage and corrupt payload. Each must produce the declared safe state UNKNOWN and must not create an automatic road closure. Record trigger, expected state, observed state, firmware commit and exported decision log.
 
 ### F. Environmental and mounting assessment
