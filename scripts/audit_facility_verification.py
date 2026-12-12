@@ -20,6 +20,7 @@ SOURCE_TYPES = {
     "official_phone_confirmation",
     "municipal_record",
     "health_authority_record",
+    "national_registry_publication",
 }
 OPERATING = {"observed_open", "observed_closed", "unknown"}
 PUBLIC_ACCESS = {"public", "restricted", "unknown"}
