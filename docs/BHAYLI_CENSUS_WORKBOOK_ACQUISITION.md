@@ -53,3 +53,14 @@ The ORGI Digital Library catalogue identifies the official **Census of India 201
 ## Remote-only boundary status — 13 December 2026
 
 The official ORGI Vadodara District Census Handbook Part XII-A catalog (ID 398) lists the 2015 Village and Town Directory volume and its official PDF resource. ORGI Map Division describes its responsibility for administrative maps at town and village levels. These confirm an official route to the historical ward map; they do not provide a polygon in this repository. The PDF download endpoint did not return a retrievable document in this remote session, so no map plate has been inspected, digitised or georeferenced. The next valid boundary artifact must carry the Ward 0026 identifier or be georeferenced to the exact ORGI map plate with documented control points and residual errors. The project circle remains a separate analytic boundary.
+
+## Additional official map-source resolution — 13 December 2026
+
+The Vadodara District Administration's official document page links directly to the Census of India 2011 Vadodara District Census Handbook Part XII-A PDF:
+
+- District administration document page: https://vadodara.nic.in/document/census-2011-handbook-vadodara/
+- Linked ORGI PDF: https://censusindia.gov.in/2011census/dchb/DCHB_A/24/2419_PART_A_DCHB_VADODARA.pdf
+- ORGI Digital Library record: catalog 398, DH_2011_2419_PART_A_DCHB_VADODARA.
+- ORGI also lists a 2011 Gujarat administrative-division map (catalog 1377), authored by the Map Division. This is a state administrative map lead, not a ward-26 boundary layer.
+
+The official district page confirms the direct handbook resource, but the PDF endpoint returned an access error during remote retrieval. The document has therefore **not** been downloaded or visually inspected, and no ward map plate has been digitised. This improves the source trail but does not close the spatial gate. The required output remains an exact Ward 0026 outline with georeferencing control points and residual-error report, or an ORGI/municipal vector with an explicit census geocode and boundary vintage.
