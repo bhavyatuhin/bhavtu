@@ -3,7 +3,6 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
-import pytest
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "extract_bhayli_census_ward_row.py"
 SPEC = importlib.util.spec_from_file_location("bhayli_census_extractor", SCRIPT_PATH)
