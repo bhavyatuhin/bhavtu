@@ -38,3 +38,8 @@ Verified 2011 Census values from the named PCA headers:
 The structured extract is `data/validation/bhayli_census_2011_ward26_verified_extract.csv`; workbook checksum, source row, retrieval and artifact details are in `data/validation/bhayli_census_2011_ward26_provenance.json`. The original XLSX and raw 94-column row are preserved in workflow artifact 16629235346 until 11 January 2027.
 
 **Spatial gate remains open:** the Census ward boundary is not yet acquired or reconciled with the project study circle. These are verified 2011 ward totals, not a current estimate and not a population benchmark for the study circle until the boundary crosswalk is completed.
+
+
+## Boundary candidate audit — 12 December 2026
+
+A public third-party Vadodara municipal-ward GeoJSON was reviewed as a possible boundary lead: https://github.com/yashveeeeeeer/india-geodata/blob/main/data/urban/municipal-boundaries/vadodara/vardodara_wards.geojson. The catalogue describes municipal ward boundaries from mixed municipal sources with unverified reference dates; the file contains 12 ward features. It does not carry the ORGI Census Ward 0026 identifier or prove a 2011 boundary vintage. It is therefore **not accepted** as the Bhayli Census Ward 26 polygon and must not be spatially joined to the 8,750 Census count. The required boundary must be sourced from ORGI Map Division or an authoritative, code-matched 2011 ward map.
