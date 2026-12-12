@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "registry_generated_utc": "2026-12-12",
-  "interpretation": "Source discovery and availability register for independent validation. A portal being public or a source being official does not mean a local extract was acquired, spatially matched, complete, or validated. Statuses describe what was verified during this audit.",
+  "registry_generated_utc": "2026-12-13T00:00:00Z",
+  "interpretation": "Source discovery and availability register for independent validation. A portal being public or a source being official does not mean a local extract was acquired, spatially matched, complete, or validated. Statuses describe what was verified during this audit. Population sources updated 13 December 2026: the ORGI Bhayli Ward 26 workbook row and official BBS Savar Yearbook row are recorded; the custom study-circle spatial crosswalk remains pending.",
   "evidence_classes": [
     "observed_field",
     "agency_record",
@@ -1304,6 +1304,157 @@
         "No Bhayli-specific segment, coordinate, road condition score or repair date is given.",
         "A citywide count cannot be assigned to the Bhayli project area.",
         "This is not a flood-time passability observation or independent field survey."
+      ]
+    },
+    {
+      "source_id": "orgi_vadodara_dchb_2011_part_a",
+      "name": "Census of India 2011 — Vadodara District Census Handbook Part XII-A",
+      "provider": "Office of the Registrar General & Census Commissioner, Directorate of Census Operations Gujarat",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/398",
+      "geography": [
+        "Vadodara District",
+        "Bhayli (OG) Ward 26",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "official_census_map_resource",
+        "town_directory",
+        "administrative_context"
+      ],
+      "status": "official_catalog_resource_identified_pdf_not_retrieved_no_boundary_extracted",
+      "independent_of_current_model": true,
+      "spatial_detail": "ORGI Digital Library catalog 398 identifies the 2015 Vadodara District Census Handbook Part XII-A, Village and Town Directory, produced by Directorate of Census Operations Gujarat. The catalogue lists a PDF resource; the companion Part XII-B PCA catalog is 399.",
+      "validation_use": "Authoritative map-resource lead to acquire the Bhayli (OG) Census Ward 0026 outline, subject to retrieving and georeferencing the relevant map plate.",
+      "limitations": [
+        "No map plate has been inspected or digitised in this repository.",
+        "The PDF download endpoint was not accessible during remote retrieval on 13 December 2026.",
+        "No Ward 0026 polygon or project-circle overlay is claimed."
+      ]
+    },
+    {
+      "source_id": "orgi_map_division_admin_maps",
+      "name": "ORGI Map Division — administrative mapping mandate",
+      "provider": "Office of the Registrar General & Census Commissioner, Government of India",
+      "url": "https://censusindia.mha.gov.in/census.website/en/node/175",
+      "geography": [
+        "India",
+        "Gujarat",
+        "Vadodara",
+        "Bhayli"
+      ],
+      "data_type": [
+        "official_administrative_map_source_discovery"
+      ],
+      "status": "official_mapping_mandate_verified_contact_or_export_not_acquired",
+      "independent_of_current_model": true,
+      "spatial_detail": "ORGI describes preparation of administrative maps for every administrative level, including town and village, to ensure census coverage without overlaps or omissions.",
+      "validation_use": "Official authority pathway for requesting or retrieving the Census 2011 Bhayli town/ward map geometry.",
+      "limitations": [
+        "The mandate page is not itself a map or geometry dataset.",
+        "No Bhayli Ward 26 vector or map export has been obtained."
+      ]
+    },
+    {
+      "source_id": "rhd_union_ward_boundary_arcgis_service",
+      "name": "RHD hosted Union/Ward Boundary ArcGIS feature layer",
+      "provider": "Roads and Highways Department, Government of Bangladesh (public GIS service host)",
+      "url": "https://gis.rhd.gov.bd/server/rest/services/Hosted/Union_Ward_Boundary/FeatureServer/0?f=pjson",
+      "geography": [
+        "Savar",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "administrative_boundary_metadata",
+        "union_ward_polygon_service"
+      ],
+      "status": "service_metadata_reviewed_no_feature_export_or_vintage_crosswalk",
+      "independent_of_current_model": true,
+      "spatial_detail": "Public feature-layer metadata reports WGS84 polygon geometry and administrative name/geocode attributes for division, district, city corporation, upazila, municipality and union/ward. The layer was discoverable but query/feature export did not complete.",
+      "validation_use": "Potential government-hosted geometry source to check administrative footprint around the Savar circle after obtaining and verifying exact features and reference date.",
+      "limitations": [
+        "Metadata does not establish boundary census vintage or alignment with 2022 PHC geocodes.",
+        "No features were retrieved, so no spatial overlay or population extraction was performed.",
+        "Do not call it a BBS 2022 layer without a documented source crosswalk."
+      ]
+    },
+    {
+      "source_id": "arcgisbd_bbs_2022_union_boundary_layer",
+      "name": "Union Boundary [BBS,2022] — third-party hosted ArcGIS layer 123",
+      "provider": "ArcGISBD third-party hosted service; layer attributes source to BBS 2022",
+      "url": "https://www.arcgisbd.com/server/rest/services/ADB005/CRIIPS/MapServer/123?f=pjson",
+      "geography": [
+        "Bangladesh"
+      ],
+      "data_type": [
+        "union_boundary_polygon_metadata"
+      ],
+      "status": "third_party_metadata_only_no_Savar_feature_export",
+      "independent_of_current_model": true,
+      "spatial_detail": "Metadata names the layer Union Boundary [BBS,2022], WGS84 polygon geometry, with Division, District, Upazila, CityCorp, Municipal and Union Name fields. It is a union layer and not a ward layer.",
+      "validation_use": "Secondary lead only for broad administrative-context research; not accepted as Savar municipal ward geometry.",
+      "limitations": [
+        "The service is hosted by a third party, not directly by BBS.",
+        "No feature geometry has been downloaded or matched to the project circle.",
+        "A union-boundary layer does not resolve Paurashava ward boundaries."
+      ]
+    },
+    {
+      "source_id": "census_india_pca_tv_vadodara_2011_bhayli_workbook",
+      "name": "PCA TV Vadodara Census 2011 — official ORGI workbook row for Bhayli (OG) Ward 26",
+      "provider": "Office of the Registrar General & Census Commissioner, India",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/6677",
+      "geography": [
+        "Bhayli (OG) Ward 26",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "official_primary_census_abstract",
+        "ward_population",
+        "households"
+      ],
+      "status": "official_workbook_acquired_and_unique_ward_row_extracted",
+      "independent_of_current_model": true,
+      "spatial_detail": "Workbook DDW_PCA2419_2011_MDDS with UI.xlsx, sheet EB-2419, row 270, census location code 24 486 03898 802596 0026; 1,929 households, population 8,750, male 4,553, female 4,197.",
+      "validation_use": "Official historical Ward 26 administrative population value; not a project-circle total until boundary crosswalk is completed.",
+      "limitations": [
+        "The 2011 ward polygon has not been acquired or georeferenced.",
+        "This is historical 2011 data, not a current population estimate."
+      ]
+    },
+    {
+      "source_id": "bbs_phc_2022_savar_population_and_yearbook_crosscheck",
+      "name": "BBS PHC 2022 / Bangladesh Statistical Yearbook 2024 — Savar Paurashava benchmark and source reconciliation",
+      "provider": "Bangladesh Bureau of Statistics; detailed C01/U01 mirrors attributed to BBS but hosted by Wikimedia Commons",
+      "url": "https://bbs.portal.gov.bd/pages/static-pages/6922e073933eb65569e27220",
+      "related_source_urls": [
+        "https://pcs.icms.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/eca101901c5f41329d08ce583e842be8.pdf#page=100"
+      ],
+      "geography": [
+        "Savar Paurashava",
+        "Savar Upazila",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "official_yearbook_population",
+        "census_population",
+        "households",
+        "sex_disaggregation",
+        "structured_mirror_reconciliation"
+      ],
+      "status": "official_yearbook_row_crosschecked_structured_mirror_arithmetic_pass_boundary_crosswalk_pending",
+      "independent_of_current_model": true,
+      "spatial_detail": "Official Yearbook Table 2.06 reports Savar Paurashava population 384,093 (male 198,719; female 185,374) and 113,559 households for 2022. C01 mirror reports 384,105 including 12 Hijra and 113,484 households; nine ward rows sum to the C01 Paurashava row. The 75-household difference remains unresolved.",
+      "validation_use": "Administrative benchmark and arithmetic cross-check; do not transfer full Paurashava or Upazila population totals to the project-defined study circle.",
+      "limitations": [
+        "C01/U01 local detailed table files are structured mirrors; original BBS C01/U01 files are not archived in the repository.",
+        "No verified 2022 Paurashava ward polygon has been matched to the Savar project circle.",
+        "The 75-household Yearbook/C01 difference remains unresolved."
       ]
     }
   ]
