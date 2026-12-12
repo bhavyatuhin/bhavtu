@@ -11,6 +11,7 @@ from shapely.geometry import LineString
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from optimise_healthcare_access_interventions import (  # noqa: E402
+    DISRUPTION_LINKS_TO_TEST,
     add_connector,
     candidate_connectors,
     improve_existing_link,
@@ -415,3 +416,7 @@ def test_proposed_connector_route_geometry_uses_traversal_direction():
         graph, roads, ["anchor", "origin"], "EPSG:4326"
     )
     assert list(geometry.coords) == [(11.0, 21.0), (10.0, 20.0)]
+
+
+def test_disruption_stress_test_expands_to_twenty_critical_links():
+    assert DISRUPTION_LINKS_TO_TEST == 20

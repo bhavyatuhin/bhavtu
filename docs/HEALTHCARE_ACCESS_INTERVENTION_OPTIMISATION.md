@@ -53,13 +53,13 @@ Newly reachable demand has no finite baseline travel time. It is therefore repor
 
 ## Disruption resilience comparison
 
-For each intervention, the script re-tests the same five highest-ranked baseline critical links from the v2 model. Each link is removed independently from the baseline graph and from the intervention graph. The comparison reports, per link:
+For each intervention, the script re-tests the same twenty highest-ranked baseline critical links from the v2 model. Each link is removed independently from the baseline graph and from the intervention graph. The comparison reports, per link:
 
 - Baseline and intervention population-weighted access-loss person-minutes, including the existing 60-minute penalty for newly unreachable demand.
 - Baseline and intervention newly unreachable population weight.
 - Reduction in the disruption consequence after the intervention.
 
-The five link failures are a screened subset, not exhaustive. Their impacts are independent and non-additive; totals across them are a comparative sum of separate stress tests, not a simultaneous multi-closure forecast. The 60-minute penalty remains a ranking convention, not an observed delay.
+The twenty link failures are a broader screened subset, not exhaustive. Their impacts are independent and non-additive; totals across them are a comparative sum of separate stress tests, not a simultaneous multi-closure forecast. The 60-minute penalty remains a ranking convention, not an observed delay.
 
 ## Priority method
 
@@ -68,7 +68,7 @@ Interventions are ranked using non-compensatory Pareto fronts across five benefi
 1. Newly reachable modelled population weight.
 2. Population weight upgraded from one to at least two edge-disjoint healthcare routes.
 3. Comparable reachable-origin person-minutes saved.
-4. Reduction in access-loss person-minutes across the five tested critical-link failures.
+4. Reduction in access-loss person-minutes across the twenty tested critical-link failures.
 5. Reduction in newly unreachable population across those failures.
 
 An intervention is dominated when another intervention is at least as good on every benefit dimension and strictly better on at least one. Pareto tier 1 contains non-dominated scenarios with measurable benefit. Scenarios with zero benefit on all five screened dimensions are labelled no measurable benefit and ranked after measurable scenarios; they are not assigned a Pareto tier. Negative disruption-loss reductions are retained as adverse outcomes rather than clipped to zero, so access gains that worsen a tested failure scenario remain in a Pareto trade-off instead of being hidden. Within each tier, deterministic tie-breaks are lexicographic: newly reachable population, one-to-two-or-more route upgrades, reduction in disruption access-loss person-minutes, reduction in newly unreachable population, comparable person-minutes saved, then stable scenario ID. No additive weights or composite benefit score are used.
@@ -108,5 +108,5 @@ The application presents before/after access and route-redundancy metrics, Paret
 - Edge-disjoint paths are topological road-segment alternatives, not independent corridors against shared junctions, bridges, hazards, congestion or healthcare-facility failure.
 - Mapped OSM healthcare features do not establish capacity, opening hours, clinical suitability or quality.
 - WorldPop weights are modelled estimates, not census counts.
-- The five-link disruption comparison is a limited screen and is non-additive.
+- The twenty-link disruption comparison is a broader but still non-exhaustive screen and is non-additive.
 - No construction costs, engineering feasibility ratings, land acquisition assumptions or realised benefits are invented.
