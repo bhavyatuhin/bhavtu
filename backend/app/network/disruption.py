@@ -741,6 +741,7 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
         population_cells_path,
         study_id=config["study_id"],
     )
+    population_access["closure_segment_keys"] = sorted(closure_segment_keys)
     for segment_key in unique_closed_segments:
         edge_data = next(
             data for _, _, _, data in closure_edges if data["segment_key"] == segment_key
