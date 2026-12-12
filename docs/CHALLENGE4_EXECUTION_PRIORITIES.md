@@ -36,12 +36,16 @@ Demonstrate a coherent, evidence-bounded engineering response to transport disru
 
 ### P1 — Couple the same disruption to population-weighted healthcare access
 
-- Ensure the population-impact calculation uses the exact same road segments removed by the backend scenario.
-- Report baseline and disrupted reachable population, newly unreachable population, longer-route population and weighted distance change.
-- If exact segment identity cannot be matched, show the population impact as unavailable rather than substituting a different closure preset.
-- Keep WorldPop values labelled as modelled estimates and retain boundary, snap-distance and facility-completeness limitations.
+**Implementation status: connected in the current integration branch; awaiting full CI and deployment validation.**
 
-**Acceptance:** the route map, facility matrix and population-impact summary refer to one identical scenario identifier and closure definition.
+- The backend computes nearest-healthcare distances from every population-cell road node using multi-source shortest paths on the reversed directed graph.
+- Baseline and disrupted population summaries use the exact same graph and graph-with-closure used by the facility-route scenario.
+- The response carries exact removed OSM segment identities, population source, year, method and input path.
+- The operational result and downloadable decision record include baseline/disrupted reachable population, newly unreachable population, longer-route population and weighted distance changes.
+- Missing population cells are reported as unavailable; mismatched study-area identifiers fail closed. No alternative closure preset is substituted.
+- WorldPop values remain modelled estimates; boundary, snap-distance and facility-completeness limitations remain attached.
+
+**Acceptance:** route geometry, facility-route results and population-impact summary refer to one scenario ID and one exact closure graph. Automated unit tests cover directionality, disconnection, detours, missing data and study-ID mismatch; full CI and deployed API checks remain pending.
 
 ### P2 — Validate the event and hazard evidence independently
 
