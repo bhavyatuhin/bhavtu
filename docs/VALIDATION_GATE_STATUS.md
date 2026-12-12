@@ -48,7 +48,19 @@
 
 **Gate to promote:** archive the complete official facility inventory and provenance; reconcile candidate names/types/administrative units and coordinates; resolve the 87.68 m offset against the actual entrance/location; obtain a distinct corroborating source or authorised field confirmation; have a second reviewer record the decision. Keep current operating status, public access, emergency capability and capacity as separate attributes with their own current evidence.
 
-## 4. Promotion rules
+## 4. Population validation
+
+**Status: Bhayli administrative 2011 Census row verified; project-circle boundary match pending. Savar population remains partial.**
+
+- The official ORGI PCA TV workbook for Vadodara, Gujarat (catalog 6677/resource 9754) was acquired and its unique Bhayli (OG) Ward 0026 row extracted from sheet `EB-2419`, row 270, with the source header on row 1.
+- The exact location code is `24 486 03898 802596 0026` (Rural MDDS 519925). The official row reports 1,929 households and 8,750 people (4,553 male; 4,197 female). The sex totals reconcile.
+- Children aged 0–6: 869; literate: 6,969; illiterate: 1,781; workers: 3,682. The structured extract and workbook checksum/provenance are recorded in the population evidence branch and its GitHub Actions artifact.
+- The Bhayli Ward 26 polygon has not been acquired or overlaid with the project-defined study circle. These 2011 ward values are an administrative benchmark only, not the study-circle population or a current estimate.
+- Savar's 12 union-level 2022 records remain a partial intake transcribed from a structured mirror. They exclude Paurashava/ward units and are not a complete Savar Upazila total; no compatible 2022 boundary overlay has been completed.
+
+**Gate to promote:** obtain the exact 2011 Bhayli Ward 26 boundary and compatible Savar 2022 administrative polygons, spatially intersect them with the project circles, quantify overlap/coverage and only then compare administrative counts with WorldPop model weights.
+
+## 5. Promotion rules
 
 - A passing software test means the code behaves as tested; it does not validate the underlying real-world data.
 - pending, ambiguous, unmatched and synthetic records never count as verified facilities or successful hardware tests.
@@ -56,7 +68,7 @@
 - A facility identity match does not establish emergency-service capability or capacity.
 - No retrospective event, flood extent, road closure, sensor reading or field observation may be created from a model output.
 
-## 5. Current machine-readable audits
+## 6. Current machine-readable audits
 
 - Facility evidence: 'data/validation/healthcare_facility_verification.csv'
 - Hardware evidence template: 'data/templates/hardware_validation_observations_template.csv'
