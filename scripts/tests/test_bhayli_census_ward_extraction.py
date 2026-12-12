@@ -114,8 +114,6 @@ def test_population_extraction_uses_exact_official_headers_and_checks_sex_totals
 
 
 def test_population_extraction_rejects_inconsistent_sex_totals():
-    from extract_bhayli_census_ward_row import extract_population_values
-
     try:
         EXTRACTOR.extract_population_values(
             ["No_HH", "TOT_P", "TOT_M", "TOT_F"],
