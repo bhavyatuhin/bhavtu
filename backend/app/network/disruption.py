@@ -378,6 +378,7 @@ def population_access_summary(
         "study_id": study_id,
         "population_year": dataset.get("population_year"),
         "population_source": dataset.get("population_source"),
+        "population_method": dataset.get("method"),
         "population_estimate": float(dataset.get("population_total", total)),
         "population_cell_weight_total": total,
         "population_with_baseline_route": baseline_reachable,
@@ -848,5 +849,10 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             "roads": str(roads_path.relative_to(data_dir)),
             "facilities": str(facilities_path.relative_to(data_dir)),
             "origin": str(origin_path.relative_to(data_dir)) if origin_path else None,
+            "population_cells": (
+                str(population_cells_path.relative_to(data_dir))
+                if population_cells_path.is_file()
+                else None
+            ),
         },
     }
