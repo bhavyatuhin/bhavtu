@@ -70,3 +70,12 @@ The repository can enforce evidence quality and calculate metrics, but it cannot
 ### Evidence independence rule — 12 December 2026
 
 A confirmed facility-to-OSM match must cite two evidence sources issued by **different authorities**, not merely two pages, dashboards or record types from the same organisation. The facility evidence CSV therefore records the issuing authority for each source separately. The audit fails a proposed confirmation when either authority is missing or both authority names are identical (case-insensitive). This prevents, for example, a DGHS profile and a second DGHS dashboard entry from being counted as independent corroboration. Existing candidates remain pending; this change does not promote any facility.
+
+
+### New remote source acquisition (12 December 2026)
+
+- The Ministry of Health and Family Welfare / Clinical Establishments Division (DGHS) national data index now provides three Gujarat PDF parts. The October 2026 dataset is labelled through 7 October 2026.
+- Part 2 lists Bhayli Urban Primary Health Centre, near Bhayli D Mart, Vadodara 391410 (record 23392; 23393 is a duplicate row).
+- Part 3 lists Sterling Hospitals Bhyali Vadodra, behind Waves Club, Bhayli, Vadodara 391410 (record 45155; 45156 is a duplicate row).
+- These records materially strengthen facility identity/address evidence. The national publication may reproduce state-submitted records; duplicate rows are not independent corroboration. Neither record includes coordinates, so both OSM point matches remain pending.
+- The secondary ABDM HFR ID/NIN lead for Bhayli PHC remains unverified against the primary HFR portal. No current operating status, staffing, emergency availability, public access or capacity is inferred.
