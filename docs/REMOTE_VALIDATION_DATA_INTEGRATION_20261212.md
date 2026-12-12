@@ -6,17 +6,19 @@ This is an evidence-intake improvement, not a claim that field observations or o
 
 ### Population and census
 
-- Added `data/validation/savar_bbs_2022_union_census_u01_mirror.csv`: 12 Savar union rows transcribed from the structured Wikimedia Commons U01 Dhaka Division table. The rows preserve BBS geocodes, households, total/male/female population and age bands.
-- The 12 listed rows sum to **1,914,920 people** and **627,632 households**. This is a partial sum of the 12 union records only. It excludes any Savar Paurashava/ward rows not present in the extract and is not a complete Savar Upazila total or a population estimate for the project circle.
-- The BBS portal independently confirms that Census 2022 Union Statistics and Urban Area Report publications exist. The Commons table is a structured mirror; the original BBS table/workbook has not been archived in this repository.
+- Added `data/validation/savar_bbs_2022_union_census_u01_mirror.csv`: 12 Savar union rows from the structured Wikimedia Commons U01 Dhaka Division table, preserving BBS geocodes, household totals and age bands. The U01 age/sex total is **1,914,920** across the 12 unions.
+- Added `data/validation/savar_bbs_2022_c01_household_population_mirror.csv`: C01 rows for the 12 unions, nine Savar Paurashava wards, Paurashava, Savar Cantonment and the Upazila aggregate. The 12 union C01 population is **1,915,092**, exactly **172 higher** than U01; the C01 union rows report **172 Hijra residents**, so the apparent population variation is explained by U01's male/female age-band total excluding that category.
+- C01's full Savar Upazila total is **2,311,796**. The sum of the 12 unions (**1,915,092**), Savar Paurashava (**384,105**) and Savar Cantonment (**12,599**) equals that Upazila total exactly. The nine ward rows also sum exactly to the C01 Paurashava population (**384,105**) and households (**113,484**).
+- Added the official BBS *Bangladesh Statistical Yearbook 2024*, Table 2.06, Paurashava cross-check: it reports **384,093** population (male + female), 12 below C01's 384,105; this difference is again the 12 Hijra residents. It reports **113,559** households, 75 above C01's 113,484; that household discrepancy remains unresolved and is retained rather than silently harmonised.
+- C01 and U01 are structured Wikimedia Commons mirrors, not the original BBS table files. The Yearbook is an official BBS publication. These administrative totals do not represent the project circle.
 - Added `data/validation/bhayli_census_2011_ward_secondary_lead.csv` with a secondary transcription for the exact ORGI Bhayli (OG) Ward 26 code: 8,750 population, 4,553 male, 4,197 female and 1,929 households. These values remain **lead-only** until reconciled against the official PCA workbook.
 - The official ORGI catalogue confirms the 2011 Vadodara PCA TV dataset, ward-level geographic granularity, and Bhayli (OG) Ward 26 code `24 486 03898 802596 0026`. The official XLSX download could not be retrieved in this remote pass; the existing primary crosswalk therefore keeps all numeric fields blank.
 - No census-to-WorldPop comparison has been run: compatible 2022 Savar and 2011 Bhayli administrative polygons are not yet archived and spatially matched to the project circles.
 
 ### Reproducibility
 
-- Added `scripts/audit_census_intake.py` and tests. The audit checks unique BBS geocodes, integer/non-negative values, male/female totals, age-band totals, provenance status and the rule that secondary Bhayli values cannot be promoted into the official crosswalk.
-- The audit deliberately labels the 12-row Savar sum as partial and keeps the Bhayli secondary values separate from the official ORGI workbook crosswalk.
+- Added `scripts/audit_census_intake.py` and `scripts/audit_savar_census_reconciliation.py` with tests. The audits check unique BBS geocodes, non-negative values, male/female and age-band arithmetic, C01/U01/Hijra reconciliation, the Upazila component sum, the nine-ward/Paurashava sum, the official Yearbook cross-check, provenance and the rule that secondary Bhayli values cannot be promoted into the official crosswalk.
+- The audit keeps the project-circle crosswalk unassigned and the Bhayli secondary values separate from the official ORGI workbook crosswalk.
 
 Run locally:
 
@@ -49,7 +51,9 @@ Added `data/validation/hazard_event_validation_register.csv` to keep the four cu
 - Bhayli pump deployment: the 1 August 2026 article says VMC deployed pumps in Bhayli and Bil on Friday 31 July where stormwater drainage was incomplete. This is response context, not a mapped flood polygon or road-condition observation.
 - Added `scripts/query_bhayli_sentinel1_catalog_2026.py` and `.github/workflows/bhayli-sentinel1-2026-catalog.yml` to search ASF Sentinel-1 IW GRD metadata for the Bhayli boundary from 17 July through 8 August 2026, and count acquisitions on 24 and 31 July (India local dates). The workflow output is `data/raw/bhayli/sentinel1_catalog_2026_july_context.json`; the first run is still being debugged/validated and no scene classification is claimed.
 
-The next remote hazard gate is to inspect the returned scene metadata, identify the nearest valid pre/post acquisitions, obtain imagery only where a defensible comparison exists, preserve acquisition time/orbit/polarisation and quality masks, and classify only with a documented method. A non-detection must not be described as proof of dry roads. No event-scale classified flood extent is claimed by this update.
+The ASF search found 4 scenes in the 17 July–8 August window, none on the reported action dates 24 July or 31 July (India local dates). Two frames (515 and 520) are present on both 20 July and 1 August from Sentinel-1D, descending path 34, IW GRD-HD, VV+VH. These create candidate 12-day pre/post pairs: 20 July is four days before the 24 July evacuation report and 12 days before the 1 August scene; for the 31 July pump report, 20 July is eleven days before and 1 August is one day after. The products are about 1.02–1.06 GB each. They have not been downloaded or classified; the pairs are catalogue candidates, not flood evidence.
+
+The next remote hazard gate is to assess whether the two frame-matched pre/post pairs are suitable for download and classification, preserve acquisition time/orbit/polarisation and quality masks, and compare detections with independent event evidence. A non-detection must not be described as proof of dry roads. No event-scale classified flood extent is claimed by this update.
 
 ### Facility validation
 
