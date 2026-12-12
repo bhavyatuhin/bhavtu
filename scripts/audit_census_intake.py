@@ -16,7 +16,7 @@ SAVAR_FIELDS = {
     "admin_name",
     "bbs_geocode",
     "households_total_except_floating",
-    "population_total",
+    "population_male_female_total_excluding_hijra",
     "population_male",
     "population_female",
     "age_0_4_total",
