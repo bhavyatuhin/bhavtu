@@ -63,6 +63,34 @@ def find_header_row(sheet: Any, data_row_number: int) -> int:
     return matches[0]
 
 
+def extract_population_values(headers: list[Any], row_values: list[Any]) -> dict[str, int]:
+    """Interpret only the four named PCA household/population columns."""
+    positions = {str(value).strip(): index for index, value in enumerate(headers)}
+    required = {"No_HH", "TOT_P", "TOT_M", "TOT_F"}
+    missing = sorted(required - set(positions))
+    if missing:
+        raise ValueError(f"Official PCA row is missing required population headers: {missing}")
+    extracted: dict[str, int] = {}
+    field_map = {
+        "No_HH": "households_total",
+        "TOT_P": "population_total",
+        "TOT_M": "population_male",
+        "TOT_F": "population_female",
+    }
+    for source_header, output_field in field_map.items():
+        raw = row_values[positions[source_header]]
+        try:
+            value = int(raw)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{source_header} must contain a non-negative integer") from exc
+        if value < 0:
+            raise ValueError(f"{source_header} must contain a non-negative integer")
+        extracted[output_field] = value
+    if extracted["population_male"] + extracted["population_female"] != extracted["population_total"]:
+        raise ValueError("PCA male and female totals do not sum to total population")
+    return extracted
+
+
 def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -> dict[str, Any]:
     try:
         from openpyxl import load_workbook
@@ -81,8 +109,9 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
         sheet = workbook[match["sheet"]]
         header_row = find_header_row(sheet, match["row_number"])
 
-        headers = next(sheet.iter_rows(min_row=header_row, max_row=header_row, values_only=True))
+        headers = list(next(sheet.iter_rows(min_row=header_row, max_row=header_row, values_only=True)))
         row_values = match["values"]
+        population_extract = extract_population_values(headers, row_values)
         output_csv.parent.mkdir(parents=True, exist_ok=True)
         with output_csv.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream)
@@ -103,7 +132,9 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
             "row_number": match["row_number"],
             "header_row_number": header_row,
             "raw_row_values_preserved": True,
-            "population_field_interpretation": "not_assigned; inspect source headers and metadata",
+            "population_field_interpretation": "No_HH=households; TOT_P=total; TOT_M=male; TOT_F=female; exact workbook headers preserved",
+            "population_extract": population_extract,
+            "population_arithmetic_check": "male_plus_female_equals_total",
             "spatial_equivalence_to_project_circle": "not_established",
             "source_workbook": workbook_path.name,
             "limitations": [
