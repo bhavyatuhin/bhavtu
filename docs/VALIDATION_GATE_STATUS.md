@@ -29,7 +29,7 @@
 
 - A dated OSM road-tag coverage audit quantifies the mapping gap: Savar has 13,993 buffered segments, with surface tags on 1,064 (7.60%); Bhayli has 23,302 segments, with surface tags on 224 (0.96%). Neither extract contains any smoothness, tracktype, width or condition tags. This is a reproducible completeness measure, not a pavement survey: surface material cannot be interpreted as condition, and missing tags are unknown rather than poor roads. The source rows are recorded in `data/validation/road_condition_source_register.csv`.
 
-**Next remote gate:** acquire current RSDMS/GIS geometry and dated condition fields for these four road IDs; reconcile full road lengths and tender chainages to OSM; preserve survey date and method. Keep procurement, inventory, pavement condition and passability as separate evidence types.
+**Next remote gate:** acquire current RSDMS/GIS geometry and dated condition fields for these four road IDs; reconcile full road lengths and tender chainages to OSM; preserve survey date and method. The exact query/export fields, four road codes, spatial crosswalk checks and fail-closed acceptance rules are now specified in `docs/SAVAR_LGED_ROAD_CONDITION_EXTRACT_REQUEST.md`. This request specification does not mean the interactive export has been retrieved. Keep procurement, inventory, pavement condition and passability as separate evidence types.
 
 
 ## 3. Healthcare-facility verification
@@ -52,7 +52,7 @@
 - The exact location code is `24 486 03898 802596 0026` (Rural MDDS 519925). The official row reports 1,929 households and 8,750 people (4,553 male; 4,197 female). The sex totals reconcile.
 - Children aged 0–6: 869; literate: 6,969; illiterate: 1,781; workers: 3,682. The structured extract and workbook checksum/provenance are recorded in the population evidence branch and its GitHub Actions artifact.
 - The Bhayli Ward 26 polygon has not been acquired or overlaid with the project-defined study circle. These 2011 ward values are an administrative benchmark only, not the study-circle population or a current estimate.
-- Savar's 12 union-level 2022 records remain a partial intake transcribed from a structured mirror. They exclude Paurashava/ward units and are not a complete Savar Upazila total; no compatible 2022 boundary overlay has been completed.
+- Savar's 12 union-level 2022 records remain a partial intake transcribed from a structured mirror. They exclude Paurashava/ward units and are not a complete Savar Upazila total; no compatible 2022 boundary overlay has been completed. The official BBS portal now confirms the 2022 Union Statistics and Urban Area Report publications; the exact Savar Paurashava table and ward geometry have not yet been acquired. The 75-household discrepancy between the Yearbook and C01 mirror remains unresolved.
 
 **Gate to promote:** obtain the exact 2011 Bhayli Ward 26 boundary and compatible Savar 2022 administrative polygons, spatially intersect them with the project circles, quantify overlap/coverage and only then compare administrative counts with WorldPop model weights.
 
