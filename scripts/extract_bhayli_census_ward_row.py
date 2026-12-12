@@ -112,8 +112,14 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
             "source_workbook": workbook_path.name,
             "limitations": [
                 "A unique row match establishes source-row identity only.",
-                "Population fields are not interpreted until workbook headers and definitions are reviewed.",
-                "Ward 26 is an administrative unit; no ward-to-study-circle spatial crosswalk is implied.",
+                (
+                    "Population fields are not interpreted until workbook headers "
+                    "and definitions are reviewed."
+                ),
+                (
+                    "Ward 26 is an administrative unit; no ward-to-study-circle "
+                    "spatial crosswalk is implied."
+                ),
                 "The source is the 2011 Census and is not a current population estimate.",
             ],
         }
