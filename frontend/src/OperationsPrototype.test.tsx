@@ -170,13 +170,15 @@ describe("OperationsPrototype", () => {
       .mockResolvedValueOnce({ ok: true, json: async () => result });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} apiBase="https://api.example.test" />);
+    const onScenarioResult = vi.fn();
+    render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} apiBase="https://api.example.test" onScenarioResult={onScenarioResult} />);
     expect(fetchMock).not.toHaveBeenCalled();
     prepareReviewedWarning();
     expect(screen.getByRole("button", { name: "Run Savar N5 server scenario" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Run Savar N5 server scenario" }));
 
     expect(await screen.findByText(/Server recomputation complete/)).toBeInTheDocument();
+    expect(onScenarioResult).toHaveBeenCalledWith(result);
     expect(screen.getByText(/95 mapped facilities/)).toBeInTheDocument();
     expect(screen.getByText(/30 longer routes/)).toBeInTheDocument();
     expect(screen.getByText(/Hypothetical road closure only/)).toBeInTheDocument();
@@ -225,6 +227,7 @@ describe("OperationsPrototype", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Add synthetic sample" }));
     expect(screen.queryByLabelText("Server-side network scenario result")).not.toBeInTheDocument();
+    expect(onScenarioResult).toHaveBeenLastCalledWith(null);
     expect(screen.getByRole("button", { name: "Run Savar N5 server scenario" })).toBeDisabled();
   });
 
