@@ -2,8 +2,6 @@
 
 | Scene | Duration | Shot / screen | On-screen title | Evidence / caution |
 |---|---:|---|---|---|
-| Scene | Duration | Shot / screen | On-screen title | Evidence / caution |
-|---|---:|---|---|---|
 | 1. The access problem | 0:00–0:30 | Savar and Bhayli study areas; healthcare access illustration | “A local disruption can become an access problem” | Separate candidate study areas; modelled, not observed access |
 | 2. Resilience design | 0:30–1:00 | Original architecture diagram | “Evidence → review → recompute → preserve access” | Alert never automatically closes a road |
 | 3. Event evidence | 1:00–1:35 | Savar N5 landmark proxy and Bhayli area-level reports | “Evidence-bounded disruption scenarios” | Savar point is not event GPS; Bhayli reports are not surveyed street coordinates |
