@@ -130,7 +130,7 @@ def audit_census_intake(
             )
         if row["acceptance_status"] != "reconciled_secondary_lead_not_primary":
             errors.append(f"{label}: secondary transcription must remain labelled as secondary")
-    
+
     official_population: dict[str, int] = {}
     official_bhayli_valid = False
     official_errors_before = len(errors)
@@ -154,8 +154,7 @@ def audit_census_intake(
         for field in ("households", "population_total", "population_male", "population_female"):
             official_population[field] = _integer(official, field, errors, "Bhayli official row")
         if (
-            official_population["population_male"]
-            + official_population["population_female"]
+            official_population["population_male"] + official_population["population_female"]
             != official_population["population_total"]
         ):
             errors.append("Bhayli official male + female must equal population_total")
@@ -169,9 +168,8 @@ def audit_census_intake(
                 "population_female": "population_female",
             }
             for secondary_field, official_field in comparisons.items():
-                if (
-                    bhayli_rows[0].get(secondary_field, "").strip()
-                    != str(official_population.get(official_field, ""))
+                if bhayli_rows[0].get(secondary_field, "").strip() != str(
+                    official_population.get(official_field, "")
                 ):
                     errors.append(
                         f"Bhayli secondary lead {secondary_field} "
