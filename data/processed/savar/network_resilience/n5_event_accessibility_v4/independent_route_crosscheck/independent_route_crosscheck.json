@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "audit_type": "independent_shortest_path_solver_crosscheck",
+  "status": "pass",
+  "primary_solver": "NetworkX MultiDiGraph shortest_path / shortest_path_length",
+  "independent_solver": "SciPy sparse.csgraph.dijkstra on independently rebuilt directed adjacency",
+  "study_id": "savar",
+  "scenario": "single matched N5 physical OSM segment removed hypothetically",
+  "primary_analysis_version": "n5_event_accessibility_v4",
+  "road_source": "data/processed/savar/transport_network/savar_roads_buffer_2km.geojson",
+  "road_source_sha256": "5e32a4996d1309937063ebc591fa5044dd7ac0ce8df6154b23d10a3bfe557742",
+  "graph_nodes": 13075,
+  "primary_graph_nodes": 13075,
+  "independent_directed_arcs": 27358,
+  "primary_directed_arcs": 27358,
+  "independent_closure_arcs_removed": 1,
+  "primary_closure_arcs_removed": 1,
+  "facility_count": 98,
+  "route_comparisons": 392,
+  "route_comparisons_passed": 392,
+  "route_mismatches": [],
+  "tolerance": {
+    "absolute_m": 0.05,
+    "relative": 1e-06
+  },
+  "arc_build_diagnostics": {
+    "direction_both": 13432,
+    "routable_segments": 13926,
+    "direction_forward": 494,
+    "direction_unknown": 67,
+    "removed_arcs": 1
+  },
+  "limitations": [
+    "This independently checks shortest-path computation against the same OSM road/facility inputs and chosen event/facility snap nodes.",
+    "The OSM source, access/direction interpretation, event landmark proxy, facility inventory, and node snapping are not independently ground-truthed.",
+    "Agreement does not validate flood occurrence, water depth, passability, facility operation, or emergency response time.",
+    "The scenario remains a hypothetical removal of one mapped road segment."
+  ]
+}
