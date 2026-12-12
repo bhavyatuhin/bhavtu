@@ -1,7 +1,7 @@
 # Final-day submission scorecard — WFEO 2027 Challenge 4
 
-**Review date:** 12 December 2026  
-**Repository revision reviewed:** current main after the integrated incident-to-access workflow merge  
+**Review date:** 13 December 2026  
+**Repository revision reviewed:** evidence branch `evidence/savar-lged-maintenance-notice`; population evidence is maintained separately on PR #104. These validation branches remain open and are not represented as merged into main.  
 **Purpose:** distinguish demonstrated strengths from submission blockers; this is not a claim that the entry is complete.
 
 ## Executive judgement
@@ -18,10 +18,10 @@ The published weights are Innovation 15%, Engineering Design 20%, Feasibility 20
 |---|---|---|---|
 | Innovation & creativity (15%) | Human-verified alert-to-action chain; network recomputation; two contrasting study contexts | Novelty is buried under many GIS audits and features | Lead with the key idea: an alert never closes a road; a verified disruption triggers an auditable access-impact assessment |
 | Engineering design & technical quality (20%) | Directed road graphs, topology QA, population weighting, scenario exports, fail-closed alert states, API and browser workflows | Physical sensor is a proposal, not a tested device; some evidence layers are proxies | Show architecture and one actual live prototype run; label synthetic and hypothetical inputs on screen |
-| Feasibility & implementation (20%) | Component-level BOM, indicative cost, deployment/maintenance discussion, staged pilot | No field installation, measured power budget, authority partner, or calibrated threshold | Present a modest one-site pilot plan with explicit commissioning/maintenance gates; do not imply procurement-ready design |
+| Feasibility & implementation (20%) | Component-level BOM, indicative cost, deployment/maintenance discussion, staged pilot | No physical device inspection or measured power budget; remote software fail-safe checks only; authority partnership and calibrated thresholds remain future-pilot requirements | Present a modest one-site pilot plan with explicit commissioning/maintenance gates; do not imply procurement-ready design |
 | Affordability & sustainability (15%) | Indicative hardware subtotal around ₹5,716; planning range ₹7,216–₹8,716 excluding installation and other costs | Desktop listing estimates, not supplier quotations or total lifecycle cost | State exactly what the estimate excludes and how modular repair/replacement works |
-| Inclusion, scalability & impact (20%) | Focus on healthcare access; modelled population-weighted analysis; local-language/multi-channel design intent | No beneficiary interviews, service capacity verification, or measured outcomes | Explain who benefits and how non-smartphone users are included; state that impact is a target, not measured |
-| Prototype & demonstration (10%) | Operator-reviewed backend scenario; exact removed OSM segment identities; facility routes and population-weighted access computed on the same closure graph; backend route geometry on the shared map; downloadable decision record; synthetic alert state machine | Latest GitHub commit status reports Vercel deployment rate-limited (retry in 24 hours); live API verification and final clean-browser recording remain unverified; no live sensor or authority feed | Preserve the existing Vercel target. After its build quota resets, verify the latest main deployment, then run the Savar backend scenario, show closure identity MATCH, same-scenario population impact and map routes, export the decision record, and show stale/outage -> UNKNOWN |
+| Inclusion, scalability & impact (20%) | Focus on healthcare access; modelled population-weighted analysis; local-language/multi-channel design intent | Four selected healthcare features now have remote cross-source identity/location matches; live operation, public access and current capacity remain unobserved; no beneficiary interviews or measured outcomes | Explain who benefits and how non-smartphone users are included; state that impact is a target, not measured |
+| Prototype & demonstration (10%) | Operator-reviewed backend scenario; exact removed OSM segment identities; facility routes and population-weighted access computed on the same closure graph; backend route geometry on the shared map; downloadable decision record; synthetic alert state machine | Vercel production deployment remains rate-limited, but Vercel marked two branch previews Ready: PR #103 at 12 December 2026 18:26 UTC (https://wfeo-git-evidence-savar-lged-maintenan-0d2621-tuhin-s-projects1.vercel.app) and PR #104 at 18:50 UTC (https://wfeo-git-population-verified-bhayli-ce-b1cd60-tuhin-s-projects1.vercel.app). Both are previews, not production. The PR #103 preview was built for the current application/evidence branch; the PR #104 preview confirms the population branch deployment. Neither preview's API/scenario flow has been independently clean-browser tested in this audit. No live sensor or authority feed | Keep Vercel as the deployment target. Use the Ready PR preview for recording only after confirming it matches the latest PR head and that /api/health, /api/network/scenarios and the Savar scenario work in a clean browser. Do not label a PR preview as production. After the production build quota resets, verify the latest main deployment. Show closure identity MATCH, same-scenario population impact and map routes, export the decision record, and show stale/outage -> UNKNOWN |
 
 ## Strongest defensible results to foreground
 
@@ -34,9 +34,18 @@ The published weights are Innovation 15%, Engineering Design 20%, Feasibility 20
 
 Keep these numbers attached to their study area, data vintage, network version and scenario assumptions. Do not combine the two populations into a single total or call modelled reachability observed access.
 
+### Completed twenty-link stress test
+
+The 20-link workflow completed successfully and the JSON/CSV/GeoJSON outputs were independently checked for unique link identities and arithmetic consistency. Each of twenty links was removed separately in each study; five interventions were compared against the same twenty-link set per study.
+
+- **Savar:** the sum of access-loss penalties across twenty independent tests is 572,341.5 person-minutes; none of the twenty individual removals makes additional modelled population unreachable. The largest single-link loss is 124,560.5 person-minutes.
+- **Bhayli:** the corresponding sum is 103,921.6 person-minutes; the sum of newly unreachable population weights across the independent tests is 1,157.9, with a maximum single-link impact of 227.4. The highest-consequence tested link is OSM segment key `918117101:8527105016:11841007739:13782`.
+- These are independent counterfactual removals. The sums are not simultaneous-failure forecasts and the population sums are not unique people affected. The outputs and independent audit are in workflow run [49001251801](https://github.com/bhavyatuhin/wfeo/actions/runs/49001251801), artifact 16629242930, and `data/validation/twenty_link_analysis_output_validation_2026-12-12.json`.
+
+
 ## Critical submission blockers — do not confuse with code tasks
 
-1. **Vercel deployment and final video:** the latest main commit's GitHub status reports `Vercel: Deployment rate limited — retry in 24 hours` (status updated 12 December 2026, 16:52 UTC). This is a hosting-provider build-quota block, not a reason to migrate platforms. The current live deployment may therefore lag main. After the quota reset, verify the new deployment and API, then record the actual five-minute demonstration. The script and runbook are drafts; CI is not a video demonstration.
+1. **Vercel deployment and final video:** production builds are rate-limited (`api-deployments-free-per-day`), but Vercel marked the PR #103 preview Ready at 12 December 2026, 17:06 UTC. The preview is `https://wfeo-git-evidence-savar-lged-maintenan-0d2621-tuhin-s-projects1.vercel.app`. It is a branch preview, not the production deployment, and API/scenario behaviour has not yet been independently verified there. Check it against the latest PR head, then test `/api/health`, `/api/network/scenarios`, and the Savar scenario in a clean browser before recording. If the preview is stale or the API fails, use the documented local runbook rather than claiming a live deployment. Keep Vercel as the target; no platform migration is needed. CI is not a video demonstration.
 2. **Written submission and video consistency:** the current draft must match the final screen recording, current result tables and exact prototype capabilities.
 3. **Team/Zealous fields:** verify the registered team has 3–5 members and an eligible engineering-student/young-engineer lead. Check every required name, role and declaration. If any member is under 18, confirm the required parent/guardian consent is handled through the official process.
 4. **Team photo and media rights:** use the real team photo and original/licensed visuals/audio. No fabricated endorsements, field photos or user testimonials.
@@ -47,10 +56,10 @@ The official page lists the deadline as **12 December 2026, 23:59 UTC** (13 Dece
 ## Scientific limitations that cannot honestly be repaired overnight
 
 - No event-scale Sentinel-1 flood classification; no event-date image for Savar and no suitable dated event anchor for the Bhayli TP-3/TP-4 report.
-- No surveyed flood depth, road passability observation, drain/culvert invert survey, calibrated hydraulic model, or measured water-level time series.
-- No live sensor-to-routing connection; the monitor uses synthetic/manual readings and session-only state.
-- No independent facility-by-facility reconciliation or facility capacity/operating-status validation.
-- The official Bhayli Ward 26 Census 2011 workbook acquisition and fail-closed row-extraction workflow is now merged, but its first successful workbook download/extraction artifact and the required ward-to-study-circle spatial crosswalk are not yet evidenced; no matched BBS administrative benchmark is established for Savar.
+- No current Savar LGED section-level condition export, OSM-to-LGED road geometry crosswalk, surveyed flood depth, flood-time road passability observation, drain/culvert invert survey, calibrated hydraulic model, or measured water-level time series. Historical 2017 road inventories, 2022 scheme records and 2026 tender notices establish asset/work history only, not current pavement condition.
+- No live sensor-to-routing connection; the monitor uses synthetic/manual readings and session-only state. Remote software tests cover stale input, feed outage and corrupt-payload UNKNOWN states. Physical device validation is out of scope; hardware observation count correctly remains zero and is not represented as a completed bench test.
+- The four healthcare features used by the current scenarios have remote cross-source identity/location matches (4/4). This is not a complete health-facility census or field verification. Current operating status and public access remain unknown; Savar's 50 beds are a DGHS registry-reported figure only.
+- The official Bhayli Ward 26 Census 2011 workbook was acquired and its unique row verified: 1,929 households and 8,750 people (4,553 male; 4,197 female). Its Ward 26 boundary is not matched to the project study circle. Savar's 12 union-level 2022 records remain partial and do not establish a complete Savar population benchmark.
 - Study circles are project-defined analytical extents, not official municipal boundaries.
 
 Do not attempt to erase these gaps with stronger wording, synthetic observations, guessed population values, or visualisations that look like measurements.
@@ -75,8 +84,16 @@ The entry is ready to submit only when all are true:
 - [ ] The removed-segment identity matches between facility routing and population-impact calculations.
 - [ ] Shared map, facility matrix and same-scenario population impacts are visible.
 - [ ] Incident decision record export is shown.
-- [ ] Stale reading and feed outage both produce UNKNOWN.
+- [ ] Stale reading, corrupt payload and feed outage all produce UNKNOWN.
 - [ ] Team photo, member details, eligibility and required consent are complete.
 - [ ] All Zealous fields are complete and a submission receipt is saved.
 
 **Priority rule:** if time is short, finish the real demo/video and the official submission first. More repository validators will not compensate for a missing video or an unsubmitted entry.
+
+## Predictive forecasting status — 13 December 2026
+
+**Status: not implemented; do not claim flood prediction.** The current product performs deterministic, operator-selected hypothetical road-closure and water-depth stress scenarios. Its synthetic water-level input classifies illustrative threshold states (UNKNOWN/NORMAL/WATCH/WARNING); it does not estimate future water levels, flood probability, time-to-inundation, or a future road-closure likelihood. The fixed Savar N5 and Bhayli ford server scenarios are not inferred from sensor inputs.
+
+A defensible predictive model is blocked by the absence of a time-aligned, quality-controlled local training/validation dataset combining rainfall, observed water levels, surveyed flood extent or road passability, and timestamps/location. No predictive accuracy, lead time, probability calibration or event forecast has been measured. The correct submission claim is **scenario-based resilience analysis and fail-safe advisory workflow**, not predictive flood forecasting.
+
+**Future evidence gate:** acquire timestamped historical rainfall and water-level series plus independent event/road-passability labels; define forecast horizon and spatial unit; use time-separated training/validation/test periods; compare against simple baselines; report false alarms, missed events, calibration and uncertainty; only then expose a forecast with provenance and a clear confidence range. Until that gate passes, keep the forecast capability marked not available.
