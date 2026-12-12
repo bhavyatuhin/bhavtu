@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Measure OSM road metadata coverage, not physical road condition."""
+
 from __future__ import annotations
 
 import argparse
@@ -87,18 +88,23 @@ def main() -> None:
         json.dumps(result, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({
-        "status": result["status"],
-        "studies": [
+    print(
+        json.dumps(
             {
-                "study_id": row["study_id"],
-                "road_segment_count": row["road_segment_count"],
-                "surface_coverage_percent": row["fields"]["surface"]["coverage_percent"],
-                "condition_tagged": row["fields"]["condition"]["tagged_count"],
-            }
-            for row in result["studies"]
-        ],
-    }, indent=2))
+                "status": result["status"],
+                "studies": [
+                    {
+                        "study_id": row["study_id"],
+                        "road_segment_count": row["road_segment_count"],
+                        "surface_coverage_percent": row["fields"]["surface"]["coverage_percent"],
+                        "condition_tagged": row["fields"]["condition"]["tagged_count"],
+                    }
+                    for row in result["studies"]
+                ],
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":
