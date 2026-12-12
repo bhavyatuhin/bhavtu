@@ -765,6 +765,35 @@
       ]
     },
     {
+      "source_id": "sterling_bhayli_operator_map_pin",
+      "name": "Sterling Hospitals official Bhayli location page — linked Google Maps pin",
+      "provider": "Sterling Addlife India Private Limited",
+      "url": "https://www.sterlinghospitals.com/vadodara",
+      "related_source_urls": [
+        "https://maps.app.goo.gl/svLEiuRuSGc78UNS7",
+        "https://maps.google.com/maps?output=embed&q=22.285151%2C73.129754&z=15"
+      ],
+      "geography": [
+        "Bhayli",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "operator_linked_map_pin",
+        "facility_location_coordinate"
+      ],
+      "status": "operator_linked_map_pin_coordinate_reviewed",
+      "independent_of_current_model": true,
+      "spatial_detail": "The operator's Bhayli location card links to a Google Maps pin at 22.285151 N, 73.129754 E. This point is approximately 10.5 m from OSM node 7866013225 (22.285062 N, 73.129788 E).",
+      "validation_use": "Remote coordinate comparison for the Sterling Bhayli OSM candidate, alongside independent NABH accreditation and HWBF/MoHFW address records. The operator-linked pin is not a surveyed entrance or facility footprint.",
+      "limitations": [
+        "The map pin is linked by the facility operator and is not an independent survey.",
+        "Point proximity does not prove the OSM node's feature geometry or entrance identity; second-person review is still required.",
+        "No live operating status, staffing, emergency service availability at this specific site, public eligibility or capacity is inferred."
+      ]
+    },
+    {
       "source_id": "bhayli_phc_abdm_hfr_secondary_lead",
       "name": "Bhayli Primary Health Centre — secondary transcription of ABDM HFR and legacy MoHFW directory",
       "provider": "HospitalDoor (secondary aggregator citing ABDM HFR and MoHFW All India Health Centres Directory)",
