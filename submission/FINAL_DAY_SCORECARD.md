@@ -89,3 +89,11 @@ The entry is ready to submit only when all are true:
 - [ ] All Zealous fields are complete and a submission receipt is saved.
 
 **Priority rule:** if time is short, finish the real demo/video and the official submission first. More repository validators will not compensate for a missing video or an unsubmitted entry.
+
+## Predictive forecasting status — 13 December 2026
+
+**Status: not implemented; do not claim flood prediction.** The current product performs deterministic, operator-selected hypothetical road-closure and water-depth stress scenarios. Its synthetic water-level input classifies illustrative threshold states (UNKNOWN/NORMAL/WATCH/WARNING); it does not estimate future water levels, flood probability, time-to-inundation, or a future road-closure likelihood. The fixed Savar N5 and Bhayli ford server scenarios are not inferred from sensor inputs.
+
+A defensible predictive model is blocked by the absence of a time-aligned, quality-controlled local training/validation dataset combining rainfall, observed water levels, surveyed flood extent or road passability, and timestamps/location. No predictive accuracy, lead time, probability calibration or event forecast has been measured. The correct submission claim is **scenario-based resilience analysis and fail-safe advisory workflow**, not predictive flood forecasting.
+
+**Future evidence gate:** acquire timestamped historical rainfall and water-level series plus independent event/road-passability labels; define forecast horizon and spatial unit; use time-separated training/validation/test periods; compare against simple baselines; report false alarms, missed events, calibration and uncertainty; only then expose a forecast with provenance and a clear confidence range. Until that gate passes, keep the forecast capability marked not available.
