@@ -50,3 +50,4 @@ data/validation/savar_bbs_2022_c01_household_population_mirror.csv -filter -diff
 data/validation/savar_bbs_2022_union_census_u01_mirror.csv -filter -diff -merge text
 data/validation/savar_bbs_yearbook_2024_paurashava_crosscheck.csv -filter -diff -merge text
 data/validation/savar_rhd_n5_2025_26_iri_candidate_sections.csv -filter -diff -merge text
+data/validation/savar_n5_lrp_event_crosswalk.csv -filter -diff -merge text
