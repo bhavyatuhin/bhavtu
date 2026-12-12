@@ -89,8 +89,10 @@ def audit_rows(rows: list[dict[str, str]]) -> dict[str, Any]:
             "The event location is a media-landmark proxy, not surveyed event GPS.",
             "An LRP point is a linear-reference marker, not a surveyed flood point.",
             "The selected LRP records are a local subset, not the complete RHD LRP inventory.",
-            "The IRI section is an annual pavement-roughness/maintenance record, not flood-time passability.",
-            "No IRI value may be assigned to the event location until chainage, carriageway and section alignment are verified.",
+            "The IRI section is an annual pavement-roughness/maintenance record, "
+            "not flood-time passability.",
+            "No IRI value may be assigned to the event location until chainage, "
+            "carriageway and section alignment are verified.",
         ],
     }
 
@@ -111,12 +113,15 @@ def main() -> None:
     (args.output_dir / "savar_n5_chainage_crosswalk.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(json.dumps({
+    summary = {
         "status": result["status"],
         "nearest_lrp": result["nearest_rhd_lrp"],
         "iri_attribution_result": result["rhd_iri_section"]["attribution_result"],
-        "chainage_gap_km": result["rhd_iri_section"]["chainage_gap_from_nearest_lrp_to_section_start_km"],
-    }, indent=2))
+        "chainage_gap_km": result["rhd_iri_section"][
+            "chainage_gap_from_nearest_lrp_to_section_start_km"
+        ],
+    }
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
