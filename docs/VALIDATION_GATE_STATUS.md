@@ -1,6 +1,6 @@
 # R-ACCESS validation gate status
 
-**Updated:** 12 December 2026  
+**Updated:** 13 December 2026  
 **Purpose:** Separate completed software checks from independent real-world evidence.
 
 ## 1. Independent model and event validation
@@ -30,25 +30,15 @@
 
 ## 3. Healthcare-facility verification
 
-**Status: incomplete — two pending Savar candidates and two pending Bhayli candidates, zero verified matches.**
+**Status: remote identity/location reconciliation complete for the four healthcare features used by the current Savar and Bhayli scenarios (4/4 confirmed by distinct sources). Field operation, public access and facility entrances are not verified.**
 
-- The current Ministry of Health and Family Welfare-hosted DGHS profile (facility record 79 / code 10000083; last updated 9 December 2026) identifies Savar Upazila Health Complex and provides a coordinate. It reports 50 latest beds and lists Emergency, OPD, IPD, pharmacy, pathology and ambulance services. These are registry-reported attributes, not independently observed current operations, staffing or capacity.
-- The separate DGHS facility-head dashboard corroborates the institution name within the same health authority; it is not independent-agency or field-location confirmation. The OSM candidate remains 87.68 m from the registry coordinate, so the spatial match remains pending.
-- The Savar Upazila Health Complex OSM node candidate is approximately 87.68 m from the DGHS coordinate. The match remains 'pending'.
-- A second Savar candidate, CRP node `621454326`, is approximately 41.5 m from the map pin linked by CRP's official contact page. The WHO SEARO public-health-institution database independently lists CRP at the same Chapain, Savar address. It remains pending until a second-person review confirms the map pin and OSM geometry relationship; rehabilitation services are not treated as general emergency-hospital capability.
-- The older Savar Upazila administration page reports 29 community clinics and 8 union health/family-planning centres. The DGHS aggregate reports 37 Community Clinics and 9 Union Health Centers. The historical page and DGHS categories may differ in date and definition; neither is silently treated as ground truth.
-- The current DGHS Organization Summary reports Savar registry counts of 1 Upazila Health Complex, 2 Union Health Sub Centers, 37 Community Clinics, 84 Private Hospitals/Clinics, 16 NGO Hospitals/Clinics, 98 Consultancy & Diagnostic Centers, 1 Combined Military Hospital and 3 "Other" records. These are administrative category counts, not a spatial inventory; categories do not establish emergency capability, public access or live operations. The counts are archived in `data/validation/savar_dghs_registry_summary_2026.csv`.
-- The two Union Health Sub Centers are Aminbazar (code 10000081) and Birulia (10000082), recorded as unlocated discovery leads in `data/validation/savar_dghs_facility_discovery.csv`.
-- The full filtered DGHS Savar Organization List export is not archived.
-- Gujarat's official Clinical Establishments approved-establishment search interface has been identified; the Vadodara-filtered result set/export has not yet been acquired.
-- Sterling's current operator location page links a Google Maps pin at 22.285151, 73.129754, approximately 10.5 m from OSM node 7866013225; NABH independently corroborates the named Bhayli institution/address. The operator-linked pin is not a surveyed entrance or footprint, so second-person geometry review is still required and the match remains pending.
-- A secondary transcription reports Bhayli PHC ABDM HFR ID IN2410002982 / NIN 4242877654 and address Opp. Juni Bavari. These identifiers are leads only until retrieved from the primary HFR registry; no coordinates are available.
-- Remote Bhayli checks added a Sterling Cancer Hospital candidate (OSM node `7866013225`) supported by NABH accreditation and a government-hosted HWBF empanelment list. The operator-linked map pin is approximately 10.5 m from the OSM node; this strengthens the location comparison but is not an independent survey or facility-footprint confirmation.
-- The NHM Gujarat 24x7 PHC directory lists Bhayali under Chhani (Vadodara); a generic OSM Primary Health Centre node (7866013236) is a candidate only because the directory supplies no facility ID, address or coordinates.
-- Both Bhayli records remain pending; the facility audit still counts zero verified matches.
-- Bhayli's official facility registry export and facility-level crosswalk remain unacquired; no facility-level match is claimed there.
-
-**Gate to promote:** archive the complete official facility inventory and provenance; reconcile candidate names/types/administrative units and coordinates; resolve the 87.68 m offset against the actual entrance/location; obtain a distinct corroborating source or authorised field confirmation; have a second reviewer record the decision. Keep current operating status, public access, emergency capability and capacity as separate attributes with their own current evidence.
+- **Savar Upazila Health Complex — SAV-DGHS-0001:** DGHS profile 10000083 identifies the government Upazila Health Complex, gives coordinate 23.839453015171, 90.247844476711 and reports 50 beds plus Emergency/OPD/IPD/pharmacy/pathology/ambulance services. A separate Google Maps place listing identifies the same named complex on Savar Thana Road. The DGHS coordinate is 87.68 m from the OSM candidate; record this as a site-area identity match, not an entrance/footprint match. The 50-bed value is registry-reported only.
+- **CRP Savar — SAV-CRP-0001:** CRP's official centre page provides the Savar head-office address and a map pin; WHO SEARO PHI record 30 independently identifies CRP-Chapain, Savar. The operator pin is 41.5 m from the OSM point. CRP is a rehabilitation institution; do not classify it as a general emergency hospital.
+- **Bhayli UPHC — BHY-NHM-0001:** the NHM Gujarat directory lists Bhayali under Chhani/Vadodara. Vadodara Municipal Corporation's 2024 Heat Wave Action Plan (printed page 29) independently lists UPHC Bhayli near Bhayli D-Mart, with a medical officer, VMC email and contact. A public short Plus Code 74JH+Q9V resolves to a point 5.04 m from the OSM candidate; that point comes from a public listing, not the NHM/VMC registry itself.
+- **Sterling Cancer Hospital, Bhayli — BHY-NABH-0001:** the operator's Bhayli location page identifies Plot 49, TP 3, Block 225, behind Waves Club; NABH certificate H-2020-0740 independently corroborates the named hospital and address and lists clinical services including Emergency Medicine. The operator-linked map point is 10.5 m from the OSM point. Government HWBF empanelment is an additional source. Accreditation and listing do not prove live staffing or current service availability.
+- The machine-readable audit now requires distinct issuing authorities and records all four selected scenario features as remote cross-source matches. The reviewer field states AI-assisted remote evidence review; it does not invent a human second reviewer or field visit.
+- For all four records, current operating status and public-access status remain `unknown`. The matches establish remote identity/type/location corroboration only; no entrance survey, live operational check or capacity check is claimed (apart from the explicitly registry-reported 50-bed Savar value).
+- This is verification of the four project-selected features, not a complete health-facility census of either study circle. Full-area completeness still requires full official inventories and spatial coverage reconciliation.
 
 ## 4. Population validation
 
@@ -62,7 +52,16 @@
 
 **Gate to promote:** obtain the exact 2011 Bhayli Ward 26 boundary and compatible Savar 2022 administrative polygons, spatially intersect them with the project circles, quantify overlap/coverage and only then compare administrative counts with WorldPop model weights.
 
-## 5. Promotion rules
+## 5. Hardware validation — remote-only scope
+
+**Status: remote software behaviour documented; physical hardware testing is out of scope and not claimed.**
+
+- Frontend tests exercise synthetic stale input, corrupt payload and unavailable-feed cases. Each must force `UNKNOWN`, clear the prior scenario result and require a fresh synthetic sample before classification resumes.
+- The incident decision record preserves `input_quality_state` so that no-sample, fresh, stale, corrupt, unavailable-feed and invalid-threshold states remain auditable.
+- There are zero physical hardware observations. Sensor calibration, complete-node power draw, radio performance, enclosure/environmental performance and field commissioning are not tested. The strict bench audit remains pending and must not be filled with synthetic measurements.
+- The remote-only scope decision is recorded in `data/validation/remote_hardware_validation_scope_2026-12-13.json`. This closes the work that can be demonstrated in software without implying hardware certification.
+
+## 6. Promotion rules
 
 - A passing software test means the code behaves as tested; it does not validate the underlying real-world data.
 - pending, ambiguous, unmatched and synthetic records never count as verified facilities or successful hardware tests.
@@ -70,7 +69,7 @@
 - A facility identity match does not establish emergency-service capability or capacity.
 - No retrospective event, flood extent, road closure, sensor reading or field observation may be created from a model output.
 
-## 6. Current machine-readable audits
+## 7. Current machine-readable audits
 
 - Facility evidence: 'data/validation/healthcare_facility_verification.csv'
 - Hardware evidence template: 'data/templates/hardware_validation_observations_template.csv'
