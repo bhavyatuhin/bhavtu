@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "audit_version": "road-network-topology-v2",
-  "generated_utc": "2026-12-11T13:35:49.492655+00:00",
+  "generated_utc": "2026-12-12T16:18:26.684056+00:00",
   "near_miss_threshold_m": 15.0,
   "studies": {
     "savar": {
@@ -1061,7 +1061,7 @@
         "source_file": "data/raw/osm_extracts/western-zone-latest.osm.pbf",
         "source_file_sha256": "7f0993add9ace818f7f43a7f92cff580cecedd1d0afff52ac66f5017af0be909",
         "source_file_bytes": 222995348,
-        "processed_utc": "2026-12-08T20:54:27.740471+00:00",
+        "processed_utc": "2026-12-11T13:46:34.179221+00:00",
         "metric_crs": "EPSG:32643",
         "project_boundary_crs": "EPSG:4326",
         "network_buffer_m": 2000,
@@ -1071,7 +1071,7 @@
           "newest_edge_timestamp_utc": "2026-11-18T20:06:26+00:00"
         },
         "inventory_file": "data/processed/bhayli/transport_network/bhayli_osm_buffer_2km_inventory.json",
-        "inventory_sha256": "dae6b2deefd1b15dd5234d8cd606cba012ee8fbc2a3855e46e4f8e4d853f4edc",
+        "inventory_sha256": "277e5b38f4ba821edf70cae175e1d992e399e9d04d8fd4f396f459907856b657",
         "roads_file": "data/processed/bhayli/transport_network/bhayli_roads_buffer_2km.geojson",
         "roads_sha256": "48fce5db05c45948f0b5ef6c2846e0ddc094b804cbf81244ee5ca851b0439bcd",
         "facilities_file": "data/processed/bhayli/essential_facilities/bhayli_healthcare_facilities_buffer_2km.geojson",
@@ -1900,7 +1900,7 @@
       },
       "population_access_context": {
         "source_analysis_revision": 4,
-        "generated_utc": "2026-12-08T20:54:33.285655+00:00",
+        "generated_utc": "2026-12-11T13:46:43.691628+00:00",
         "population_year": 2025,
         "population_source": "WorldPop Global2 R2025A constrained population, 100 m",
         "population_cell_count": 1609,
@@ -1940,7 +1940,7 @@
       "population_access_source": "data/processed/bhayli/engineering/population_weighted_access_v1/population_access_metrics.json",
       "population_access_source_status": "fallback_previous_revision",
       "population_access_analysis_revision": 4,
-      "population_access_metrics_sha256": "8a910162d320a289cc3737bea6d0c28984ab46d726eba5d6c7919cf7cece1450",
+      "population_access_metrics_sha256": "d1e9195ad9b2764e6bbe3ddb9b0ccee2dcfa193e02e8bc247c541ab8070d9885",
       "near_miss_endpoint_candidates": {
         "threshold_m": 15.0,
         "candidate_pair_count": 14,
