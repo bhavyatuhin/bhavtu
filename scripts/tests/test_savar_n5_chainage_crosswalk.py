@@ -9,6 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from audit_savar_n5_chainage_crosswalk import (  # noqa: E402
+    INPUT,
     audit_rows,
     run_audit,
 )
