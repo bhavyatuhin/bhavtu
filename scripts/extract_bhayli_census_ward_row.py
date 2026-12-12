@@ -54,9 +54,7 @@ def find_header_row(sheet: Any, data_row_number: int) -> int:
     for row_number in range(1, data_row_number):
         values = next(sheet.iter_rows(min_row=row_number, max_row=row_number, values_only=True))
         headers = {
-            str(value).strip()
-            for value in values
-            if value is not None and str(value).strip()
+            str(value).strip() for value in values if value is not None and str(value).strip()
         }
         if required.issubset(headers):
             matches.append(row_number)
