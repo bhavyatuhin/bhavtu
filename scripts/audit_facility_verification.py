@@ -16,6 +16,7 @@ DECISIONS = {"pending", "confirmed_match", "ambiguous", "unmatched", "rejected"}
 SOURCE_TYPES = {
     "official_registry",
     "official_facility_page",
+    "independent_map_listing",
     "field_visit",
     "official_phone_confirmation",
     "municipal_record",
