@@ -38,6 +38,11 @@ data/processed/healthcare_intervention_optimisation_v1/*.csv -filter -diff -merg
 
 # Small validation/evidence CSVs are versioned review tables, not large LFS assets.
 data/validation/bhayli_census_2011_ward_crosswalk.csv -filter -diff -merge text
+# The verified ward-row extract is a small human-readable provenance table, not an LFS payload.
+data/validation/bhayli_census_2011_ward26_verified_extract.csv -filter -diff -merge text
+# Small DGHS registry extracts are human-readable evidence tables, not LFS payloads.
+data/validation/savar_dghs_facility_discovery.csv -filter -diff -merge text
+data/validation/savar_dghs_registry_summary_2026.csv -filter -diff -merge text
 data/validation/dghs_savar_single_profile_record_20261212.csv -filter -diff -merge text
 data/validation/healthcare_facility_verification.csv -filter -diff -merge text
 

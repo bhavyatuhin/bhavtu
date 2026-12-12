@@ -4,6 +4,8 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 
 ## 1. Preflight
 
+**Recording deployment fallback:** production Vercel builds are currently rate-limited. A Vercel PR #103 preview was marked Ready at 17:06 UTC on 12 December 2026: https://wfeo-git-evidence-savar-lged-maintenan-0d2621-tuhin-s-projects1.vercel.app. This is a branch preview, not production, and may become stale when the PR changes. Before recording, confirm it corresponds to the latest PR head, then check `/api/health`, `/api/network/scenarios`, and run the Savar scenario in a clean browser. If any check fails, use the local preflight below; do not present a broken preview as a working demo.
+
 1. Use a clean browser window and a stable internet connection.
 2. From the repository root, hydrate the data and install dependencies:
    ```bash
@@ -77,3 +79,11 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 - [ ] JSON and CSV exports download and open.
 - [ ] All scenario assumptions and limitations are stated.
 - [ ] Final video is no longer than five minutes.
+
+## 7. Prediction versus scenario analysis
+
+Do not demonstrate or describe the current prototype as a flood forecast. The monitoring panel classifies synthetic sample values against illustrative thresholds; the network engine recomputes deterministic consequences for a selected hypothetical closure/depth assumption. Neither predicts future rainfall, water level, flood probability, inundation timing or road closure.
+
+If asked where the prediction is, state: “This submission demonstrates scenario-based disruption analysis and an auditable fail-safe workflow. A calibrated flood forecast is not yet available because we do not have a suitable time-stamped local rainfall/water-level and independently observed event dataset. We do not present a fabricated prediction.”
+
+A forecast may be added only after a time-based independent validation dataset, explicit forecast horizon, baseline comparison and held-out event evaluation are available. Do not use the same events to tune and validate the model.

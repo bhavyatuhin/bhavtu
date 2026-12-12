@@ -1,0 +1,9 @@
+study_id,registry_snapshot,upazila,facility_type,registry_count,source_url,interpretation
+savar,2026-12-12,Savar,Upazila Health Complex,1,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; not a coordinate inventory or confirmation of current operations
+savar,2026-12-12,Savar,Union Health Sub Center,2,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; Aminbazar code 10000081 and Birulia code 10000082 individually identified; neither has a verified coordinate in the list
+savar,2026-12-12,Savar,Community Clinic,37,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; individual coordinates and OSM matches not acquired
+savar,2026-12-12,Savar,Private Hospital / Clinic,84,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; includes facilities not yet individually reviewed for scope, coordinates or current service
+savar,2026-12-12,Savar,NGO Hospital/Clinic,16,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; individual coordinates and service type require review
+savar,2026-12-12,Savar,Consultancy & Diagnostic Center,98,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; not assumed to provide emergency or inpatient services
+savar,2026-12-12,Savar,Combined Military Hospital,1,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; access restrictions and service scope require review
+savar,2026-12-12,Savar,Other,3,https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-summary,Administrative registry count; category requires individual interpretation

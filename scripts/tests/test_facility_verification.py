@@ -183,10 +183,26 @@ def test_current_operating_status_requires_timestamp(tmp_path: Path):
     assert any("operating_status_observed_at_utc" in error for error in result["errors"])
 
 
-def test_archived_remote_candidates_are_not_promoted_to_verified(tmp_path: Path):
+def test_archived_remote_candidates_pass_cross_source_identity_audit(tmp_path: Path):
     repository_root = Path(__file__).resolve().parents[2]
     candidate_file = repository_root / "data/validation/healthcare_facility_verification.csv"
     result = audit_facilities(candidate_file)
-    assert result["status"] == "incomplete"
+    assert result["status"] == "pass"
     assert result["record_count"] == 4
-    assert result["verified_match_count"] == 0
+    assert result["verified_match_count"] == 4
+    assert result["decision_counts"]["confirmed_match"] == 4
+
+
+def test_independent_map_listing_is_a_recognised_source_type(tmp_path: Path):
+    path = tmp_path / "facilities.csv"
+    row = verified_row(
+        verification_source_2="https://maps.google.com/example-place",
+        verification_source_2_type="independent_map_listing",
+        verification_source_2_authority="Google Maps",
+        field_visit_date="",
+        field_visit_evidence_path="",
+    )
+    write_rows(path, [row])
+    result = audit_facilities(path)
+    assert result["status"] == "pass"
+    assert result["verified_match_count"] == 1
