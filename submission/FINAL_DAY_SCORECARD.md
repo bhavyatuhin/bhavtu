@@ -1,7 +1,7 @@
 # Final-day submission scorecard — WFEO 2027 Challenge 4
 
 **Review date:** 13 December 2026  
-**Repository revision reviewed:** current main after the integrated incident-to-access workflow merge  
+**Repository revision reviewed:** evidence branch `evidence/savar-lged-maintenance-notice`; population evidence is maintained separately on PR #104. These validation branches remain open and are not represented as merged into main.  
 **Purpose:** distinguish demonstrated strengths from submission blockers; this is not a claim that the entry is complete.
 
 ## Executive judgement
