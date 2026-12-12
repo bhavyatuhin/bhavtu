@@ -1,0 +1,42 @@
+name: Bhayli Census Source Acquisition
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  acquire-and-extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install workbook reader
+        run: python -m pip install --disable-pip-version-check openpyxl
+      - name: Acquire official Census of India workbook
+        run: |
+          python scripts/acquire_bhayli_census_workbook.py \
+            --output "data/raw/bhayli_census_2011/DDW_PCA2419_2011_MDDS with UI.xlsx"
+      - name: Extract the uniquely identified Bhayli Ward 26 source row
+        run: |
+          python scripts/extract_bhayli_census_ward_row.py \
+            --workbook "data/raw/bhayli_census_2011/DDW_PCA2419_2011_MDDS with UI.xlsx" \
+            --output-csv reports/bhayli_census_2011_ward26_raw_row.csv \
+            --output-json reports/bhayli_census_2011_ward26_extraction.json
+      - name: Upload source workbook provenance and extracted row
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bhayli-census-2011-ward26-source-audit
+          path: |
+            data/raw/bhayli_census_2011/*.provenance.json
+            reports/bhayli_census_2011_ward26_raw_row.csv
+            reports/bhayli_census_2011_ward26_extraction.json
+          if-no-files-found: warn
+          retention-days: 30
