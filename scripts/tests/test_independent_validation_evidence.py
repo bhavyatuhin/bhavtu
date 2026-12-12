@@ -9,13 +9,17 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from audit_independent_validation_evidence import (  # noqa: E402
+    BHAYLI_2026_CATALOGUE,
     BHAYLI_EVENT,
+    HAZARD_REGISTER,
     SAVAR_CATALOGUE,
     SAVAR_EVENT,
     SAVAR_PAIRS,
     build_audit,
     read_json,
+    validate_bhayli_2026_catalogue,
     validate_bhayli_evidence,
+    validate_hazard_event_register,
     validate_project_source_register,
     validate_savar_evidence,
     validate_source_registry,
@@ -171,6 +175,56 @@ def test_bhayli_catalogue_rejects_regional_date_as_local_event():
     with pytest.raises(ValueError, match="Regional rainfall date cannot be promoted"):
         validate_bhayli_evidence(read_json(BHAYLI_EVENT), catalogue)
 
+
+
+
+def test_bhayli_2026_catalogue_has_two_matched_pre_post_frames_and_no_action_date_scene():
+    catalogue = read_json(BHAYLI_2026_CATALOGUE)
+    result = validate_bhayli_2026_catalogue(catalogue)
+    assert result["scene_count"] == 4
+    assert result["acquisition_dates_india"] == ["2026-07-20", "2026-08-01"]
+    assert result["reported_action_date_acquisition_counts_india"] == {
+        "2026-07-24": 0,
+        "2026-07-31": 0,
+    }
+    assert result["candidate_pair_count"] == 2
+    assert result["candidate_interval_days"] == 12
+    assert result["imagery_downloaded"] is False
+    assert result["imagery_classified"] is False
+
+
+def test_bhayli_2026_catalogue_rejects_fabricated_action_date_acquisition():
+    catalogue = read_json(BHAYLI_2026_CATALOGUE)
+    catalogue["reported_action_date_acquisition_counts_india"]["2026-07-24"] = 1
+    with pytest.raises(ValueError, match="action-date acquisition counts changed"):
+        validate_bhayli_2026_catalogue(catalogue)
+
+
+def test_bhayli_2026_catalogue_rejects_mismatched_pre_post_frame():
+    catalogue = read_json(BHAYLI_2026_CATALOGUE)
+    catalogue["search_result"]["records"][0]["frame_number"] = 999
+    with pytest.raises(ValueError, match="frames 515 and 520"):
+        validate_bhayli_2026_catalogue(catalogue)
+
+
+
+def test_hazard_register_matches_bhayli_2026_catalogue_and_keeps_passability_unknown():
+    catalogue = validate_bhayli_2026_catalogue(read_json(BHAYLI_2026_CATALOGUE))
+    result = validate_hazard_event_register(HAZARD_REGISTER, catalogue)
+    assert result["event_record_count"] == 4
+    assert result["bhayli_2026_records_reflect_catalogue"] is True
+    assert result["road_passability_not_inferred"] is True
+
+
+def test_hazard_register_rejects_stale_pending_catalogue_status(tmp_path):
+    catalogue = validate_bhayli_2026_catalogue(read_json(BHAYLI_2026_CATALOGUE))
+    lines = HAZARD_REGISTER.read_text(encoding="utf-8").replace(
+        "Four ASF Sentinel-1", "pending CI execution"
+    )
+    path = tmp_path / "hazard_register.csv"
+    path.write_text(lines, encoding="utf-8")
+    with pytest.raises(ValueError, match="stale pending catalogue status"):
+        validate_hazard_event_register(path, catalogue)
 
 
 def test_project_source_registry_validates_required_independent_sources():

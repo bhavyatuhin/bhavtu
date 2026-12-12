@@ -1128,15 +1128,17 @@
       "data_type": [
         "satellite_catalogue_metadata"
       ],
-      "status": "automated_query_added_pending_CI_execution",
+      "status": "catalogue_acquired_four_scenes_two_matched_frames_no_imagery_downloaded_or_classified",
       "independent_of_current_model": true,
       "spatial_detail": "A new automated query covers the project boundary from 17 July through 8 August 2026 and counts Sentinel-1 IW GRD acquisitions on the reported action dates 24 July and 31 July (India local dates). Output path is data/raw/bhayli/sentinel1_catalog_2026_july_context.json.",
-      "validation_use": "Determine whether date-matched or nearest pre/post Sentinel-1 scenes exist for the area-level Bhayli reports. Candidate metadata only; imagery classification requires a separate processing and quality-review stage.",
+      "validation_use": "Four ASF Sentinel-1 IW GRD-HD scenes acquired in the catalogue for 17 July–8 August 2026: two on 20 July and two on 1 August, matching frames 515 and 520 on the same Sentinel-1D descending path 34. No acquisitions on reported action dates 24 or 31 July. Two 12-day same-frame pre/post candidates are available for suitability review only; metadata is not a flood detection.",
       "limitations": [
-        "Catalogue footprints and dates do not prove inundation.",
-        "The media reports do not provide exact road coordinates.",
-        "No imagery has yet been downloaded, calibrated or classified by this workflow.",
-        "No road passability, depth or closure is inferred from a satellite acquisition."
+        "No imagery has been downloaded, calibrated, terrain-corrected or classified.",
+        "No acquisition exists on either reported municipal action date (24 or 31 July 2026).",
+        "The two candidate pairs are 12 days apart and cannot establish transient flood conditions without independent corroboration.",
+        "The reports provide area-level evacuation/pump-response context, not street coordinates, water depths, flood polygons or road passability.",
+        "SAR urban/vegetation omissions, exclusion masks, advisory flags and overpass timing must be reviewed before any classification is interpreted.",
+        "No road closure or passability state may be inferred from catalogue metadata."
       ]
     },
     {
