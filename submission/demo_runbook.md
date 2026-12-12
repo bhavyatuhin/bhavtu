@@ -4,6 +4,8 @@ Use this runbook to prepare a clean, repeatable five-minute recording. The two n
 
 ## 1. Preflight
 
+**Recording deployment fallback:** production Vercel builds are currently rate-limited. A Vercel PR #103 preview was marked Ready at 17:06 UTC on 12 December 2026: https://wfeo-git-evidence-savar-lged-maintenan-0d2621-tuhin-s-projects1.vercel.app. This is a branch preview, not production, and may become stale when the PR changes. Before recording, confirm it corresponds to the latest PR head, then check `/api/health`, `/api/network/scenarios`, and run the Savar scenario in a clean browser. If any check fails, use the local preflight below; do not present a broken preview as a working demo.
+
 1. Use a clean browser window and a stable internet connection.
 2. From the repository root, hydrate the data and install dependencies:
    ```bash
