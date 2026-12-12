@@ -318,13 +318,9 @@ def population_access_summary(
             reverse.add_edge(source, node, length_m=snap_distance)
         if reverse.out_degree(source) == 0:
             return {}
-        distances = nx.single_source_dijkstra_path_length(
-            reverse, source, weight="length_m"
-        )
+        distances = nx.single_source_dijkstra_path_length(reverse, source, weight="length_m")
         return {
-            str(node): float(distance)
-            for node, distance in distances.items()
-            if node != source
+            str(node): float(distance) for node, distance in distances.items() if node != source
         }
 
     baseline_distances = nearest_facility_distances(graph)
@@ -726,10 +722,7 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             "length_m": float(data["length_m"]),
         }
         for data in sorted(
-            {
-                data["segment_key"]: data
-                for _, _, _, data in closure_edges
-            }.values(),
+            {data["segment_key"]: data for _, _, _, data in closure_edges}.values(),
             key=lambda item: item["segment_key"],
         )
     ]
