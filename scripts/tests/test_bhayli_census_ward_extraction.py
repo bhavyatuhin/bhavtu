@@ -76,3 +76,27 @@ def test_header_detection_fails_closed_without_unique_pca_header():
         assert "exactly one official PCA header row" in str(exc)
     else:
         raise AssertionError("missing PCA header must fail closed")
+
+
+def test_population_extraction_uses_exact_official_headers_and_checks_sex_totals():
+    from extract_bhayli_census_ward_row import extract_population_values
+
+    headers = ["No_HH", "TOT_P", "TOT_M", "TOT_F"]
+    row = [1929, 8750, 4553, 4197]
+    assert extract_population_values(headers, row) == {
+        "households_total": 1929,
+        "population_total": 8750,
+        "population_male": 4553,
+        "population_female": 4197,
+    }
+
+
+def test_population_extraction_rejects_inconsistent_sex_totals():
+    from extract_bhayli_census_ward_row import extract_population_values
+
+    try:
+        extract_population_values(["No_HH", "TOT_P", "TOT_M", "TOT_F"], [1929, 8750, 4553, 4196])
+    except ValueError as exc:
+        assert "do not sum" in str(exc)
+    else:
+        raise AssertionError("inconsistent Census totals must fail closed")
