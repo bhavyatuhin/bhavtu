@@ -2,6 +2,9 @@ name: Acquire official Bhayli Census workbook
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - acquisition/trigger-bhayli-census-2011
 
 permissions:
   contents: read
