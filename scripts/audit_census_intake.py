@@ -13,16 +13,33 @@ from pathlib import Path
 from typing import Any
 
 SAVAR_FIELDS = {
-    "admin_name", "bbs_geocode", "households_total_except_floating",
-    "population_total", "population_male", "population_female",
-    "age_0_4_total", "age_5_9_total", "age_10_14_total",
-    "age_15_17_total", "age_18_plus_total", "census_year",
-    "source_status", "spatial_crosswalk_status", "admin_level", "study_id",
+    "admin_name",
+    "bbs_geocode",
+    "households_total_except_floating",
+    "population_total",
+    "population_male",
+    "population_female",
+    "age_0_4_total",
+    "age_5_9_total",
+    "age_10_14_total",
+    "age_15_17_total",
+    "age_18_plus_total",
+    "census_year",
+    "source_status",
+    "spatial_crosswalk_status",
+    "admin_level",
+    "study_id",
 }
 BHAYLI_FIELDS = {
-    "admin_name", "full_census_location_code", "households_total",
-    "population_total", "population_male", "population_female",
-    "source_class", "primary_workbook_status", "acceptance_status",
+    "admin_name",
+    "full_census_location_code",
+    "households_total",
+    "population_total",
+    "population_male",
+    "population_female",
+    "source_class",
+    "primary_workbook_status",
+    "acceptance_status",
 }
 EXPECTED_BHAYLI_CODE = "24 486 03898 802596 0026"
 
@@ -79,8 +96,11 @@ def audit_census_intake(
         female = _integer(row, "population_female", errors, label)
         households = _integer(row, "households_total_except_floating", errors, label)
         age_fields = (
-            "age_0_4_total", "age_5_9_total", "age_10_14_total",
-            "age_15_17_total", "age_18_plus_total",
+            "age_0_4_total",
+            "age_5_9_total",
+            "age_10_14_total",
+            "age_15_17_total",
+            "age_18_plus_total",
         )
         age_total = sum(_integer(row, field, errors, label) for field in age_fields)
         if male + female != population:
