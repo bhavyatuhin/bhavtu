@@ -158,7 +158,7 @@ def main() -> None:
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(
-        json.dumps(output, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
         "unique_scenes": output["unique_scene_count"],
         "reported_action_date_acquisition_counts_india": counts,
