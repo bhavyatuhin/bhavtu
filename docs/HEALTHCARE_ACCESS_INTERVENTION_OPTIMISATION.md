@@ -77,7 +77,7 @@ Construction cost, land cost, benefit-cost ratio, delivery time, social acceptab
 
 ## Completed 20-link stress-test results — workflow artifact 16629242930
 
-The full recomputation completed successfully in workflow run [49001251801](https://github.com/bhavyatuhin/wfeo/actions/runs/49001251801). The artifact contains both v2 criticality outputs and the intervention v1 package. Each of the twenty selected links was removed independently in the baseline and each intervention graph.
+The full recomputation completed successfully in workflow run [49001251801](https://github.com/bhavyatuhin/wfeo/actions/runs/49001251801). The artifact contains both v2 criticality outputs and the intervention v1 package. Each of the twenty selected links was removed independently in the baseline and each intervention graph. An independent machine-readable consistency audit is archived at `data/validation/twenty_link_analysis_output_validation_2026-12-12.json`.
 
 ### Baseline consequences
 
