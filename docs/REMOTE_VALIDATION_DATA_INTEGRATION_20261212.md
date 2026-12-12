@@ -41,6 +41,10 @@ Added `data/validation/road_condition_source_register.csv` and source-registry r
 
 No road-condition measurement has been fabricated. OSM road class/surface tags and media reports are not measured pavement condition or flood-time passability.
 
+A stronger first-party road-condition source was acquired for the Savar N5 corridor. The RHD **Annual Maintenance and Rehabilitation Needs Report 2026-27** states that 21,130.30 km of paved highways were surveyed in FY 2025-26 using Roughometer-IV. Its maintenance-needs appendix lists two Dhaka-division N5 left-carriageway sections: chainage 0.00–10.00 km (10.00 km) and 17.00–22.34 km (5.34 km), both with average IRI **3.89** and a recommended **50 mm overlay**. The 17.00–22.34 km section is a candidate for the Savar N5 event corridor, but chainage origin and carriageway have not yet been matched to the event landmark/OSM segment. These are dated pavement-roughness records, not flood-time passability observations; an overlay recommendation does not prove the work was completed. Exact rows are stored in `data/validation/savar_rhd_n5_2025_26_iri_candidate_sections.csv`.
+
+For Bhayli, a 4 August 2024 report attributes to VMC 165 metric tonnes of hot-mix use and about 1,400 pothole repairs citywide. It does not identify Bhayli roads, so it is recorded only as citywide context. The local VMC/Gu jRAMS feature-level extract remains unacquired.
+
 A reproducible OSM attribute-coverage audit was added. In the current 2 km road buffers, Savar has 13,993 road segments with 1,064 surface tags (**7.60%**); Bhayli has 23,302 segments with 224 surface tags (**0.96%**). Neither area has any OSM `condition`, `smoothness`, `tracktype` or `width` tags in these extracts. Maximum-speed tags are present on 718 Savar segments (5.13%) and 218 Bhayli segments (0.94%). These are completeness statistics for OSM metadata, not measured road quality; an untagged surface is unknown, not assumed poor. The baseline is recorded in `data/validation/osm_road_condition_tag_coverage.csv` and checked by `scripts/audit_osm_road_condition_tag_coverage.py`.
 
 ### Hazard validation
