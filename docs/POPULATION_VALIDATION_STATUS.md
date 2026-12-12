@@ -61,3 +61,16 @@ Both project boundaries are project-created 14 km² circles with status candidat
 - [ ] Census-to-WorldPop comparisons run only after exact geography and year compatibility are documented.
 
 Machine-readable detail: data/validation/population_remote_validation_2026-12-13.json. See also docs/ADMINISTRATIVE_POPULATION_BENCHMARK.md and docs/BHAYLI_CENSUS_WORKBOOK_ACQUISITION.md.
+
+## Additional official BBS 2022 source route — 13 December 2026
+
+The Bangladesh Bureau of Statistics' official Population & Housing Census 2022 portal lists both **Population and Housing Census 2022: Union Statistics** (uploaded 30 June 2025) and **Population and Housing Census 2022: Urban Area Report** (uploaded 9 March 2025). The BBS portal therefore provides a more direct next source route than relying only on the 2024 Statistical Yearbook benchmark.
+
+- Official BBS census portal: https://bbs.portal.gov.bd/site/page/b432a7e5-8b4d-4dac-a76c-a9be4e85828c
+- Official BBS census landing page: https://bbs.gov.bd/pages/static-pages/6922e073933eb65569e27220
+- National Library ISBN catalogue identifies the 2025 *Population and Housing Census 2022, Urban Area Report* as a BBS publication: https://isbn.nanl.gov.bd/book/9789844752955
+- Official BBS e-service catalogue lists the census indicator family “Area, Households, Population, Density by Residence and Community”: https://eservicetraining.bbs.gov.bd/service/1
+
+The portal confirms that the detailed publications exist, but the static page retrieval in this remote session did not expose the individual file URLs or the Savar Paurashava table rows. No new population value or ward geometry is inferred from the catalogue. The unresolved 75-household difference between the Yearbook (113,559) and the C01 mirror (113,484) remains open. Next acquisition is the Savar Paurashava entry and its ward/mahalla tables from the BBS Urban Area Report, plus the official 2022 Paurashava ward boundary dataset keyed to BBS administrative codes.
+
+The 2022 census methodology notes that urban areas include City Corporations, Cantonments, Paurashavas, Growth Centres and Upazila Headquarters not declared as Paurashavas; do not assume the study circle is coextensive with any of these units.
