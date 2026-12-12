@@ -60,8 +60,14 @@ def test_preserves_multiple_matches_for_fail_closed_caller():
 def test_header_detection_uses_official_pca_field_names_not_nearest_data_row():
     from extract_bhayli_census_ward_row import find_header_row
 
-    header = ("State", "District", "Subdistt", "Town/Village", "Ward", "Level", "Name", "TRU", "No_HH", "TOT_P", "TOT_M", "TOT_F")
-    data = ("24", "486", "03898", "802596", "0026", "WARD", "Bhayli (OG)", "Urban", 1929, 8750, 4553, 4197)
+    header = (
+        "State", "District", "Subdistt", "Town/Village", "Ward", "Level",
+        "Name", "TRU", "No_HH", "TOT_P", "TOT_M", "TOT_F",
+    )
+    data = (
+        "24", "486", "03898", "802596", "0026", "WARD", "Bhayli (OG)",
+        "Urban", 1929, 8750, 4553, 4197,
+    )
     sheet = FakeSheet([header, data, data])
     assert find_header_row(sheet, 2) == 1
 
@@ -95,7 +101,10 @@ def test_population_extraction_rejects_inconsistent_sex_totals():
     from extract_bhayli_census_ward_row import extract_population_values
 
     try:
-        extract_population_values(["No_HH", "TOT_P", "TOT_M", "TOT_F"], [1929, 8750, 4553, 4196])
+        extract_population_values(
+            ["No_HH", "TOT_P", "TOT_M", "TOT_F"],
+            [1929, 8750, 4553, 4196],
+        )
     except ValueError as exc:
         assert "do not sum" in str(exc)
     else:
