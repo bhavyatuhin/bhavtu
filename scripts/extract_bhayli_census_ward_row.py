@@ -53,12 +53,17 @@ def find_header_row(sheet: Any, data_row_number: int) -> int:
     matches: list[int] = []
     for row_number in range(1, data_row_number):
         values = next(sheet.iter_rows(min_row=row_number, max_row=row_number, values_only=True))
-        headers = {str(value).strip() for value in values if value is not None and str(value).strip()}
+        headers = {
+            str(value).strip()
+            for value in values
+            if value is not None and str(value).strip()
+        }
         if required.issubset(headers):
             matches.append(row_number)
     if len(matches) != 1:
         raise ValueError(
-            f"Expected exactly one official PCA header row before the Bhayli record; found {len(matches)}."
+            "Expected exactly one official PCA header row before the Bhayli record; "
+            f"found {len(matches)}."
         )
     return matches[0]
 
@@ -86,7 +91,10 @@ def extract_population_values(headers: list[Any], row_values: list[Any]) -> dict
         if value < 0:
             raise ValueError(f"{source_header} must contain a non-negative integer")
         extracted[output_field] = value
-    if extracted["population_male"] + extracted["population_female"] != extracted["population_total"]:
+    if (
+        extracted["population_male"] + extracted["population_female"]
+        != extracted["population_total"]
+    ):
         raise ValueError("PCA male and female totals do not sum to total population")
     return extracted
 
@@ -109,7 +117,15 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
         sheet = workbook[match["sheet"]]
         header_row = find_header_row(sheet, match["row_number"])
 
-        headers = list(next(sheet.iter_rows(min_row=header_row, max_row=header_row, values_only=True)))
+        headers = list(
+            next(
+                sheet.iter_rows(
+                    min_row=header_row,
+                    max_row=header_row,
+                    values_only=True,
+                )
+            )
+        )
         row_values = match["values"]
         population_extract = extract_population_values(headers, row_values)
         output_csv.parent.mkdir(parents=True, exist_ok=True)
@@ -132,7 +148,10 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
             "row_number": match["row_number"],
             "header_row_number": header_row,
             "raw_row_values_preserved": True,
-            "population_field_interpretation": "No_HH=households; TOT_P=total; TOT_M=male; TOT_F=female; exact workbook headers preserved",
+            "population_field_interpretation": (
+                "No_HH=households; TOT_P=total; TOT_M=male; TOT_F=female; "
+                "exact workbook headers preserved"
+            ),
             "population_extract": population_extract,
             "population_arithmetic_check": "male_plus_female_equals_total",
             "spatial_equivalence_to_project_circle": "not_established",
@@ -140,8 +159,8 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
             "limitations": [
                 "A unique row match establishes source-row identity only.",
                 (
-                    "Population fields are not interpreted until workbook headers "
-                    "and definitions are reviewed."
+                    "Only named household and sex-total PCA columns are interpreted; "
+                    "other fields remain raw."
                 ),
                 (
                     "Ward 26 is an administrative unit; no ward-to-study-circle "
