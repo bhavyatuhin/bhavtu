@@ -51,6 +51,11 @@ jobs:
         run: |
           test "$(git check-attr filter -- data/validation/bhayli_census_2011_ward26_verified_extract.csv | awk '{print $3}')" = "unset"
 
+      - name: Verify Savar DGHS registry extracts are not LFS payloads
+        run: |
+          test "$(git check-attr filter -- data/validation/savar_dghs_facility_discovery.csv | awk '{print $3}')" = "unset"
+          test "$(git check-attr filter -- data/validation/savar_dghs_registry_summary_2026.csv | awk '{print $3}')" = "unset"
+
       - name: Hydrate all Git LFS objects
         id: lfs
         continue-on-error: true
