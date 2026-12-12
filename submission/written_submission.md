@@ -1,7 +1,7 @@
 # R-ACCESS: Resilient Access Continuity and Early-warning Support System
 
 **WFEO 2027 Hackathon — Challenge 4: Resilient Urban and Territorial Transport Systems**  
-**Submission draft · 10 December 2026 · English**
+**Submission draft · 12 December 2026 · English**
 
 ## 1. Problem
 
