@@ -101,9 +101,9 @@ def query_catalogue(wkt: str) -> dict[str, object]:
             "download_url": properties.get("url"),
         })
     return {
-        "request_parameters": {key: value for key, value in parameters.items() if key != "intersectsWith"},
-        "http_status": status,
-        "feature_count": len(records),
+        "request_parameters": {
+            key: value for key, value in parameters.items() if key != "intersectsWith"
+        },
         "records": records,
     }
 
@@ -134,32 +134,32 @@ def main() -> None:
                 "source_url": "https://timesofindia.indiatimes.com/city/vadodara/rain-takes-a-breather-in-vadodara/articleshow/132613921.cms",
                 "publication_date": "2026-07-25",
                 "reported_action_date": "2026-07-24",
-                "interpretation": "Article says VMC evacuated 24 people from waterlogged areas in Bhayli on Friday; no street coordinates, measured depth or road closure are supplied."
-            },
-            "bhayli_pump_deployment_report": {
-                "source_url": "https://timesofindia.indiatimes.com/city/vadodara/rain-returns-emergency-response-mitigates-pain/articleshow/132776382.cms",
+                "interpretation": (
+                    "Article says VMC evacuated 24 people from waterlogged areas in Bhayli on Friday; "
+                    "no street coordinates, measured depth or road closure are supplied."
+                ),
                 "publication_date": "2026-08-01",
                 "reported_action_date": "2026-07-31",
-                "interpretation": "Article says VMC deployed pumps in Bhayli and Bil where stormwater drainage was incomplete; no pump coordinates or road passability observations are supplied."
-            },
-        },
-        "search_window_utc": {"start": START, "end": END},
+                "interpretation": (
+                    "Article says VMC deployed pumps in Bhayli and Bil where stormwater drainage "
+                    "was incomplete; no pump coordinates or road passability observations are supplied."
+                ),
         "search_result": result,
         "reported_action_date_acquisition_counts_india": counts,
         "unique_scene_count": len(set(identifiers)),
         "status": "catalogue_inventory_only_no_imagery_downloaded_or_classified",
         "limitations": [
-            "The media reports identify area-level municipal actions, not exact flooded road segments or event polygons.",
-            "A scene footprint intersecting the study area does not establish water detection.",
+            "The media reports identify area-level municipal actions, not exact flooded road "
+            "segments or event polygons.",
             "No imagery is downloaded, calibrated, terrain-corrected or classified by this script.",
             "No road depth, velocity, closure or passability is inferred from catalogue metadata.",
-            "A satellite non-detection is not proof that a road was dry; urban SAR omission and overpass timing remain important.",
-        ],
+            "A satellite non-detection is not proof that a road was dry; urban SAR omission "
+            "and overpass timing remain important.",
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({
-        "output": str(OUTPUT_PATH.relative_to(ROOT)),
+    OUTPUT_PATH.write_text(
+        json.dumps(output, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+    )
         "unique_scenes": output["unique_scene_count"],
         "reported_action_date_acquisition_counts_india": counts,
     }, indent=2))
