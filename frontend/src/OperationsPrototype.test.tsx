@@ -152,6 +152,7 @@ describe("OperationsPrototype", () => {
         study_id: "savar",
         population_year: 2025,
         population_source: "WorldPop test fixture",
+        population_method: "Boundary-weighted test fixture",
         population_estimate: 1000,
         population_cell_weight_total: 1000,
         population_with_baseline_route: 1000,
