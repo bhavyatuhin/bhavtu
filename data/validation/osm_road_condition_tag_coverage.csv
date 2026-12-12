@@ -1,0 +1,3 @@
+study_id,source,processed_utc,road_segment_count,surface_tagged,surface_missing,surface_coverage_percent,smoothness_tagged,tracktype_tagged,width_tagged,condition_tagged,maxspeed_tagged,lanes_tagged,interpretation
+savar,OpenStreetMap Bangladesh PBF extract,2026-12-08T20:54:57.353835+00:00,13993,1064,12929,7.60,0,0,0,0,718,443,Surface is mapped on 7.60 percent of buffered road segments; no smoothness width or condition tags are present. This is tag coverage, not measured road quality.
+bhayli,OpenStreetMap Western Zone PBF extract,2026-12-11T13:46:34.179221+00:00,23302,224,23078,0.96,0,0,0,0,218,281,Surface is mapped on 0.96 percent of buffered road segments; no smoothness width or condition tags are present. This is tag coverage, not measured road quality.
