@@ -138,7 +138,9 @@ def audit_facilities(path: Path) -> dict[str, Any]:
             first_authority = row.get("verification_source_1_authority", "").strip().casefold()
             second_authority = row.get("verification_source_2_authority", "").strip().casefold()
             if not first_authority or not second_authority:
-                issues.append("confirmed_match requires the issuing authority for both evidence sources")
+                issues.append(
+                    "confirmed_match requires the issuing authority for both evidence sources"
+                )
             elif first_authority == second_authority:
                 issues.append(
                     "confirmed_match requires evidence from two distinct issuing authorities; "
