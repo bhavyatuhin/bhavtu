@@ -24,7 +24,7 @@ class FakeWorkbook:
 def test_matches_only_exact_bhayli_ward_and_town_code():
     workbook = FakeWorkbook(
         [
-            ("Gujarat", "Vadodara", "Bhayli (OG)", "802596", "0026"),
+            ("Gujarat", "Vadodara", "Bhayli (OG)", "802596", 26),
             ("Gujarat", "Vadodara", "Bhayli (OG)", "802596", "0025"),
             ("Gujarat", "Vadodara", "Other village", "802596", "0026"),
         ]
