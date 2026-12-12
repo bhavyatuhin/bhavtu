@@ -134,9 +134,10 @@ export interface NetworkScenarioResult {
         weighted_mean_nearest_healthcare_distance_closure_m: number | null;
         weighted_mean_detour_m: number | null;
         cell_count: number;
+        closure_segment_keys: string[];
         limitations: string[];
       }
-    | { status: "unavailable"; study_id: "savar" | "bhayli"; reason: string };
+    | { status: "unavailable"; study_id: "savar" | "bhayli"; reason: string; closure_segment_keys: string[] };
   directions: {
     origin_to_facility: NetworkDirectionSummary;
     facility_to_origin: NetworkDirectionSummary;

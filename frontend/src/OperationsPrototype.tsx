@@ -55,6 +55,9 @@ export function buildIncidentDecisionRecord(input: {
           physical_segments_removed: input.scenarioResult.closure.physical_segments_removed,
           facility_count: input.scenarioResult.facility_count,
           population_access: input.scenarioResult.population_access,
+          population_closure_identity_matches:
+            input.scenarioResult.population_access.closure_segment_keys.join("|") ===
+            input.scenarioResult.closure.segments.map((segment) => segment.segment_key).sort().join("|"),
         }
       : null,
     network_result: input.scenarioResult,
@@ -275,6 +278,11 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     addLog(sensorAvailable ? "Synthetic feed interrupted · status becomes UNKNOWN" : "Synthetic demo feed restored");
   }
 
+  const populationClosureIdentityMatches = serverResult
+    ? serverResult.population_access.closure_segment_keys.join("|") ===
+      serverResult.closure.segments.map((segment) => segment.segment_key).sort().join("|")
+    : false;
+
   const stateLabel: Record<AlertState, string> = {
     unknown: "UNKNOWN",
     normal: "NORMAL",
@@ -382,7 +390,8 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
             </div>
             <div className="ops-server-directions" aria-label="Population-weighted healthcare access impact">
               <b>Population-weighted healthcare access · same closure graph</b>
-              {serverResult.population_access.status === "computed" ? <>
+              <span>Closure identity: {populationClosureIdentityMatches ? "MATCH" : "MISMATCH"} · {serverResult.population_access.closure_segment_keys.length} population-impact segment(s)</span>
+              {serverResult.population_access.status === "computed" && populationClosureIdentityMatches ? <>
                 <span>WorldPop {serverResult.population_access.population_year ?? "year not stated"} · {serverResult.population_access.population_source ?? "source metadata unavailable"} · {serverResult.population_access.cell_count.toLocaleString()} cells</span>
                 {serverResult.population_access.population_method && <span>Method: {serverResult.population_access.population_method}</span>}
                 <span>Modelled population total: {Math.round(serverResult.population_access.population_estimate).toLocaleString()} · cell-weight sum: {Math.round(serverResult.population_access.population_cell_weight_total).toLocaleString()}</span>
@@ -391,7 +400,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
                 <span>{Math.round(serverResult.population_access.population_newly_unreachable).toLocaleString()} newly unreachable · {Math.round(serverResult.population_access.population_with_longer_route).toLocaleString()} with longer routes</span>
                 <span>Weighted mean distance: {serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m / 1000).toFixed(2) + " km"} baseline → {serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m / 1000).toFixed(2) + " km"} disrupted · mean detour {serverResult.population_access.weighted_mean_detour_m === null ? "—" : Math.round(serverResult.population_access.weighted_mean_detour_m).toLocaleString() + " m"}</span>
                 <details><summary>Population-impact limitations</summary><ul>{serverResult.population_access.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
-              </> : <span>Population impact unavailable: {serverResult.population_access.reason}. Route recomputation remains available; no substitute closure is used.</span>}
+              </> : <span>{serverResult.population_access.status === "unavailable" ? `Population impact unavailable: ${serverResult.population_access.reason}.` : "Population impact withheld: closure identity does not match the facility-route scenario."} Route recomputation remains available; no substitute closure is used.</span>}
             </div>
             <span>Origin: OSM node {serverResult.origin.node_id} · snap offset {serverResult.origin.snap_distance_m.toFixed(1)} m · {serverResult.origin.location_basis}</span>
             <span>{serverResult.scenario_assumption}</span>
