@@ -41,6 +41,8 @@ Added `data/validation/road_condition_source_register.csv` and source-registry r
 
 No road-condition measurement has been fabricated. OSM road class/surface tags and media reports are not measured pavement condition or flood-time passability.
 
+A reproducible OSM attribute-coverage audit was added. In the current 2 km road buffers, Savar has 13,993 road segments with 1,064 surface tags (**7.60%**); Bhayli has 23,302 segments with 224 surface tags (**0.96%**). Neither area has any OSM `condition`, `smoothness`, `tracktype` or `width` tags in these extracts. Maximum-speed tags are present on 718 Savar segments (5.13%) and 218 Bhayli segments (0.94%). These are completeness statistics for OSM metadata, not measured road quality; an untagged surface is unknown, not assumed poor. The baseline is recorded in `data/validation/osm_road_condition_tag_coverage.csv` and checked by `scripts/audit_osm_road_condition_tag_coverage.py`.
+
 ### Hazard validation
 
 Added `data/validation/hazard_event_validation_register.csv` to keep the four current event contexts distinct:
