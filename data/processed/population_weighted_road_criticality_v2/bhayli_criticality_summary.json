@@ -3,7 +3,7 @@
   "analysis_version": "population-weighted-road-criticality-v2",
   "study_id": "bhayli",
   "study_area": "Bhayli, Vadodara, India",
-  "generated_utc": "2026-12-11T11:27:39.323803+00:00",
+  "generated_utc": "2026-12-12T17:34:23.437220+00:00",
   "scenario_type": "hypothetical_single_physical_road_link_disruption",
   "network": {
     "physical_road_features": 23302,
@@ -66,12 +66,12 @@
       },
       "metrics": {
         "path": "data/processed/bhayli/engineering/population_weighted_access_v1/population_access_metrics.json",
-        "sha256": "8a910162d320a289cc3737bea6d0c28984ab46d726eba5d6c7919cf7cece1450",
-        "bytes": 8500
+        "sha256": "d1e9195ad9b2764e6bbe3ddb9b0ccee2dcfa193e02e8bc247c541ab8070d9885",
+        "bytes": 11408
       },
       "inventory": {
         "path": "data/processed/bhayli/transport_network/bhayli_osm_buffer_2km_inventory.json",
-        "sha256": "dae6b2deefd1b15dd5234d8cd606cba012ee8fbc2a3855e46e4f8e4d853f4edc",
+        "sha256": "277e5b38f4ba821edf70cae175e1d992e399e9d04d8fd4f396f459907856b657",
         "bytes": 2985
       }
     },
@@ -79,7 +79,7 @@
       "source": "OpenStreetMap regional Western Zone PBF extract",
       "source_file": "data/raw/osm_extracts/western-zone-latest.osm.pbf",
       "source_file_sha256": "7f0993add9ace818f7f43a7f92cff580cecedd1d0afff52ac66f5017af0be909",
-      "processed_utc": "2026-12-08T20:54:27.740471+00:00"
+      "processed_utc": "2026-12-11T13:46:34.179221+00:00"
     },
     "population_source": "WorldPop Global2 R2025A constrained population, 100 m",
     "population_year": 2025,

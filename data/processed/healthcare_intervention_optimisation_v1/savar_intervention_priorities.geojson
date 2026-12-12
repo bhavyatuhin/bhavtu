@@ -85,7 +85,7 @@
         "benefit_population_weight": 15531.261802708836,
         "route_upgraded_population_weight": 0.0,
         "travel_time_saved_person_minutes": 115.82307588460272,
-        "reduction_in_disruption_access_loss_person_minutes": 0.0,
+        "reduction_in_disruption_access_loss_person_minutes": -945.1895005400293,
         "note": "Assumed operating-speed improvement on an existing mapped road link; not a measured speed change."
       }
     },
@@ -114,7 +114,7 @@
         "benefit_population_weight": 15531.261802708836,
         "route_upgraded_population_weight": 0.0,
         "travel_time_saved_person_minutes": 88.33176093448505,
-        "reduction_in_disruption_access_loss_person_minutes": 0.0,
+        "reduction_in_disruption_access_loss_person_minutes": -720.8429957659682,
         "note": "Assumed operating-speed improvement on an existing mapped road link; not a measured speed change."
       }
     },
@@ -143,7 +143,7 @@
         "benefit_population_weight": 15531.261802708836,
         "route_upgraded_population_weight": 0.0,
         "travel_time_saved_person_minutes": 140.0630908413796,
-        "reduction_in_disruption_access_loss_person_minutes": 0.0,
+        "reduction_in_disruption_access_loss_person_minutes": -1143.0033425148576,
         "note": "Assumed operating-speed improvement on an existing mapped road link; not a measured speed change."
       }
     }
