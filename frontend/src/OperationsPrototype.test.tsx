@@ -9,7 +9,7 @@ function prepareReviewedWarning() {
   fireEvent.click(add);
   fireEvent.click(add);
   fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-  fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+  fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
 }
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -28,7 +28,7 @@ describe("OperationsPrototype", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("requires three warning samples and human verification before recording the field check", () => {
+  it("requires three warning samples and human verification before confirming the scenario assumption", () => {
     render(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli />);
 
     const slider = screen.getByRole("slider", { name: "Synthetic water level reading" });
@@ -44,11 +44,11 @@ describe("OperationsPrototype", () => {
     expect(acknowledge).toBeEnabled();
     fireEvent.click(acknowledge);
 
-    const fieldCheck = screen.getByRole("button", { name: "Record demo field check" });
-    expect(fieldCheck).toBeEnabled();
-    fireEvent.click(fieldCheck);
-    expect(fieldCheck).toBeDisabled();
-    expect(screen.getByText(/Field-check step completed in prototype/)).toBeInTheDocument();
+    const scenarioReview = screen.getByRole("button", { name: "Confirm scenario assumption" });
+    expect(scenarioReview).toBeEnabled();
+    fireEvent.click(scenarioReview);
+    expect(scenarioReview).toBeDisabled();
+    expect(screen.getByText(/Hypothetical disruption assumption reviewed/)).toBeInTheDocument();
   });
 
   it("shows UNKNOWN during a synthetic feed outage and restores without inventing samples", () => {
@@ -77,14 +77,14 @@ describe("OperationsPrototype", () => {
     fireEvent.click(add);
     expect(screen.getByText("WARNING")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-    fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Simulate stale reading" }));
     expect(screen.getByText("UNKNOWN")).toBeInTheDocument();
     expect(screen.getByText(/Latest synthetic reading marked stale/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Stale input · add a fresh sample/ })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Acknowledge advisory" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Record demo field check" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Confirm scenario assumption" })).toBeDisabled();
 
     fireEvent.click(add);
     expect(screen.getByText("WARNING")).toBeInTheDocument();
@@ -108,10 +108,10 @@ describe("OperationsPrototype", () => {
     fireEvent.click(add);
     fireEvent.click(add);
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-    fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
 
     fireEvent.change(screen.getByLabelText("Warning threshold (cm)"), { target: { value: "55" } });
-    expect(screen.getByRole("button", { name: "Record demo field check" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Confirm scenario assumption" })).toBeDisabled();
   });
 
   it("resets the demonstration workflow without contacting a service", () => {
@@ -126,12 +126,12 @@ describe("OperationsPrototype", () => {
     fireEvent.click(add);
     fireEvent.click(add);
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge advisory" }));
-    fireEvent.click(screen.getByRole("button", { name: "Record demo field check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm scenario assumption" }));
     fireEvent.click(screen.getByRole("button", { name: "Reset demonstration workflow" }));
 
     expect(screen.getByText("WARNING")).toBeInTheDocument();
     expect(screen.getByText(/Demonstration workflow reset/)).toBeInTheDocument();
-    expect(screen.getByText("Field-check step is recorded").closest("div")).toHaveAttribute("data-done", "false");
+    expect(screen.getByText("Scenario assumption review is recorded").closest("div")).toHaveAttribute("data-done", "false");
     expect(onScenarioResult).toHaveBeenCalledWith(null);
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -211,7 +211,7 @@ describe("OperationsPrototype", () => {
     expect(decisionRecord.evidence_class).toBe("synthetic");
     expect(decisionRecord.live_sensor_connected).toBe(false);
     expect(decisionRecord.operator_acknowledged).toBe(true);
-    expect(decisionRecord.demo_field_check_recorded).toBe(true);
+    expect(decisionRecord.scenario_assumption_reviewed).toBe(true);
     expect(decisionRecord.network_scenario.scenario_id).toBe("savar_n5_2023");
     expect(decisionRecord.limitations).toContain("The selected network scenario is a fixed hypothetical closure and is not inferred from sensor readings.");
 
@@ -276,11 +276,11 @@ describe("incident decision record", () => {
     const record = buildIncidentDecisionRecord({
       studyId: "savar", generatedUtc: "2026-12-11T12:00:00Z", samplesCm: [50, 50, 50],
       watchThresholdCm: 30, warningThresholdCm: 45, alertState: "warning",
-      operatorAcknowledged: true, demoFieldCheckRecorded: true, scenarioResult: null,
+      operatorAcknowledged: true, scenarioAssumptionReviewed: true, scenarioResult: null,
     });
     expect(record.evidence_class).toBe("synthetic");
     expect(record.live_sensor_connected).toBe(false);
-    expect(record.demo_field_check_recorded).toBe(true);
+    expect(record.scenario_assumption_reviewed).toBe(true);
     expect(record.network_scenario).toBeNull();
     expect(record.limitations).toHaveLength(4);
   });
