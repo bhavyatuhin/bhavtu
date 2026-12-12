@@ -28,6 +28,7 @@ export function buildIncidentDecisionRecord(input: {
   watchThresholdCm: number;
   warningThresholdCm: number;
   alertState: AlertState;
+  inputQualityState: "no_samples" | "fresh" | "stale" | "corrupt" | "feed_unavailable" | "invalid_thresholds";
   operatorAcknowledged: boolean;
   scenarioAssumptionReviewed: boolean;
   scenarioResult: NetworkScenarioResult | null;
@@ -45,6 +46,7 @@ export function buildIncidentDecisionRecord(input: {
       warning: input.warningThresholdCm,
     },
     alert_state: input.alertState,
+    input_quality_state: input.inputQualityState,
     operator_acknowledged: input.operatorAcknowledged,
     scenario_assumption_reviewed: input.scenarioAssumptionReviewed,
     network_scenario: input.scenarioResult
@@ -77,6 +79,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
   const [samples, setSamples] = useState<number[]>([]);
   const [sensorAvailable, setSensorAvailable] = useState(true);
   const [staleInput, setStaleInput] = useState(false);
+  const [corruptInput, setCorruptInput] = useState(false);
   const [reviewed, setReviewed] = useState(false);
   const [scenarioAssumptionReviewed, setScenarioAssumptionReviewed] = useState(false);
   const [serverRunning, setServerRunning] = useState(false);
@@ -95,6 +98,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     setServerFacilitySearch("");
     setSamples([]);
     setStaleInput(false);
+    setCorruptInput(false);
     setReviewed(false);
     setScenarioAssumptionReviewed(false);
     return () => {
@@ -114,10 +118,10 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     warningThreshold > watchThreshold;
   const alertState = useMemo(
     () =>
-      !sensorAvailable || staleInput || !thresholdsValid
+      !sensorAvailable || staleInput || corruptInput || !thresholdsValid
         ? "unknown"
         : classify(samples, watchThreshold, warningThreshold),
-    [samples, sensorAvailable, staleInput, thresholdsValid, watchThreshold, warningThreshold],
+    [samples, sensorAvailable, staleInput, corruptInput, thresholdsValid, watchThreshold, warningThreshold],
   );
   const lastReading = samples.length ? samples[samples.length - 1] : null;
   function clearScenarioResult() {
@@ -135,6 +139,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     if (!sensorAvailable || !thresholdsValid) return;
     setSamples((current) => [...current, reading].slice(-20));
     setStaleInput(false);
+    setCorruptInput(false);
     setReviewed(false);
     setScenarioAssumptionReviewed(false);
     clearScenarioResult();
@@ -144,10 +149,21 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
   function simulateStaleInput() {
     if (!sensorAvailable || samples.length === 0 || staleInput) return;
     setStaleInput(true);
+    setCorruptInput(false);
     setReviewed(false);
     setScenarioAssumptionReviewed(false);
     clearScenarioResult();
     addLog("Synthetic sample marked stale · state becomes UNKNOWN until a fresh sample arrives");
+  }
+
+  function simulateCorruptPayload() {
+    if (!sensorAvailable || samples.length === 0 || corruptInput) return;
+    setCorruptInput(true);
+    setStaleInput(false);
+    setReviewed(false);
+    setScenarioAssumptionReviewed(false);
+    clearScenarioResult();
+    addLog("Synthetic payload marked corrupt · state becomes UNKNOWN until a fresh sample arrives");
   }
 
   function acknowledge() {
@@ -203,6 +219,17 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
       watchThresholdCm: watchThreshold,
       warningThresholdCm: warningThreshold,
       alertState,
+      inputQualityState: !sensorAvailable
+        ? "feed_unavailable"
+        : staleInput
+          ? "stale"
+          : corruptInput
+            ? "corrupt"
+            : !thresholdsValid
+              ? "invalid_thresholds"
+              : samples.length === 0
+                ? "no_samples"
+                : "fresh",
       operatorAcknowledged: reviewed,
       scenarioAssumptionReviewed: scenarioAssumptionReviewed,
       scenarioResult: serverResult,
@@ -272,6 +299,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
   function toggleSensor() {
     if (!sensorAvailable) setSamples([]);
     setStaleInput(false);
+    setCorruptInput(false);
     setSensorAvailable((available) => !available);
     setReviewed(false);
     setScenarioAssumptionReviewed(false);
@@ -320,7 +348,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
             <span className="ops-tag">SIMULATED</span>
           </div>
           <div className="ops-reading"><strong>{lastReading === null ? "—" : lastReading.toFixed(0)}</strong><span>cm</span></div>
-          <p className="ops-muted">{lastReading === null ? "No sample recorded in this session." : staleInput ? "Latest synthetic reading marked stale · UNKNOWN" : "Latest synthetic reading · relative level only"}</p>
+          <p className="ops-muted">{lastReading === null ? "No sample recorded in this session." : staleInput ? "Latest synthetic reading marked stale · UNKNOWN" : corruptInput ? "Latest synthetic payload marked corrupt · UNKNOWN" : "Latest synthetic reading · relative level only"}</p>
           <label className="ops-field">
             <span>Test reading <b>{reading} cm</b></span>
             <input aria-label="Synthetic water level reading" type="range" min="0" max="100" step="1" value={reading} onChange={(event) => setReading(Number(event.target.value))} />
@@ -328,6 +356,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
           <button className="ops-primary" type="button" onClick={addSample} disabled={!sensorAvailable || !thresholdsValid}>Add synthetic sample</button>
           <button className="ops-secondary" type="button" onClick={toggleSensor}>{sensorAvailable ? "Simulate feed outage" : "Restore demo feed"}</button>
           <button className="ops-secondary" type="button" onClick={simulateStaleInput} disabled={!sensorAvailable || samples.length === 0 || staleInput}>{staleInput ? "Stale input · add a fresh sample" : "Simulate stale reading"}</button>
+          <button className="ops-secondary" type="button" onClick={simulateCorruptPayload} disabled={!sensorAvailable || samples.length === 0 || corruptInput}>Simulate corrupt payload</button>
           <div className="ops-sample-meta"><span>Samples in rolling window</span><strong>{samples.slice(-5).length} / 5</strong></div>
         </article>
 
