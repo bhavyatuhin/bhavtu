@@ -75,6 +75,29 @@ An intervention is dominated when another intervention is at least as good on ev
 
 Construction cost, land cost, benefit-cost ratio, delivery time, social acceptability and engineering feasibility are not available. The output is a cost-independent benefit screen, not an investment recommendation. Pareto tiers are within-study and are not comparable as absolute construction value between Savar and Bhayli.
 
+## Completed 20-link stress-test results — workflow artifact 16629242930
+
+The full recomputation completed successfully in workflow run [49001251801](https://github.com/bhavyatuhin/wfeo/actions/runs/49001251801). The artifact contains both v2 criticality outputs and the intervention v1 package. Each of the twenty selected links was removed independently in the baseline and each intervention graph.
+
+### Baseline consequences
+
+| Measure | Savar | Bhayli |
+|---|---:|---:|
+| Highest-ranked links tested | 20 | 20 |
+| Sum of per-link access-loss person-minutes | 572,341.5 | 103,921.6 |
+| Sum of per-link newly unreachable population weights | 0.0 | 1,157.9 |
+| Largest single-link newly unreachable weight | 0.0 | 227.4 |
+| Baseline reachable modelled population weight | 362,598.4 | 72,843.4 |
+
+The sums above are across twenty separate counterfactual runs. They are not simultaneous closures, not unique affected population totals, and not an additive forecast. Bhayli's highest-consequence single link is `918117101:8527105016:11841007739:13782`, with 16,754.3 access-loss person-minutes and 227.4 newly unreachable modelled population weight under its independent removal. Savar's highest access-loss link is `23747531:5624248651:257203011:22`, with 124,560.5 access-loss person-minutes; no demand becomes newly unreachable in any of its twenty tested removals.
+
+### Cost-independent intervention screen
+
+- **Savar:** the first-ranked 86.3 m hypothetical connector upgrades 957.1 modelled people from one to at least two edge-disjoint routes (1,502.0 receive improved route availability); it creates no newly reachable demand and saves no comparable travel-time minutes. The three speed-upgrade cases save 88.3–140.1 comparable person-minutes but increase the summed disruption-loss measure by 720.8–1,143.0 person-minutes across the twenty independent tests. Faster baseline routing can concentrate reliance on the upgraded link; this trade-off is retained, not hidden.
+- **Bhayli:** the first-ranked 132.6 m hypothetical connector upgrades 220.2 modelled people from one to at least two routes (404.7 receive improved route availability), with no newly reachable demand or comparable time savings. The second-ranked 67.3 m connector upgrades 185.9 and saves 0.5 comparable person-minutes; it reduces disruption access loss by 3,516.7 person-minutes across the twenty independent tests. Three speed-upgrade cases save 12.7–82.4 comparable person-minutes but worsen the twenty-link disruption-loss sum by 22.1–426.8 person-minutes.
+
+These are modelled graph interventions, not build-ready alignments or engineering recommendations. All connector land, waterway, ownership, safety, drainage and constructability questions remain unassessed. Speed uplifts are assumptions. The twenty-link screen is not exhaustive and does not represent simultaneous failure.
+
 ## Sensitivity and uncertainty
 
 - Connector assumed speed: 10, 20 and 30 km/h.
