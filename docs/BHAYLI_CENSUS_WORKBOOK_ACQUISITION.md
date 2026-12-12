@@ -21,3 +21,20 @@ prove that a particular worksheet row is Ward 26, and it does not establish
 that the 2011 ward polygon matches the project's study circle. Those remain
 separate validation gates. Do not copy values from secondary websites into the
 crosswalk.
+
+
+## Verified official Bhayli Ward 26 extraction — 12 December 2026
+
+The official ORGI workbook was acquired successfully (HTTP 200; XLSX ZIP integrity passed) through workflow run [49002680076](https://github.com/bhavyatuhin/wfeo/actions/runs/49002680076). The unique row is sheet `EB-2419`, row 270, with header row 1. The exact source identifiers match state 24, district 486, subdistrict 03898, town 802596 and Ward 0026 (Bhayli OG; Rural MDDS 519925).
+
+Verified 2011 Census values from the named PCA headers:
+
+- Households: **1,929**
+- Population: **8,750** (male **4,553**, female **4,197**; arithmetic closes)
+- Children aged 0–6: **869**
+- Literate: **6,969**; illiterate: **1,781**
+- Workers: **3,682**
+
+The structured extract is `data/validation/bhayli_census_2011_ward26_verified_extract.csv`; workbook checksum, source row, retrieval and artifact details are in `data/validation/bhayli_census_2011_ward26_provenance.json`. The original XLSX and raw 94-column row are preserved in workflow artifact 16629305306 until 11 January 2027.
+
+**Spatial gate remains open:** the Census ward boundary is not yet acquired or reconciled with the project study circle. These are verified 2011 ward totals, not a current estimate and not a population benchmark for the study circle until the boundary crosswalk is completed.
