@@ -111,3 +111,10 @@ The official LGED public GIS map was re-opened remotely. Its published-map inter
 ### DGHS facility registry recency re-check — 13 December 2026
 
 The official Ministry of Health and Family Welfare/DGHS detailed profile for Savar Upazila Health Complex (facility ID 79; code 10000083) reports its profile last updated 9 December 2026, establishment year 1982, coordinate 23.839453015171 N, 90.247844476711 E, government ownership, secondary/upazila facility level, and 50 registry-reported beds (21 male, 29 female; 0 paid and 50 free). The profile also lists contact details and services. This refreshes the source-recency check for SAV-DGHS-0001 but does not change its remote site-area match: the DGHS coordinate remains 87.68 m from the OSM point. The registry does not establish current staffing, current bed availability, public access or live emergency readiness; all remain unknown. No extra facility was added to routing based solely on an administrative listing.
+
+
+### LGED RSDMS road-code export path re-check — 13 December 2026
+
+The live official RSDMS landing page confirms a specific road-list acquisition path: it exposes District, Upazila and Road Type filters, a **Road Code** input, and **Search / Print / Export / Clear** controls. Its system description states that the database maintains georeferenced road location, condition, CVD, IRI, AADT, construction history and maintenance history. This is more actionable than a generic portal reference: the next query should use the four tender-crosswalk IDs already in the source register, then preserve the returned road-code rows and exported records with their retrieval date and metadata.
+
+The static remote page fetch did not execute the portal's interactive search, so it returned no section-level records. No IRI, condition value, geometry or chainage has been acquired from this check. The road-condition gate remains open; no absence-of-record or condition inference is made from the unqueried page. Source: https://rsdms.lged.gov.bd/home/landingpage
