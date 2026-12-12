@@ -34,6 +34,15 @@ The published weights are Innovation 15%, Engineering Design 20%, Feasibility 20
 
 Keep these numbers attached to their study area, data vintage, network version and scenario assumptions. Do not combine the two populations into a single total or call modelled reachability observed access.
 
+### Completed twenty-link stress test
+
+The 20-link workflow completed successfully and the JSON/CSV/GeoJSON outputs were independently checked for unique link identities and arithmetic consistency. Each of twenty links was removed separately in each study; five interventions were compared against the same twenty-link set per study.
+
+- **Savar:** the sum of access-loss penalties across twenty independent tests is 572,341.5 person-minutes; none of the twenty individual removals makes additional modelled population unreachable. The largest single-link loss is 124,560.5 person-minutes.
+- **Bhayli:** the corresponding sum is 103,921.6 person-minutes; the sum of newly unreachable population weights across the independent tests is 1,157.9, with a maximum single-link impact of 227.4. The highest-consequence tested link is OSM segment key `918117101:8527105016:11841007739:13782`.
+- These are independent counterfactual removals. The sums are not simultaneous-failure forecasts and the population sums are not unique people affected. The outputs and independent audit are in workflow run [49001251801](https://github.com/bhavyatuhin/wfeo/actions/runs/49001251801), artifact 16629242930, and `data/validation/twenty_link_analysis_output_validation_2026-12-12.json`.
+
+
 ## Critical submission blockers — do not confuse with code tasks
 
 1. **Vercel deployment and final video:** production builds are rate-limited (`api-deployments-free-per-day`), but Vercel marked the PR #103 preview Ready at 12 December 2026, 17:06 UTC. The preview is `https://wfeo-git-evidence-savar-lged-maintenan-0d2621-tuhin-s-projects1.vercel.app`. It is a branch preview, not the production deployment, and API/scenario behaviour has not yet been independently verified there. Check it against the latest PR head, then test `/api/health`, `/api/network/scenarios`, and the Savar scenario in a clean browser before recording. If the preview is stale or the API fails, use the documented local runbook rather than claiming a live deployment. Keep Vercel as the target; no platform migration is needed. CI is not a video demonstration.
@@ -47,10 +56,10 @@ The official page lists the deadline as **12 December 2026, 23:59 UTC** (13 Dece
 ## Scientific limitations that cannot honestly be repaired overnight
 
 - No event-scale Sentinel-1 flood classification; no event-date image for Savar and no suitable dated event anchor for the Bhayli TP-3/TP-4 report.
-- No surveyed flood depth, road passability observation, drain/culvert invert survey, calibrated hydraulic model, or measured water-level time series.
-- No live sensor-to-routing connection; the monitor uses synthetic/manual readings and session-only state.
-- No independent facility-by-facility reconciliation or facility capacity/operating-status validation.
-- The official Bhayli Ward 26 Census 2011 workbook acquisition and fail-closed row-extraction workflow is now merged, but its first successful workbook download/extraction artifact and the required ward-to-study-circle spatial crosswalk are not yet evidenced; no matched BBS administrative benchmark is established for Savar.
+- No current Savar LGED section-level condition export, OSM-to-LGED road geometry crosswalk, surveyed flood depth, flood-time road passability observation, drain/culvert invert survey, calibrated hydraulic model, or measured water-level time series. Historical 2017 road inventories, 2022 scheme records and 2026 tender notices establish asset/work history only, not current pavement condition.
+- No live sensor-to-routing connection; the monitor uses synthetic/manual readings and session-only state. Hardware audit observation count remains zero. Software tests now cover stale input, feed outage and corrupt-payload UNKNOWN states; these are not physical hardware tests.
+- Facility identity checks remain incomplete: four mapped candidates are pending and zero are verified. DGHS registry summary counts and two additional Savar sub-centre leads are archived, but these do not provide facility coordinates or independent point verification. No facility capacity/operating-status validation is complete.
+- The official Bhayli Ward 26 Census 2011 workbook was acquired and its unique row verified: 1,929 households and 8,750 people (4,553 male; 4,197 female). Its Ward 26 boundary is not matched to the project study circle. Savar's 12 union-level 2022 records remain partial and do not establish a complete Savar population benchmark.
 - Study circles are project-defined analytical extents, not official municipal boundaries.
 
 Do not attempt to erase these gaps with stronger wording, synthetic observations, guessed population values, or visualisations that look like measurements.
@@ -75,7 +84,7 @@ The entry is ready to submit only when all are true:
 - [ ] The removed-segment identity matches between facility routing and population-impact calculations.
 - [ ] Shared map, facility matrix and same-scenario population impacts are visible.
 - [ ] Incident decision record export is shown.
-- [ ] Stale reading and feed outage both produce UNKNOWN.
+- [ ] Stale reading, corrupt payload and feed outage all produce UNKNOWN.
 - [ ] Team photo, member details, eligibility and required consent are complete.
 - [ ] All Zealous fields are complete and a submission receipt is saved.
 
