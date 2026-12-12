@@ -1,6 +1,6 @@
 # R-ACCESS road-network topology audit v2
 
-Generated UTC: 2026-12-12T16:22:33.517499+00:00
+Generated UTC: 2026-12-12T16:23:04.010859+00:00
 
 ## Comparable buffered graph inventory
 
