@@ -1252,6 +1252,57 @@
         "The secondary values remain lead-only until an official result or workbook row is captured.",
         "No ward polygon or project-circle spatial crosswalk is available."
       ]
+    },
+    {
+      "source_id": "rhd_annual_maintenance_report_2026_27",
+      "name": "RHD Annual Maintenance and Rehabilitation Needs Report 2026-27",
+      "provider": "Roads and Highways Department, Ministry of Road Transport and Bridges, Government of Bangladesh",
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rhd/2026/8/51c833b4-4d26-4c55-aee9-ac15ef33b196.pdf",
+      "geography": [
+        "Dhaka Division",
+        "Savar candidate N5 corridor",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "official_road_condition_survey",
+        "international_roughness_index",
+        "road_maintenance_recommendations"
+      ],
+      "status": "official_2026_27_report_reviewed_two_Dhaka_N5_chainage_rows_extracted",
+      "independent_of_current_model": true,
+      "spatial_detail": "Report states that 21,130.30 km of paved RHD highways were surveyed in FY 2025-26 using Roughometer-IV and IRI was incorporated into RMMS. Appendix maintenance-needs rows list N5 Dhaka (Mirpur)-Bogura-Rangpur-Banglabandha Road, Dhaka Division: Km 000.00-010.00, 10.00 km, left carriageway, IRI 3.89, Overlay 50mm; and Km 017.00-022.34, 5.34 km, left carriageway, IRI 3.89, Overlay 50mm.",
+      "validation_use": "First-party dated road-roughness evidence for N5 in Dhaka Division. Match the 17.00-22.34 km chainage to the Savar N5 event landmark and project OSM segment before assigning a local road condition.",
+      "limitations": [
+        "These are Appendix maintenance-needs entries, not a complete N5 condition inventory; absence of other chainages is not evidence of good condition.",
+        "Only the left carriageway is listed in these rows.",
+        "The 17.00-22.34 km section is a Savar-area candidate, not yet spatially crosswalked to the event point or OSM link.",
+        "IRI survey is 2025-26; it is not a measurement of flood-time passability during the 2023 event.",
+        "A recommendation for Overlay 50mm is not evidence that the work was completed."
+      ]
+    },
+    {
+      "source_id": "vmc_citywide_pothole_response_2024",
+      "name": "VMC citywide pothole repair and road-damage response after 2024 waterlogging",
+      "provider": "Times of India reporting VMC data and official statements",
+      "url": "https://timesofindia.indiatimes.com/city/vadodara/city-roads-in-vadodara-exposed-after-waterlogging-eases/amp_articleshow/112255885.cms",
+      "geography": [
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "citywide_road_maintenance_context",
+        "pothole_repair_response"
+      ],
+      "status": "citywide_media_report_reviewed_not_localised_to_bhayli",
+      "independent_of_current_model": true,
+      "spatial_detail": "The 4 August 2024 report attributes to VMC 165 metric tonnes of hot-mix used and about 1,400 pothole repairs citywide; it does not identify Bhayli-specific roads or asset IDs.",
+      "validation_use": "Citywide context only; request VMC ward/road-specific maintenance register and dated pothole/repair records for Bhayli.",
+      "limitations": [
+        "No Bhayli-specific segment, coordinate, road condition score or repair date is given.",
+        "A citywide count cannot be assigned to the Bhayli project area.",
+        "This is not a flood-time passability observation or independent field survey."
+      ]
     }
   ]
 }
