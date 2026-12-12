@@ -342,7 +342,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
           </label>
           <button className="ops-primary" type="button" onClick={addSample} disabled={!sensorAvailable || !thresholdsValid}>Add synthetic sample</button>
           <button className="ops-secondary" type="button" onClick={toggleSensor}>{sensorAvailable ? "Simulate feed outage" : "Restore demo feed"}</button>
-          <button className="ops-secondary" type="button" onClick={simulateStaleInput} disabled={!sensorAvailable || samples.length === 0 || staleInput}>Simulate stale reading</button>
+          <button className="ops-secondary" type="button" onClick={simulateStaleInput} disabled={!sensorAvailable || samples.length === 0 || staleInput}>{staleInput ? "Stale input · add a fresh sample" : "Simulate stale reading"}</button>
           <button className="ops-secondary" type="button" onClick={simulateCorruptPayload} disabled={!sensorAvailable || samples.length === 0 || corruptInput}>Simulate corrupt payload</button>
           <div className="ops-sample-meta"><span>Samples in rolling window</span><strong>{samples.slice(-5).length} / 5</strong></div>
         </article>
