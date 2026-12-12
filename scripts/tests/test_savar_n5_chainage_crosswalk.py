@@ -27,8 +27,18 @@ def _crosswalk_row() -> dict[str, str]:
 
 def _iri_rows() -> list[dict[str, str]]:
     return [
-        {"study_id": "savar", "road_no": "N5", "chainage_start_km": "0.00", "chainage_end_km": "10.00"},
-        {"study_id": "savar", "road_no": "N5", "chainage_start_km": "17.00", "chainage_end_km": "22.34"},
+        {
+            "study_id": "savar",
+            "road_no": "N5",
+            "chainage_start_km": "0.00",
+            "chainage_end_km": "10.00",
+        },
+        {
+            "study_id": "savar",
+            "road_no": "N5",
+            "chainage_start_km": "17.00",
+            "chainage_end_km": "22.34",
+        },
     ]
 
 
@@ -41,7 +51,12 @@ def test_event_proxy_is_not_assigned_an_exact_chainage_and_iri_sections_do_not_c
 
 def test_a_new_iri_section_covering_the_event_context_requires_review():
     rows = _iri_rows() + [
-        {"study_id": "savar", "road_no": "N5", "chainage_start_km": "14.0", "chainage_end_km": "15.0"}
+        {
+            "study_id": "savar",
+            "road_no": "N5",
+            "chainage_start_km": "14.0",
+            "chainage_end_km": "15.0",
+        }
     ]
     report = audit_rows([_crosswalk_row()], rows)
     assert report["status"] == "fail"
