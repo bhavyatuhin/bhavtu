@@ -1133,6 +1133,90 @@
         "No imagery has yet been downloaded, calibrated or classified by this workflow.",
         "No road passability, depth or closure is inferred from a satellite acquisition."
       ]
+    },
+    {
+      "source_id": "bbs_phc_2022_c01_dhaka_mirror",
+      "name": "Bangladesh Population and Housing Census 2022 — C01 Dhaka Division household, population and sex-ratio table",
+      "provider": "Wikimedia Commons structured-data mirror of BBS Population and Housing Census 2022",
+      "url": "https://commons.wikimedia.org/wiki/Data:Bangladesh_Population_and_Housing_Census_2022/C01_Household,_population_and_sex_ratio/Dhaka_Division.tab",
+      "related_source_urls": [
+        "https://bbs.portal.gov.bd/pages/static-pages/6922e073933eb65569e27220",
+        "https://pcs.icms.gov.bd/"
+      ],
+      "geography": [
+        "Savar Upazila",
+        "Savar Paurashava",
+        "Savar Cantonment",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "census_population",
+        "households",
+        "sex_disaggregation",
+        "administrative_aggregates"
+      ],
+      "status": "structured_mirror_rows_transcribed_and_cross_checked_official_yearbook",
+      "independent_of_current_model": true,
+      "spatial_detail": "Includes C01 aggregate rows for Savar Upazila (2,311,796), 12 unions, Savar Paurashava (384,105), nine Paurashava wards and Savar Cantonment (12,599). The 12 unions + Paurashava + cantonment sum exactly to the Upazila total; nine wards sum to the Paurashava total.",
+      "validation_use": "Administrative population source reconciliation and nested-unit arithmetic checks; use only after obtaining matching official polygons for a project-circle crosswalk.",
+      "limitations": [
+        "This is a Wikimedia Commons structured mirror, not the original BBS C01 table file archived locally.",
+        "C01 population includes Hijra; U01 age/sex-band total excludes that category in this extract, explaining a 172-person union difference.",
+        "The project-defined circle is not the Savar Upazila, Paurashava or ward boundary.",
+        "No census-to-WorldPop spatial comparison is claimed."
+      ]
+    },
+    {
+      "source_id": "bbs_statistical_yearbook_2024_savar_paurashava",
+      "name": "Bangladesh Statistical Yearbook 2024, Table 2.06 — Savar Paurashava 2022",
+      "provider": "Bangladesh Bureau of Statistics, Statistics and Informatics Division, Ministry of Planning",
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/eca101901c5f41329d08ce583e842be8.pdf#page=100",
+      "geography": [
+        "Savar Paurashava",
+        "Dhaka",
+        "Bangladesh"
+      ],
+      "data_type": [
+        "official_census_population",
+        "households",
+        "sex_disaggregation"
+      ],
+      "status": "official_publication_table_extracted_and_cross_checked",
+      "independent_of_current_model": true,
+      "spatial_detail": "Table 2.06 reports Savar Paurashava 2022 population 384,093 (male 198,719; female 185,374) and 113,559 households. C01 mirror reports 384,105 and 113,484; the 12-person population difference equals C01's 12 Hijra residents, while the 75-household difference remains unresolved.",
+      "validation_use": "Official BBS published administrative benchmark and cross-source discrepancy audit.",
+      "limitations": [
+        "The 75-household difference from C01 remains unresolved; do not silently harmonise the figures.",
+        "Paurashava total cannot be assigned to the project circle without the exact 2022 Paurashava polygon and spatial overlay.",
+        "The Yearbook value is not a direct estimate for the project-defined analytical circle."
+      ]
+    },
+    {
+      "source_id": "amrut2_vmc_bhayli_sevasi_drainage_project",
+      "name": "AMRUT 2.0 approved project — VMC sewerage system and drainage network in Sevasi & Bhayli",
+      "provider": "Ministry of Housing and Urban Affairs, Government of India",
+      "url": "https://www.amrut.mohua.gov.in/approvedProjects/list/c3cwOVlFOG1BckF5cE9mQVVFbWhSdz09/OUplZzdIT2gxeVZvaE5KU29rMndRdz09",
+      "geography": [
+        "Bhayli",
+        "Sevasi",
+        "Vadodara",
+        "Gujarat",
+        "India"
+      ],
+      "data_type": [
+        "official_drainage_project_context",
+        "stormwater_infrastructure_planning"
+      ],
+      "status": "official_approved_project_list_verified_contract_awarded",
+      "independent_of_current_model": true,
+      "spatial_detail": "The approved-project list names 'AMRUT 2.0: TRANCHE 2: VMC: Sewerage system and Drainage network in Sevasi & Bhayli', cost ₹74.25 crore, milestone 'Contract Awarded'.",
+      "validation_use": "Dated institutional context and request lead for project alignment, drainage design drawings, work orders, asset geometry and commissioning records.",
+      "limitations": [
+        "Contract Awarded is not evidence of completion, operational performance or coverage of a specific road.",
+        "The public list provides no asset-level drainage geometry, invert levels or commissioning date.",
+        "Do not infer current flood risk or road passability from project approval status."
+      ]
     }
   ]
 }
