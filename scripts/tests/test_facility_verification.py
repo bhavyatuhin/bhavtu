@@ -78,6 +78,11 @@ def verified_row(**values: str) -> dict[str, str]:
         registry_id="DGHS-001",
         registry_name="Example Health Centre",
         registry_type="community clinic",
+        osm_latitude="23.800000",
+        osm_longitude="90.200000",
+        registry_latitude="23.800000",
+        registry_longitude="90.200000",
+        match_distance_m="0",
         match_method="exact registry identifier and locality",
         match_decision="confirmed_match",
         verification_source_1="https://health.gov.example/record/1",
@@ -120,6 +125,14 @@ def test_valid_record_requires_two_independent_source_types(tmp_path: Path):
     result = audit_facilities(path)
     assert result["status"] == "pass"
     assert result["verified_match_count"] == 1
+
+
+def test_confirmed_match_rejects_coordinate_distance_mismatch(tmp_path: Path):
+    path = tmp_path / "facilities.csv"
+    write_rows(path, [verified_row(match_distance_m="250")])
+    result = audit_facilities(path)
+    assert result["status"] == "fail"
+    assert any("coordinate-derived distance" in error for error in result["errors"])
 
 
 def test_national_registry_publication_is_a_recognised_source_type(tmp_path: Path):

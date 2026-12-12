@@ -62,6 +62,17 @@ def parse_utc(value: str, field: str) -> None:
         raise ValueError(f"{field} must include a UTC timezone")
 
 
+def haversine_distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Return great-circle distance between two WGS84 coordinate pairs."""
+    from math import asin, cos, radians, sin, sqrt
+
+    phi1, phi2 = radians(lat1), radians(lat2)
+    delta_phi = radians(lat2 - lat1)
+    delta_lambda = radians(lon2 - lon1)
+    value = sin(delta_phi / 2) ** 2 + cos(phi1) * cos(phi2) * sin(delta_lambda / 2) ** 2
+    return 6_371_008.8 * 2 * asin(sqrt(min(1.0, value)))
+
+
 def audit_facilities(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {
@@ -196,12 +207,35 @@ def audit_facilities(path: Path) -> dict[str, Any]:
                     or not row.get("capacity_source", "").strip()
                 ):
                     issues.append("capacity requires both unit and source")
-            if row.get("match_distance_m", "").strip():
+            osm_lat = row.get("osm_latitude", "").strip()
+            osm_lon = row.get("osm_longitude", "").strip()
+            registry_lat = row.get("registry_latitude", "").strip()
+            registry_lon = row.get("registry_longitude", "").strip()
+            recorded_distance = row.get("match_distance_m", "").strip()
+            if not all((osm_lat, osm_lon, registry_lat, registry_lon, recorded_distance)):
+                issues.append(
+                    "confirmed_match requires OSM and registry coordinates plus match_distance_m"
+                )
+            else:
                 try:
-                    if float(row["match_distance_m"]) < 0:
+                    computed_distance = haversine_distance_m(
+                        float(osm_lat),
+                        float(osm_lon),
+                        float(registry_lat),
+                        float(registry_lon),
+                    )
+                    recorded_value = float(recorded_distance)
+                    if recorded_value < 0:
                         raise ValueError
+                    if abs(computed_distance - recorded_value) > 5.0:
+                        issues.append(
+                            "match_distance_m differs from the coordinate-derived distance "
+                            f"({computed_distance:.2f} m) by more than 5 m"
+                        )
                 except ValueError:
-                    issues.append("match_distance_m must be a non-negative number")
+                    issues.append(
+                        "match_distance_m must be numeric and non-negative, and coordinates valid"
+                    )
             osm_key = f"{row.get('osm_type')}:{row.get('osm_id')}"
             registry_key = f"{row.get('registry_source')}:{row.get('registry_id')}"
             verified_osm.append(osm_key)
