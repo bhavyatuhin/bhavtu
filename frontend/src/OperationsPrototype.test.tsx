@@ -28,6 +28,18 @@ describe("OperationsPrototype", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("clears the parent map overlay when the operations view unmounts", () => {
+    const onScenarioResult = vi.fn();
+    const { unmount } = render(
+      <OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} onScenarioResult={onScenarioResult} />,
+    );
+    const callsBeforeUnmount = onScenarioResult.mock.calls.length;
+
+    unmount();
+
+    expect(onScenarioResult.mock.calls.slice(callsBeforeUnmount)).toEqual([[null]]);
+  });
+
   it("requires three warning samples and human verification before confirming the scenario assumption", () => {
     render(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli />);
 
