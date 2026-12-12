@@ -88,6 +88,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     setServerRunning(false);
     setServerError(null);
     setServerResult(null);
+    onScenarioResult?.(null);
     setServerFacilitySearch("");
     setSamples([]);
     setStaleInput(false);
@@ -97,7 +98,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
       serverRequestRef.current?.abort();
       serverRequestRef.current = null;
     };
-  }, [isBhayli, apiBase]);
+  }, [isBhayli, apiBase, onScenarioResult]);
   const [log, setLog] = useState<string[]>([
     "Prototype session opened · synthetic input only · no live device connected",
   ]);
@@ -163,6 +164,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     setServerRunning(true);
     setServerError(null);
     setServerResult(null);
+    onScenarioResult?.(null);
     const scenarioId = isBhayli ? "bhayli_ford" : "savar_n5_2023";
     try {
       const catalog = await fetchNetworkScenarios(apiBase, controller.signal);
