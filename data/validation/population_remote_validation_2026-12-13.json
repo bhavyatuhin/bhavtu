@@ -100,4 +100,11 @@
     "Intersect each authoritative administrative polygon with the project circle; report intersection fractions, coverage and source uncertainty.",
     "Only then compare 2025 WorldPop estimates with temporally and spatially compatible census/geographies; retain year-gap effects explicitly."
   ]
+,
+  "orgi_ward_boundary_gis_source": {
+    "source": "ORGI Census of India 2011 / RGI-NSDI presentation, Digital Library catalog 42614, PDF resource 46282",
+    "finding": "Official GIS Databases Available slide explicitly lists Town Showing ward boundary.",
+    "target": "Vadodara (M Corp. + OG), town code 802596, Ward 0026, Rural MDDS 519925.",
+    "limitation": "Programme-level confirmation only; exact Bhayli Ward 0026 polygon/vector not retrieved, georeferenced or overlaid."
+  }
 }
