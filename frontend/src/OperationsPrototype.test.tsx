@@ -104,6 +104,26 @@ describe("OperationsPrototype", () => {
     expect(screen.getByRole("button", { name: "Acknowledge advisory" })).toBeEnabled();
   });
 
+  it("forces UNKNOWN for corrupt synthetic payloads until a fresh sample arrives", () => {
+    render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} />);
+    fireEvent.change(screen.getByRole("slider", { name: "Synthetic water level reading" }), { target: { value: "50" } });
+    const add = screen.getByRole("button", { name: "Add synthetic sample" });
+    fireEvent.click(add);
+    fireEvent.click(add);
+    fireEvent.click(add);
+    expect(screen.getByText("WARNING")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Simulate corrupt payload" }));
+    expect(screen.getByText("UNKNOWN")).toBeInTheDocument();
+    expect(screen.getByText(/Latest synthetic payload marked corrupt/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Acknowledge advisory" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Confirm scenario assumption" })).toBeDisabled();
+
+    fireEvent.click(add);
+    expect(screen.getByText("WARNING")).toBeInTheDocument();
+    expect(screen.getByText(/Latest synthetic reading · relative level only/)).toBeInTheDocument();
+  });
+
   it("rejects invalid threshold ordering", () => {
     render(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli />);
     fireEvent.change(screen.getByLabelText("Watch threshold (cm)"), { target: { value: "60" } });
