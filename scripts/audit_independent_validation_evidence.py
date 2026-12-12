@@ -378,15 +378,22 @@ def validate_hazard_event_register(path: Path, catalogue_summary: dict[str, Any]
     }
     by_id = {row.get("event_id"): row for row in rows}
     if len(rows) != len(expected_ids) or set(by_id) != expected_ids:
-        raise ValueError("Hazard event register must contain the four expected unique event records.")
+        raise ValueError(
+            "Hazard event register must contain the four expected unique event records."
+        )
     if any(None in row for row in rows):
         raise ValueError("Hazard event register contains a row with inconsistent CSV columns.")
     for event_id in ("BHY-WATERLOGGING-2026-07-24", "BHY-PUMP-DEPLOYMENT-2026-07-31"):
         row = by_id[event_id]
         satellite = row.get("satellite_status", "")
         if "pending CI execution" in satellite:
-            raise ValueError("Bhayli 2026 hazard register still has a stale pending catalogue status.")
-        if "four asf sentinel-1" not in satellite.lower() or "no imagery downloaded or classified" not in satellite:
+            raise ValueError(
+                "Bhayli 2026 hazard register still has a stale pending catalogue status."
+            )
+        if (
+            "four asf sentinel-1" not in satellite.lower()
+            or "no imagery downloaded or classified" not in satellite
+        ):
             raise ValueError("Bhayli 2026 hazard register must reflect four catalogue scenes only.")
         if "No measured depth" not in row.get("road_condition_status", ""):
             raise ValueError("Bhayli 2026 road-condition evidence must remain unmeasured.")
