@@ -25,6 +25,10 @@
 - LGED's official 2022 project-scheme register also records earlier improvement packages on two of these same road IDs. For Road 326723014, GDP-3/D-69 lists RCC work at chainage 1.480-2.230 km; this overlaps the 2026 RD-02 tender's 1.150-2.100 km interval by 0.620 km. For Road 326725077, GDP-3/D-106 lists a separate 0.800-1.200 km segment, outside the 2026 RD-04 tender's 0.000-0.566 km interval. The register's final numeric field is retained without interpretation because its column heading could not be independently recovered. These are historical project records, not signed as-built certificates or current condition surveys.
 - LGED RSDMS and GIS expose IRI, CVD, AADT, construction/maintenance history and road inventory reporting, but a dated Savar section-level condition export has not yet been acquired. No flood-time passability observations exist.
 
+
+
+- A dated OSM road-tag coverage audit quantifies the mapping gap: Savar has 13,993 buffered segments, with surface tags on 1,064 (7.60%); Bhayli has 23,302 segments, with surface tags on 224 (0.96%). Neither extract contains any smoothness, tracktype, width or condition tags. This is a reproducible completeness measure, not a pavement survey: surface material cannot be interpreted as condition, and missing tags are unknown rather than poor roads. The source rows are recorded in `data/validation/road_condition_source_register.csv`.
+
 **Next remote gate:** acquire current RSDMS/GIS geometry and dated condition fields for these four road IDs; reconcile full road lengths and tender chainages to OSM; preserve survey date and method. Keep procurement, inventory, pavement condition and passability as separate evidence types.
 
 
