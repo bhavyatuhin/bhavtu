@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analysis_version": "independent-event-validation-audit-v1",
-  "generated_utc": "2026-12-12T15:05:12.758995+00:00",
+  "generated_utc": "2026-12-12T15:32:16.917445+00:00",
   "audit_status": "limited_independent_evidence; no local satellite flood classification",
   "studies": {
     "savar": {
@@ -51,10 +51,10 @@
     }
   },
   "source_counts": {
-    "total": 36,
-    "independent_source_leads": 33,
+    "total": 50,
+    "independent_source_leads": 47,
     "acquired_model_inputs": 2,
-    "official_portal_or_catalogue_verified_not_acquired": 17
+    "official_portal_or_catalogue_verified_not_acquired": 19
   },
   "validation_checks": {
     "savar_reported_event_date_is_not_satellite_acquisition_date": true,
@@ -66,8 +66,8 @@
   },
   "provenance": {
     "data/validation/independent_validation_sources.json": {
-      "sha256": "d014713d1f760815638ecc7917dbc96321ad3daf7f651bd576792b260f86a7d4",
-      "bytes": 52185
+      "sha256": "6ade74eb5bd14406ed1397dade66e2a8c342ee379a4b90722110f73132f28821",
+      "bytes": 75805
     },
     "data/processed/savar/observed_flood_evidence/savar_reported_waterlogging_evidence_2023.geojson": {
       "sha256": "88c56f9f8e7ecffd2772e5f0d92abc0c410923fe75f4e04457a081b14499d422",
