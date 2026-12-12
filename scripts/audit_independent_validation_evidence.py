@@ -27,6 +27,7 @@ BHAYLI_EVENT = ROOT / (
 SAVAR_CATALOGUE = ROOT / "data/raw/savar/sentinel1_catalog_2023-10.json"
 SAVAR_PAIRS = ROOT / "data/processed/savar/sentinel1_scene_pair_candidates_2023-10.json"
 BHAYLI_CATALOGUE = ROOT / "data/raw/bhayli/sentinel1_catalog_2019_context.json"
+BHAYLI_2026_CATALOGUE = ROOT / "data/raw/bhayli/sentinel1_catalog_2026_july_context.json"
 OUTPUT = ROOT / "data/processed/independent_validation_audit_v1"
 
 
@@ -290,6 +291,76 @@ def validate_bhayli_evidence(
     }
 
 
+
+def validate_bhayli_2026_catalogue(catalogue: dict[str, Any]) -> dict[str, Any]:
+    """Validate the 2026 Bhayli SAR catalogue chronology without classifying imagery."""
+    if catalogue.get("study_id") != "bhayli":
+        raise ValueError("2026 Sentinel-1 catalogue must be scoped to Bhayli.")
+    if catalogue.get("status") != (
+        "catalogue_inventory_only_no_imagery_downloaded_or_classified"
+    ):
+        raise ValueError("2026 Bhayli Sentinel-1 inventory must remain catalogue-only.")
+    result = catalogue.get("search_result", {})
+    if int(result.get("http_status", 0)) != 200:
+        raise ValueError("2026 Bhayli Sentinel-1 catalogue request did not succeed.")
+    records = result.get("records", [])
+    if len(records) != int(catalogue.get("unique_scene_count", -1)):
+        raise ValueError("2026 Bhayli Sentinel-1 scene count is inconsistent.")
+    if len(records) != 4:
+        raise ValueError("2026 Bhayli catalogue baseline expects four unique scenes.")
+    dates = [record.get("start_date_india") for record in records]
+    if dates.count("2026-07-20") != 2 or dates.count("2026-08-01") != 2:
+        raise ValueError("2026 Bhayli catalogue must contain two scenes on each matched date.")
+    if catalogue.get("reported_action_date_acquisition_counts_india") != {
+        "2026-07-24": 0,
+        "2026-07-31": 0,
+    }:
+        raise ValueError("2026 Bhayli reported action-date acquisition counts changed.")
+    pair_groups: dict[tuple[Any, ...], set[str]] = {}
+    for record in records:
+        key = (
+            record.get("platform"),
+            record.get("beam_mode"),
+            record.get("processing_level"),
+            record.get("polarization"),
+            record.get("flight_direction"),
+            record.get("path_number"),
+            record.get("frame_number"),
+        )
+        pair_groups.setdefault(key, set()).add(str(record.get("start_date_india")))
+    matched = [
+        {"frame_number": key[-1], "dates": sorted(pair_dates)}
+        for key, pair_dates in pair_groups.items()
+        if pair_dates == {"2026-07-20", "2026-08-01"}
+    ]
+    if sorted(int(row["frame_number"]) for row in matched) != [515, 520]:
+        raise ValueError("2026 Bhayli pre/post candidates must match frames 515 and 520.")
+    gaps = [
+        (date(2026, 8, 1) - date(2026, 7, 20)).days,
+    ]
+    if gaps != [12]:
+        raise ValueError("2026 Bhayli candidate pre/post interval must remain 12 days.")
+    if any(not record.get("download_url") or not record.get("md5sum") for record in records):
+        raise ValueError("2026 Bhayli catalogue records must retain download URL and checksum.")
+    return {
+        "scene_count": len(records),
+        "acquisition_dates_india": sorted(set(dates)),
+        "reported_action_date_acquisition_counts_india": catalogue[
+            "reported_action_date_acquisition_counts_india"
+        ],
+        "matched_frame_candidates": matched,
+        "candidate_pair_count": len(matched),
+        "candidate_interval_days": gaps[0],
+        "imagery_downloaded": False,
+        "imagery_classified": False,
+        "interpretation": (
+            "Two same-frame, same-orbit 12-day catalogue pre/post candidates are available. "
+            "They are not flood detections; imagery, quality masks and independent event "
+            "validation remain outstanding."
+        ),
+    }
+
+
 def build_audit(root: Path = ROOT) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
     registry_path = root / SOURCE_REGISTRY.relative_to(ROOT)
     savar_event_path = root / SAVAR_EVENT.relative_to(ROOT)
@@ -310,10 +381,18 @@ def build_audit(root: Path = ROOT) -> tuple[dict[str, Any], list[dict[str, Any]]
     bhayli = validate_bhayli_evidence(
         read_json(bhayli_event_path), bhayli_catalogue
     )
+    bhayli_2026_catalogue_path = root / BHAYLI_2026_CATALOGUE.relative_to(ROOT)
+    bhayli_2026 = validate_bhayli_2026_catalogue(
+        read_json(bhayli_2026_catalogue_path)
+    ) if bhayli_2026_catalogue_path.exists() else None
+    if bhayli_2026 is not None:
+        bhayli["sentinel1_2026_july_context"] = bhayli_2026
     source_rows = registry["sources"]
     inputs = [registry_path, savar_event_path, bhayli_event_path, catalogue_path, pairs_path]
     if bhayli_catalogue_path.exists():
         inputs.append(bhayli_catalogue_path)
+    if bhayli_2026_catalogue_path.exists():
+        inputs.append(bhayli_2026_catalogue_path)
     report = {
         "schema_version": 1,
         "analysis_version": "independent-event-validation-audit-v1",
@@ -345,6 +424,21 @@ def build_audit(root: Path = ROOT) -> tuple[dict[str, Any], list[dict[str, Any]]
             ),
             "bhayli_catalogue_not_classified": (
                 not bhayli["satellite_classification_available"]
+            ),
+            "bhayli_2026_catalogue_date_counts_validated": (
+                bhayli_2026 is not None
+                and bhayli_2026["reported_action_date_acquisition_counts_india"]
+                == {"2026-07-24": 0, "2026-07-31": 0}
+            ),
+            "bhayli_2026_same_frame_pre_post_candidates_validated": (
+                bhayli_2026 is not None and bhayli_2026["candidate_pair_count"] == 2
+            ),
+            "bhayli_2026_imagery_not_classified": (
+                bhayli_2026 is None
+                or (
+                    not bhayli_2026["imagery_downloaded"]
+                    and not bhayli_2026["imagery_classified"]
+                )
             ),
             "study_areas_kept_separate": (
                 savar["study_id"] == "savar" and bhayli["study_id"] == "bhayli"
