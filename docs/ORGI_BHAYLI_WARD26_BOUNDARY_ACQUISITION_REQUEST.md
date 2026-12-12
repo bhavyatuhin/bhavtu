@@ -43,7 +43,7 @@ Do not accept a generic Vadodara municipal ward layer or a current ward map as a
 - For a scanned map, record georeferencing control-point coordinates and source, transformation method, and residual error. Digitise the ward outline separately and retain the control-point file.
 - Compare the resulting ward polygon with the project's 14 km² study circle. Report ward area, circle area, intersection area, circle coverage by ward, ward coverage by circle, and geometry uncertainty.
 - Do not allocate the full 8,750 ward residents to the project circle. Any areal interpolation must be a separately described model with explicit assumptions and uncertainty.
-- Only after the geometry and boundary vintage pass review may the 2011 administrative total be used in a spatial comparison with the project's WorldPop raster estimate. Retain the 15-year temporal mismatch explicitly.
+- Only after the geometry and boundary vintage pass review may the 2011 administrative total be used in a spatial comparison with the project's WorldPop raster estimate. Retain the 14-year temporal mismatch explicitly.
 
 ## Current state
 
