@@ -710,6 +710,36 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
         data["segment_key"]: data["length_m"] for _, _, _, data in closure_edges
     }
     target_length = sum(unique_closed_segments.values())
+    closure_segment_records = [
+        {
+            "segment_key": data["segment_key"],
+            "way_id": data["way_id"],
+            "source_u": data["source_u"],
+            "source_v": data["source_v"],
+            "length_m": float(data["length_m"]),
+        }
+        for segment_key, data in sorted(
+            {
+                data["segment_key"]: data
+                for _, _, _, data in closure_edges
+            }.items()
+        )
+    ]
+    population_cells_path = (
+        data_dir
+        / "processed"
+        / config["study_id"]
+        / "engineering"
+        / "population_weighted_access_v1"
+        / "population_cells.json"
+    )
+    population_access = population_access_summary(
+        graph,
+        graph_closed,
+        facilities_rows,
+        population_cells_path,
+        study_id=config["study_id"],
+    )
     for segment_key in unique_closed_segments:
         edge_data = next(
             data for _, _, _, data in closure_edges if data["segment_key"] == segment_key
@@ -770,6 +800,7 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             "physical_segments_removed": len(closure_segment_keys),
             "total_removed_edge_length_m": target_length,
             "oneway_tags": closure_oneway,
+            "segments": closure_segment_records,
         },
         "graph": {
             **graph_quality,
@@ -791,6 +822,7 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             ),
         },
         "facility_count": len(results),
+        "population_access": population_access,
         "facility_snap_summary": {
             "count": len(facility_snap_distances),
             "median_m": float(pd.Series(facility_snap_distances).median())
