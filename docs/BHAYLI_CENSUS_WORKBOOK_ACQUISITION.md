@@ -76,3 +76,15 @@ The Vadodara District Administration's official document page links to the Censu
 - ORGI PCA TV catalog 6677 independently identifies Bhayli (OG) Ward 0026, town code 802596, Rural MDDS 519925; the PCA C.D. Block catalog 41164 also lists the same ward code.
 
 The district administration page confirms the official download link, but the PDF endpoint returned an access error in remote retrieval. The PDF has not been downloaded or visually inspected, and no ward map plate has been digitised. This strengthens the source trail but does not close the spatial gate. The required output remains the exact Ward 0026 outline with documented georeferencing control points and residual error, or an authoritative vector with explicit census geocode and boundary vintage.
+
+
+## ORGI digital ward-map production evidence — 13 December 2026
+
+A further official ORGI cartography source has been identified: the Census Digital Library record **“Preparation of Ward Maps in Digital Format”** (catalog 42621; resource ID ORGI_PPT_2011_40). The official Census of India 2011 cartography presentation describes creation of shapefiles for all towns and georeferenced town-level census maps; it also illustrates a digitised ward map. The official Census in Brief / RGI-NSDI presentation specifically describes Census 2011 town-level ward-boundary GIS data as an available database level. These documents establish that ORGI's Census 2011 mapping programme included digital town/ward cartography and provide a more precise route for a request to the Map Division or the relevant Director of Census Operations.
+
+Sources:
+- ORGI Digital Library, catalog 42621: https://censusindia.gov.in/nada/index.php/catalog/42621
+- ORGI Census of India 2011 cartography presentation, catalog 42614: https://censusindia.gov.in/nada/index.php/catalog/42614
+- Official Census data portal / Digital Library: https://censusindia.gov.in/census.website/en/data
+
+**Important limitation:** these national-level materials do not themselves contain or expose a Bhayli Ward 0026 polygon. No Bhayli map sheet/vector has been downloaded, no ward geometry has been verified, and the spatial gate remains open. Next request should explicitly seek the 2011 Vadodara town ward map/digital GIS record keyed to town code 802596 and Ward 0026 (Rural MDDS 519925), not a generic municipal ward layer.
