@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analysis_version": "independent-event-validation-audit-v1",
-  "generated_utc": "2026-12-12T09:40:23.184849+00:00",
+  "generated_utc": "2026-12-12T14:38:23.286495+00:00",
   "audit_status": "limited_independent_evidence; no local satellite flood classification",
   "studies": {
     "savar": {
