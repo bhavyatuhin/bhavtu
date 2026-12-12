@@ -47,6 +47,22 @@ def find_bhayli_ward_rows(workbook: Any) -> list[dict[str, Any]]:
     return matches
 
 
+def find_header_row(sheet: Any, data_row_number: int) -> int:
+    """Find the unique PCA column header by its official field names."""
+    required = {"Name", "Level", "TRU", "No_HH", "TOT_P", "TOT_M", "TOT_F"}
+    matches: list[int] = []
+    for row_number in range(1, data_row_number):
+        values = next(sheet.iter_rows(min_row=row_number, max_row=row_number, values_only=True))
+        headers = {str(value).strip() for value in values if value is not None and str(value).strip()}
+        if required.issubset(headers):
+            matches.append(row_number)
+    if len(matches) != 1:
+        raise ValueError(
+            f"Expected exactly one official PCA header row before the Bhayli record; found {len(matches)}."
+        )
+    return matches[0]
+
+
 def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -> dict[str, Any]:
     try:
         from openpyxl import load_workbook
@@ -63,24 +79,7 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
             )
         match = matches[0]
         sheet = workbook[match["sheet"]]
-        header_row = None
-        for candidate_row in range(max(1, match["row_number"] - 10), match["row_number"]):
-            values = next(
-                sheet.iter_rows(
-                    min_row=candidate_row,
-                    max_row=candidate_row,
-                    values_only=True,
-                )
-            )
-            nonempty = [
-                str(value).strip() for value in values if value is not None and str(value).strip()
-            ]
-            if len(nonempty) >= 3:
-                header_row = candidate_row
-        if header_row is None:
-            raise ValueError(
-                "Could not identify a nearby source header row; refusing field mapping."
-            )
+        header_row = find_header_row(sheet, match["row_number"])
 
         headers = next(sheet.iter_rows(min_row=header_row, max_row=header_row, values_only=True))
         row_values = match["values"]
