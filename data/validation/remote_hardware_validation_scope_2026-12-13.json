@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-13",
+  "scope": "remote_only",
+  "overall_status": "remote_software_checks_documented; physical_testing_out_of_scope",
+  "software_fail_safe": {
+    "status": "covered_by_frontend_tests",
+    "scenarios": [
+      {
+        "input_quality_state": "stale",
+        "expected_state": "UNKNOWN",
+        "expected_prior_scenario_result": "cleared",
+        "test_scope": "synthetic browser state transition"
+      },
+      {
+        "input_quality_state": "corrupt",
+        "expected_state": "UNKNOWN",
+        "expected_prior_scenario_result": "cleared",
+        "test_scope": "synthetic browser state transition"
+      },
+      {
+        "input_quality_state": "feed_unavailable",
+        "expected_state": "UNKNOWN",
+        "expected_prior_scenario_result": "cleared",
+        "test_scope": "synthetic browser state transition"
+      }
+    ],
+    "decision_record_provenance": "input_quality_state is exported; synthetic values are labelled synthetic"
+  },
+  "physical_hardware": {
+    "status": "not_tested_out_of_scope",
+    "observation_count": 0,
+    "excluded_items": [
+      "sensor calibration",
+      "complete-node power measurement",
+      "radio link/range",
+      "enclosure/environmental testing",
+      "field installation/commissioning"
+    ],
+    "prohibition": "Do not create or infer physical measurements from software simulations or component datasheets."
+  },
+  "claims_boundary": "This report does not certify hardware, firmware on a device, sensor accuracy, energy autonomy, radio coverage, ingress protection, field reliability or operational deployment."
+}
