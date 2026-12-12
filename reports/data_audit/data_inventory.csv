@@ -441,4 +441,4 @@ data/validation/dghs_savar_facility_type_counts_20261211.csv,other,.csv,False,,,
 data/validation/dghs_savar_single_profile_record_20261212.csv,other,.csv,False,,,709,d2a9b8bf1773fcaab50a372d829e9c4bd724e6078ba0491dedae189752bb493e,verified_non_lfs
 data/validation/dghs_savar_single_profile_record_20261212.provenance.json,other,.json,False,,,1155,7e9fc765bdff34db03eb217b141c546e239c06f8f6dc869a819cdce5d2c726f6,verified_non_lfs
 data/validation/healthcare_facility_verification.csv,other,.csv,False,,,7609,a051267cb7ac2ee66aec37238cf46e0bd845afed57b6d2637787c274aaff1351,verified_non_lfs
-data/validation/independent_validation_sources.json,other,.json,False,,,48034,45ec57b879fc7239c31c3af1e9a158d4a8dd7c7876d74d1704eb79b1121d4c74,verified_non_lfs
+data/validation/independent_validation_sources.json,other,.json,False,,,50565,5460267f49dbb7eefb8165779522813b44ee70a548e51199c131a68f017f863b,verified_non_lfs
