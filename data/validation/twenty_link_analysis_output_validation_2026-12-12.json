@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "audit_type": "twenty_link_intervention_stress_test_output_validation",
+  "generated_utc": "2026-12-12T17:26:00Z",
+  "workflow_run_id": 49001251801,
+  "workflow_artifact_id": 16629242930,
+  "workflow_conclusion": "success",
+  "independent_output_checks": {
+    "status": "pass",
+    "checks": [
+      "Each study contains exactly 20 unique baseline critical-link segment keys.",
+      "Each study contains exactly five intervention scenarios.",
+      "Each intervention contains exactly 20 disruption comparison rows.",
+      "Every intervention uses the same 20 baseline segment keys without omissions or additions.",
+      "All six numeric disruption fields are finite.",
+      "Baseline access loss minus intervention access loss equals the recorded reduction for every row within 0.00001 person-minutes.",
+      "Baseline newly unreachable population minus intervention newly unreachable population equals the recorded reduction for every row within 0.00001 population weight."
+    ],
+    "row_counts": {
+      "savar": {
+        "critical_links": 20,
+        "interventions": 5,
+        "disruption_rows": 100
+      },
+      "bhayli": {
+        "critical_links": 20,
+        "interventions": 5,
+        "disruption_rows": 100
+      }
+    }
+  },
+  "baseline_stress_test_summary": {
+    "savar": {
+      "sum_of_20_independent_access_loss_person_minutes": 572341.5359,
+      "sum_of_20_independent_newly_unreachable_population_weights": 0.0,
+      "highest_single_link_access_loss_person_minutes": 124560.4995,
+      "highest_single_link_segment_key": "23747531:5624248651:257203011:22"
+    },
+    "bhayli": {
+      "sum_of_20_independent_access_loss_person_minutes": 103921.5520,
+      "sum_of_20_independent_newly_unreachable_population_weights": 1157.8740,
+      "highest_single_link_access_loss_person_minutes": 16754.2601,
+      "highest_single_link_newly_unreachable_population_weight": 227.4348,
+      "highest_single_link_segment_key": "918117101:8527105016:11841007739:13782"
+    }
+  },
+  "interpretation_limits": [
+    "Each road link is removed independently; the twenty-link sums are not simultaneous-closure forecasts.",
+    "Summed newly unreachable weights across independent tests are not unique affected population totals.",
+    "All disruptions and interventions are hypothetical model scenarios.",
+    "Population weights are WorldPop model estimates, not verified resident counts.",
+    "Mapped OSM healthcare features do not establish service capacity or current operation.",
+    "Access-loss person-minutes include the model's 60-minute penalty for newly unreachable demand; this is a ranking convention, not observed delay.",
+    "The screen is not exhaustive and does not establish hazard probability or physical road passability."
+  ]
+}

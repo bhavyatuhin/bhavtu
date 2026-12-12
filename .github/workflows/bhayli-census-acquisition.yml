@@ -2,6 +2,9 @@ name: Bhayli Census Source Acquisition
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - population/verified-bhayli-census-2011
   schedule:
     - cron: "17 3 1 * *"
 

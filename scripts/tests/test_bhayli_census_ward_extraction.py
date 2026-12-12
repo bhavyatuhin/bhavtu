@@ -17,9 +17,10 @@ class FakeSheet:
     def __init__(self, rows):
         self.rows = rows
 
-    def iter_rows(self, values_only=False):
+    def iter_rows(self, min_row=1, max_row=None, values_only=False):
         assert values_only
-        return iter(self.rows)
+        end = max_row if max_row is not None else len(self.rows)
+        return iter(self.rows[min_row - 1 : end])
 
 
 class FakeWorkbook:
@@ -54,3 +55,71 @@ def test_preserves_multiple_matches_for_fail_closed_caller():
         ]
     )
     assert len(find_bhayli_ward_rows(workbook)) == 2
+
+
+def test_header_detection_uses_official_pca_field_names_not_nearest_data_row():
+    header = (
+        "State",
+        "District",
+        "Subdistt",
+        "Town/Village",
+        "Ward",
+        "Level",
+        "Name",
+        "TRU",
+        "No_HH",
+        "TOT_P",
+        "TOT_M",
+        "TOT_F",
+    )
+    data = (
+        "24",
+        "486",
+        "03898",
+        "802596",
+        "0026",
+        "WARD",
+        "Bhayli (OG)",
+        "Urban",
+        1929,
+        8750,
+        4553,
+        4197,
+    )
+    sheet = FakeSheet([header, data, data])
+    assert EXTRACTOR.find_header_row(sheet, 2) == 1
+
+
+def test_header_detection_fails_closed_without_unique_pca_header():
+    from extract_bhayli_census_ward_row import find_header_row
+
+    sheet = FakeSheet([("Name", "Ward"), ("Bhayli (OG)", "0026")])
+    try:
+        find_header_row(sheet, 2)
+    except ValueError as exc:
+        assert "exactly one official PCA header row" in str(exc)
+    else:
+        raise AssertionError("missing PCA header must fail closed")
+
+
+def test_population_extraction_uses_exact_official_headers_and_checks_sex_totals():
+    headers = ["No_HH", "TOT_P", "TOT_M", "TOT_F"]
+    row = [1929, 8750, 4553, 4197]
+    assert EXTRACTOR.extract_population_values(headers, row) == {
+        "households_total": 1929,
+        "population_total": 8750,
+        "population_male": 4553,
+        "population_female": 4197,
+    }
+
+
+def test_population_extraction_rejects_inconsistent_sex_totals():
+    try:
+        EXTRACTOR.extract_population_values(
+            ["No_HH", "TOT_P", "TOT_M", "TOT_F"],
+            [1929, 8750, 4553, 4196],
+        )
+    except ValueError as exc:
+        assert "do not sum" in str(exc)
+    else:
+        raise AssertionError("inconsistent Census totals must fail closed")

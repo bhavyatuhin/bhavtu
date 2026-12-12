@@ -11,6 +11,7 @@
 - A separate shortest-path/reference implementation cross-check is maintained in the network validation tests.
 - Savar's 6 October 2023 N5 waterlogging event is media-reported. Its mapped point is a landmark proxy. The Sentinel-1 catalogue has no acquisition on the reported date; no local imagery has been classified.
 - Bhayli's TP-3/TP-4 waterlogging evidence is recurring area-level reporting, not a discrete event GPS record. No event-scale local flood classification or surveyed road passability is available.
+- A Vadodara municipal-ward GeoJSON candidate is catalogued in a third-party geodata repository, but it contains only 12 municipal wards, has no Census 2011 ward code or documented reference date, and cannot be used as Bhayli Census Ward 0026 geometry. It is recorded as a rejected boundary substitute, not a spatial crosswalk. Source: https://github.com/yashveeeeeeer/india-geodata/blob/main/data/urban/municipal-boundaries/vadodara/vardodara_wards.geojson; catalogue metadata: https://yashveeeeeeer.github.io/india-geodata/.
 - Official source discovery has identified candidate independent population, road, facility and boundary sources, but no compatible independent geometry set has yet been fully acquired and spatially reconciled to both project circles.
 
 **Gate to promote:** acquire a date- and geography-compatible independent dataset; preserve source files and provenance; spatially match it with an explicit CRS and uncertainty; compare model outputs without tuning against the same validation sample; publish discrepancies and limitations.

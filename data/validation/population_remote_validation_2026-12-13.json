@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-13",
+  "overall_status": "administrative_source_reconciliation_partial_spatial_validation_pending",
+  "interpretation": "Administrative census totals are reconciled at their source geographies. No total has been assigned to either project-created 14 km2 circle, and no census-to-WorldPop accuracy test is claimed.",
+  "savar": {
+    "year": 2022,
+    "official_bbs_yearbook": {
+      "administrative_unit": "Savar Paurashava",
+      "population": 384093,
+      "male": 198719,
+      "female": 185374,
+      "households": 113559,
+      "source_id": "bbs_statistical_yearbook_2024_savar_paurashava",
+      "source_url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/eca101901c5f41329d08ce583e842be8.pdf#page=100"
+    },
+    "c01_u01_mirror_reconciliation": {
+      "source_note": "C01 and U01 are Wikimedia Commons structured mirrors, not archived original BBS table files.",
+      "union_rows": 12,
+      "c01_union_population_including_hijra": 1915092,
+      "u01_union_population_excluding_hijra": 1914920,
+      "c01_union_hijra": 172,
+      "union_difference": 172,
+      "union_difference_equals_hijra_count": true,
+      "paurashava_population_c01": 384105,
+      "paurashava_hijra_c01": 12,
+      "paurashava_households_c01": 113484,
+      "ward_rows": 9,
+      "ward_population_sum": 384105,
+      "ward_household_sum": 113484,
+      "ward_rows_sum_to_paurashava": true,
+      "upazila_population_c01": 2311796,
+      "union_paurashava_cantonment_component_sum": 2311796,
+      "components_sum_to_upazila": true,
+      "c01_minus_yearbook_population": 12,
+      "yearbook_population_difference_equals_paurashava_hijra": true,
+      "yearbook_minus_c01_households": 75,
+      "household_discrepancy_resolved": false
+    },
+    "project_circle": {
+      "area_km2": 14,
+      "center_lon": 90.25718,
+      "center_lat": 23.84713,
+      "radius_m": 2111.004,
+      "boundary_status": "candidate_pending_validation_and_visual_review"
+    }
+  },
+  "bhayli": {
+    "year": 2011,
+    "official_pca_ward26": {
+      "area_name": "Bhayli (OG) Ward 26",
+      "location_code": "24 486 03898 802596 0026",
+      "households": 1929,
+      "population": 8750,
+      "male": 4553,
+      "female": 4197,
+      "children_0_6": 869,
+      "literate": 6969,
+      "illiterate": 1781,
+      "workers": 3682,
+      "workbook_sha256": "f70e2184bf5c9375c5585ece6e8afaef4269ef07d54b400b7e5794e30c9bb0e6",
+      "worksheet": "EB-2419",
+      "row": 270
+    },
+    "boundary": {
+      "status": "not_acquired",
+      "official_resource_catalog": 398,
+      "official_map_division_url": "https://censusindia.mha.gov.in/census.website/en/node/175"
+    },
+    "project_circle": {
+      "area_km2": 14,
+      "center_lon": 73.12697,
+      "center_lat": 22.29052,
+      "radius_m": 2111.004,
+      "boundary_status": "candidate_pending_validation_and_visual_review"
+    }
+  },
+  "worldpop_2025_circle_sums": {
+    "provider": "WorldPop",
+    "product": "Global2 R2025A constrained population",
+    "resolution_m": 100,
+    "doi": "10.5258/SOTON/WP00839",
+    "savar_raster_fraction_sum": 362679.87,
+    "bhayli_raster_fraction_sum": 73123.52,
+    "interpretation": "Modelled population-weight sums over project circles, not census counts; not directly comparable with whole administrative units."
+  },
+  "validation_gates": {
+    "administrative_source_and_arithmetic": "pass_with_source_caveats",
+    "project_circle_admin_boundary_crosswalk": "pending_for_both_studies",
+    "census_to_worldpop_comparison": "not_performed",
+    "population_grid_calibration": "not_performed"
+  },
+  "boundary_leads": {
+    "bhayli": "Official ORGI Part XII-A catalog 398 and Map Division identified. ORGI catalog 42621 and Census 2011 cartography materials document digital town/ward mapping and town shapefile production; these are programme-level evidence, not the Bhayli Ward 0026 polygon. Exact 2011 Vadodara town code 802596 / Ward 0026 / Rural MDDS 519925 map sheet or vector remains not retrieved or georeferenced.",
+    "savar": "RHD-hosted Union/Ward Boundary feature service metadata inspected; no feature geometry or verified census-vintage crosswalk downloaded. Third-party BBS2022 union layer is not a municipal ward geometry."
+  },
+  "unresolved": [
+    "Obtain official ORGI 2011 Bhayli Ward 26 polygon/map plate and georeference with documented residual error.",
+    "Obtain official Savar 2022 Paurashava ward polygon set matching BBS geocodes and boundary vintage.",
+    "Intersect each authoritative administrative polygon with the project circle; report intersection fractions, coverage and source uncertainty.",
+    "Only then compare 2025 WorldPop estimates with temporally and spatially compatible census/geographies; retain year-gap effects explicitly."
+  ]
+,
+  "orgi_ward_boundary_gis_source": {
+    "source": "ORGI Census of India 2011 / RGI-NSDI presentation, Digital Library catalog 42614, PDF resource 46282",
+    "finding": "Official GIS Databases Available slide explicitly lists Town Showing ward boundary.",
+    "target": "Vadodara (M Corp. + OG), town code 802596, Ward 0026, Rural MDDS 519925.",
+    "limitation": "Programme-level confirmation only; exact Bhayli Ward 0026 polygon/vector not retrieved, georeferenced or overlaid."
+  }
+}

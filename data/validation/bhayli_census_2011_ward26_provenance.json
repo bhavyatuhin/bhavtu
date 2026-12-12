@@ -1,0 +1,48 @@
+{
+  "source": "Office of the Registrar General and Census Commissioner, India",
+  "catalog_id": "6677",
+  "resource_id": "9754",
+  "catalog_reference": "PC11_PCA-TV-2419",
+  "source_url": "https://censusindia.mha.gov.in/nada/index.php/catalog/6677/download/9754/DDW_PCA2419_2011_MDDS%20with%20UI.xlsx",
+  "retrieval_workflow_run_id": 49002803783,
+  "extraction_workflow_run_id": 49002803783,
+  "source_artifact_id": 16629235346,
+  "artifact_expires_at_utc": "2027-01-11T17:17:46Z",
+  "http_status": 200,
+  "content_type": "application/octet-stream",
+  "filename": "DDW_PCA2419_2011_MDDS with UI.xlsx",
+  "bytes": 836865,
+  "sha256": "f70e2184bf5c9375c5585ece6e8afaef4269ef07d54b400b7e5794e30c9bb0e6",
+  "xlsx_zip_integrity": "passed",
+  "extraction_status": "unique_catalogue_row_extracted",
+  "sheet": "EB-2419",
+  "header_row": 1,
+  "data_row": 270,
+  "administrative_record": {
+    "state_code": "24",
+    "district_code": "486",
+    "subdistrict_code": "03898",
+    "town_code": "802596",
+    "ward_number": "0026",
+    "name": "Bhayli (OG)",
+    "level": "WARD",
+    "rural_mdds_code": "519925"
+  },
+  "extracted_values": {
+    "households": 1929,
+    "population_total": 8750,
+    "population_male": 4553,
+    "population_female": 4197,
+    "children_0_6_total": 869,
+    "literate_total": 6969,
+    "illiterate_total": 1781,
+    "workers_total": 3682
+  },
+  "arithmetic_check": "4553 + 4197 = 8750; passed",
+  "limitations": [
+    "The original workbook is retained as a 30-day GitHub Actions artifact; artifact ID and expiry are recorded above.",
+    "The raw 94-column source row is retained in the same workflow artifact.",
+    "The 2011 Census ward polygon has not yet been acquired or spatially matched to the project-defined study circle.",
+    "These 2011 administrative values are not a 2025 or current population estimate."
+  ]
+}

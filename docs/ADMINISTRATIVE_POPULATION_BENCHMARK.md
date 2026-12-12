@@ -66,14 +66,14 @@ Before running the comparison:
 
 ## Current acquisition status
 
-As of 11 December 2026, the BBS official tables and Census India PCA workbook are identified, but neither the official local census extract nor a compatible administrative boundary layer has been archived and spatially matched in this repository. No new census population values or local population validation results are claimed by this protocol.
+As of 13 December 2026, the official ORGI Bhayli (OG) Ward 26 PCA workbook has been acquired and extracted (1,929 households; 8,750 people), and the official BBS Statistical Yearbook 2024 table has been cross-checked for Savar Paurashava (384,093 people; 113,559 households). Savar C01/U01 detail remains a Wikimedia Commons structured mirror, not an archived original BBS file. The corresponding administrative polygons for either study circle have not been acquired and spatially matched. These administrative totals therefore do not validate population inside either project circle.
 
 
 ## Remote intake update — 12 December 2026
 
 A partial Savar Census 2022 intake is now staged in `data/validation/savar_bbs_2022_union_census_u01_mirror.csv`. It contains 12 union-level U01 rows transcribed from the Wikimedia Commons structured mirror of the Dhaka Division table, with BBS geocodes, household totals, sex totals and age bands. These 12 rows sum to 1,914,920 people and 627,632 households. This is **not** the full Savar Upazila total: Savar Paurashava/ward records are not represented in the 12-row extract, and no administrative polygon crosswalk has been completed. The official BBS portal lists the Union Statistics and Urban Area Report publications, but the original BBS table file is not yet archived locally.
 
-For Bhayli, the official ORGI catalog confirms Ward 26 and its exact code. A separate secondary transcription lead reports 8,750 residents and 1,929 households; it is isolated in `data/validation/bhayli_census_2011_ward_secondary_lead.csv` and is **not accepted** as the official PCA workbook extraction. The official crosswalk's population fields remain blank until the ORGI workbook is downloaded and reconciled.
+For Bhayli, the official ORGI PCA TV workbook is now acquired and extracted. The unique Ward 26 row is retained in data/validation/bhayli_census_2011_ward26_verified_extract.csv, with workbook checksum and acquisition provenance in data/validation/bhayli_census_2011_ward26_provenance.json. The separate secondary lead remains non-authoritative and is superseded by the official extraction.
 
 The new `scripts/audit_census_intake.py` checks the Savar mirror arithmetic/provenance, prevents duplicate geocodes, keeps the Bhayli secondary lead separate, and rejects numeric values in the primary Bhayli crosswalk while its official workbook is unacquired. It does not spatially match the project circles or generate a census-to-WorldPop comparison.
 
@@ -93,7 +93,7 @@ The C01 hierarchy also closes arithmetically:
 - 12 unions + Paurashava + Cantonment = **2,311,796**.
 - The nine C01 Paurashava ward records sum to **384,105 people** and **113,484 households**, matching the Paurashava C01 row.
 
-The official BBS *Bangladesh Statistical Yearbook 2024*, Table 2.06, reports Savar Paurashava population **384,093** (male 198,719 + female 185,374) and **113,559 households**. The 12-person population difference from C01 is explained by C01's 12 Hijra residents. The 75-household difference (Yearbook above C01) is **unresolved** and is retained in `data/validation/savar_bbs_yearbook_2024_paurashava_crosscheck.csv`; it may reflect definition or revision differences, but no explanation is assumed.
+The official BBS *Bangladesh Statistical Yearbook 2024*, Table 2.06, reports Savar Paurashava population **384,093** (male 198,719 + female 185,374) and **113,559 households**. The C01 mirror Paurashava row is **384,105**, including **12 Hijra**; the 12-person difference exactly matches that category count, consistent with the Yearbook male-plus-female total. The 75-household difference (Yearbook above C01) remains **unresolved** and is retained in data/validation/savar_bbs_yearbook_2024_paurashava_crosscheck.csv.
 
 Reproducible files:
 
@@ -103,3 +103,26 @@ Reproducible files:
 - `scripts/audit_savar_census_reconciliation.py`
 
 C01/U01 are structured mirrors, not the original BBS files. The BBS Yearbook is an official publication. The population hierarchy reconciles, but this is **not yet a project-circle comparison**: the exact 2022 administrative polygons have not been acquired and spatially overlaid with the project-defined Savar circle.
+
+
+## Population validation status — 13 December 2026
+
+**Administrative source arithmetic: passed with source provenance caveats. Project-circle crosswalk: still pending for both areas.**
+
+### Savar
+
+- Official BBS Bangladesh Statistical Yearbook 2024, Table 2.06, gives 2022 Savar Paurashava population **384,093** (male 198,719; female 185,374) and **113,559 households**.
+- The C01 and U01 files in this repository are Wikimedia Commons structured mirrors, not archived original BBS downloads. Their arithmetic is internally consistent: 12 unions sum to **1,915,092** in C01 including 172 Hijra residents; U01 age/sex-band totals sum to **1,914,920**, excluding that category in this extract. Nine Paurashava ward rows sum to **384,105** people and **113,484** households, matching the C01 Paurashava row. Twelve unions + Paurashava + cantonment sum to the C01 Upazila total of **2,311,796**.
+- The Yearbook male-plus-female total is 12 below the C01 Paurashava count, matching the C01 Paurashava's 12 Hijra residents. The separate **75-household** discrepancy remains unresolved.
+- BBS's official census page lists the 2022 Union Statistics and Urban Area Report publications; however, original local C01/U01 table files and compatible official 2022 Savar municipal ward boundaries are not archived here. The RHD Union/Ward Boundary ArcGIS service was inspected at metadata level only; no feature geometry or exact source vintage was acquired. A third-party ArcGIS layer labelled BBS 2022 is union-level, not a verified Paurashava ward layer.
+
+### Bhayli
+
+- The official ORGI PCA TV workbook extraction confirms **Bhayli (OG) Ward 26**, census location code 24 486 03898 802596 0026: **1,929 households; 8,750 people** (4,553 male; 4,197 female). It also reports 869 children aged 0–6, 6,969 literate people, 1,781 illiterate people and 3,682 workers.
+- ORGI's Vadodara District Census Handbook Part XII-A (catalog 398, 2015) and Map Division are authoritative map-resource leads. The catalogue lists the official volume, but its PDF download endpoint was not retrievable in this remote session. No Ward 26 polygon has been extracted or georeferenced. The third-party 12-feature Vadodara municipal ward dataset remains rejected because it lacks the ORGI Ward 0026 geocode and a documented 2011 boundary vintage.
+
+### Why the gate is not fully closed
+
+Both project circles are custom 14 km² projected circles, not census administrative units. Savar's circle is centered at 90.25718 E, 23.84713 N; Bhayli's at 73.12697 E, 22.29052 N. Their current geometry metadata is explicitly candidate_pending_validation_and_visual_review. No official 2022 Savar municipal ward or 2011 Bhayli Ward 26 geometry has been matched to these circles. The corresponding WorldPop 2025 100 m raster sums (Savar **362,679.87**; Bhayli **73,123.52**) remain modelled estimates over the project circles, not official census counts. They are not treated as a census-to-WorldPop validation because source years and administrative geographies do not match.
+
+The complete machine-readable result is data/validation/population_remote_validation_2026-12-13.json. It records the administrative arithmetic, source-status separation, WorldPop model totals and unresolved spatial gates.
