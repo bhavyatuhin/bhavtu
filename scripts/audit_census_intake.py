@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Audit provenance and arithmetic of remote census intake tables.
 
-This does not spatially match administrative units to project circles or promote
-a third-party transcription to an official census extract.
+Official ORGI extraction is accepted only for its exact administrative ward row;
+secondary transcriptions remain separately labelled and project-circle matching
+is not inferred.
 """
 
 from __future__ import annotations
@@ -129,6 +130,8 @@ def audit_census_intake(
             errors.append(f"{label}: secondary transcription must remain labelled as secondary")
     
     official_population: dict[str, int] = {}
+    official_bhayli_valid = False
+    official_errors_before = len(errors)
     if len(official_bhayli_crosswalk_rows) != 1:
         errors.append("official Bhayli crosswalk must contain exactly one catalog identity row")
     else:
@@ -160,6 +163,7 @@ def audit_census_intake(
             for secondary_field, official_field in comparisons.items():
                 if bhayli_rows[0].get(secondary_field, "").strip() != str(official_population.get(official_field, "")):
                     errors.append(f"Bhayli secondary lead {secondary_field} does not reconcile with official workbook")
+        official_bhayli_valid = len(errors) == official_errors_before
 
     return {
         "schema_version": 1,
@@ -173,12 +177,7 @@ def audit_census_intake(
             "and not the project-circle population."
         ),
         "bhayli_secondary_lead_count": len(bhayli_rows),
-        "bhayli_primary_official_population_accepted": (
-            len(official_bhayli_crosswalk_rows) == 1
-            and official_bhayli_crosswalk_rows[0].get("benchmark_status", "").strip()
-            == "verified_official_workbook_extraction"
-            and not any("Bhayli official" in error for error in errors)
-        ),
+        "bhayli_primary_official_population_accepted": official_bhayli_valid,
         "bhayli_official_households": official_population.get("households", 0),
         "bhayli_official_population_total": official_population.get("population_total", 0),
         "project_circle_spatial_crosswalk_complete": False,
