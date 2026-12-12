@@ -209,6 +209,17 @@ def test_real_savar_scenario_uses_corrected_buffered_network():
         >= result["graph"]["weakly_connected_components"]
     )
     assert result["facility_snap_summary"]["count"] == 98
+    assert len(result["closure"]["segments"]) == result["closure"]["physical_segments_removed"]
+    assert result["population_access"]["status"] == "computed"
+    assert result["population_access"]["study_id"] == "savar"
+    assert result["population_access"]["cell_count"] > 0
+    assert result["population_access"]["population_cell_weight_total"] > 0
+    assert result["population_access"]["closure_segment_keys"] == sorted(
+        segment["segment_key"] for segment in result["closure"]["segments"]
+    )
+    assert result["input_paths"]["population_cells"] == (
+        "processed/savar/engineering/population_weighted_access_v1/population_cells.json"
+    )
     assert result["input_paths"]["roads"] == (
         "processed/savar/transport_network/savar_roads_buffer_2km.geojson"
     )
@@ -229,6 +240,17 @@ def test_real_bhayli_scenario_uses_validated_buffered_network():
     assert result["graph"]["nodes_spread_over_1m"] == 0
     assert result["graph"]["maximum_node_coordinate_spread_m"] <= 1.0
     assert result["facility_snap_summary"]["count"] == result["facility_count"]
+    assert len(result["closure"]["segments"]) == result["closure"]["physical_segments_removed"]
+    assert result["population_access"]["status"] == "computed"
+    assert result["population_access"]["study_id"] == "bhayli"
+    assert result["population_access"]["cell_count"] > 0
+    assert result["population_access"]["population_cell_weight_total"] > 0
+    assert result["population_access"]["closure_segment_keys"] == sorted(
+        segment["segment_key"] for segment in result["closure"]["segments"]
+    )
+    assert result["input_paths"]["population_cells"] == (
+        "processed/bhayli/engineering/population_weighted_access_v1/population_cells.json"
+    )
     for direction in ("origin_to_facility", "facility_to_origin"):
         summary = result["directions"][direction]
         assert summary["baseline_reachable"] >= 12
