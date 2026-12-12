@@ -43,7 +43,7 @@ def reconcile(
 
     c01_union_population = total(unions, "population_total_incl_floating")
     c01_union_hijra = total(unions, "population_hijra")
-    u01_union_population = total(u01_rows, "population_total")
+    u01_union_population = total(u01_rows, "population_male_female_total_excluding_hijra")
     c01_upazila = integer(upazilas[0], "population_total_incl_floating") if upazilas else 0
     component_sum = (
         c01_union_population
