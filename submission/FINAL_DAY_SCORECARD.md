@@ -1,7 +1,7 @@
 # Final-day submission scorecard — WFEO 2027 Challenge 4
 
 **Review date:** 13 December 2026  
-**Repository revision reviewed:** main now includes the merged Bhayli Census 2011 source-row evidence (PR #104). The Savar road/facility/hardware evidence and submission updates are consolidated on `submission/consolidated-validation-final`, pending its final CI and merge.  
+**Repository revision reviewed:** main includes the merged Bhayli Census 2011 source-row evidence (PR #104) and the consolidated Savar road/facility/hardware validation plus updated submission materials (PR #105, merged 13 December 2026). PR #103 is closed as superseded by the consolidated merge.  
 **Purpose:** distinguish demonstrated strengths from submission blockers; this is not a claim that the entry is complete.
 
 ## Executive judgement
@@ -45,7 +45,7 @@ The 20-link workflow completed successfully and the JSON/CSV/GeoJSON outputs wer
 
 ## Critical submission blockers — do not confuse with code tasks
 
-1. **Vercel deployment and final video:** production builds are rate-limited (`api-deployments-free-per-day`). The older PR #103 preview is not proof that the consolidated branch is deployed or that its API/scenario flow works. Keep Vercel as the target; no platform migration is needed. Use the new consolidated-branch preview only after Vercel reports it Ready, then test `/api/health`, `/api/network/scenarios`, and the Savar scenario in a clean browser before recording. If preview deployment remains unavailable, use the documented local runbook rather than claiming a live deployment. CI is not a video demonstration.
+1. **Vercel deployment and final video:** production/preview builds are still rate-limited (`api-deployments-free-per-day`). The merged main commit's Vercel status is a quota failure, not an application build result. Keep Vercel as the target; no platform migration is needed. The earlier PR #103 preview is the only previously Ready branch preview and is not proof of the merged main deployment. Before recording, open the current Vercel deployment and test `/api/health`, `/api/network/scenarios`, and the Savar scenario in a clean browser. If no fresh preview can be generated, use the documented local runbook rather than claiming the current main commit is deployed. CI is not a video demonstration.
 2. **Written submission and video consistency:** the current draft must match the final screen recording, current result tables and exact prototype capabilities.
 3. **Team/Zealous fields:** verify the registered team has 3–5 members and an eligible engineering-student/young-engineer lead. Check every required name, role and declaration. If any member is under 18, confirm the required parent/guardian consent is handled through the official process.
 4. **Team photo and media rights:** use the real team photo and original/licensed visuals/audio. No fabricated endorsements, field photos or user testimonials.
