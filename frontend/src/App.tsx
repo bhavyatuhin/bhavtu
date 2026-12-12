@@ -2260,6 +2260,18 @@ ro?.observe(host);
         </aside>
       </div>
 
+      {/* ───────────── Founders ───────────── */}
+      <section className="founders-footer" aria-label="BhavTu founders and contact details">
+        <div className="founders-inner">
+          <p className="founders-kicker">THE PEOPLE BEHIND BHAVTU</p>
+          <p className="founders-title">Founded by <strong>Bhavya</strong> and <strong>Tuhin</strong></p>
+          <div className="founders-contacts">
+            <a href="mailto:tales.bhavya@gmail.com"><span>Bhavya</span><span>tales.bhavya@gmail.com</span></a>
+            <a href="mailto:tuhinahmed7686@gmail.com"><span>Tuhin</span><span>tuhinahmed7686@gmail.com</span></a>
+          </div>
+        </div>
+      </section>
+
       {/* ───────────── Status bar ───────────── */}
       <footer className="statusbar">
         <span>{hasStudy ? studyName : `${FALLBACK.name} (orientation only)`}</span>
