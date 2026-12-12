@@ -164,6 +164,7 @@ describe("OperationsPrototype", () => {
         weighted_mean_nearest_healthcare_distance_closure_m: 1500,
         weighted_mean_detour_m: 300,
         cell_count: 12,
+        closure_segment_keys: ["384957857:123:456:0"],
         limitations: ["Population weights are modelled gridded estimates, not census observations."],
       },
       directions: {
@@ -202,6 +203,7 @@ describe("OperationsPrototype", () => {
     expect(screen.getByText(/30 longer routes/)).toBeInTheDocument();
     expect(screen.getByText(/100 newly unreachable/)).toBeInTheDocument();
     expect(screen.getByText(/same closure graph/)).toBeInTheDocument();
+    expect(screen.getByText(/Closure identity: MATCH/)).toBeInTheDocument();
     expect(screen.getByText(/384957857:123:456:0/)).toBeInTheDocument();
     expect(screen.getByText(/Modelled population total: 1,000/)).toBeInTheDocument();
     expect(screen.getByText(/Hypothetical road closure only/)).toBeInTheDocument();
@@ -239,6 +241,7 @@ describe("OperationsPrototype", () => {
     expect(decisionRecord.scenario_assumption_reviewed).toBe(true);
     expect(decisionRecord.network_scenario.scenario_id).toBe("savar_n5_2023");
     expect(decisionRecord.network_scenario.population_access.population_newly_unreachable).toBe(100);
+    expect(decisionRecord.network_scenario.population_closure_identity_matches).toBe(true);
     expect(decisionRecord.limitations).toContain("The selected network scenario is a fixed hypothetical closure and is not inferred from sensor readings.");
 
     fireEvent.click(screen.getByText(/Facility route matrix/));
