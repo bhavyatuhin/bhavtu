@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reconcile Savar Census 2022 C01, U01 and BBS Yearbook population totals."""
+
 from __future__ import annotations
 
 import argparse
@@ -71,11 +72,9 @@ def reconcile(
             integer(yearbook, "male") + integer(yearbook, "female")
         ):
             errors.append("Yearbook population total must equal its male + female values")
-        if (
-            integer(c01, "population_total_incl_floating")
-            - integer(yearbook, "population_total")
-            != integer(c01, "population_hijra")
-        ):
+        if integer(c01, "population_total_incl_floating") - integer(
+            yearbook, "population_total"
+        ) != integer(c01, "population_hijra"):
             errors.append("C01 versus Yearbook population difference must equal C01 hijra count")
         if (
             integer(yearbook, "households_total")
