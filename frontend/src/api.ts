@@ -122,6 +122,7 @@ export interface NetworkScenarioResult {
         study_id: "savar" | "bhayli";
         population_year: number | null;
         population_source: string | null;
+        population_method: string | null;
         population_estimate: number;
         population_cell_weight_total: number;
         population_with_baseline_route: number;
