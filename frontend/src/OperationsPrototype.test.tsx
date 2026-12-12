@@ -255,16 +255,18 @@ describe("OperationsPrototype", () => {
 
   it("aborts an in-flight scenario and clears results when the study area changes", () => {
     const fetchMock = vi.fn((_input: RequestInfo | URL, _init?: RequestInit) => new Promise<Response>(() => undefined));
+    const onScenarioResult = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const { rerender } = render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} />);
+    const { rerender } = render(<OperationsPrototype studyName="Savar, Bangladesh" isBhayli={false} onScenarioResult={onScenarioResult} />);
     prepareReviewedWarning();
     fireEvent.click(screen.getByRole("button", { name: "Run Savar N5 server scenario" }));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const signal = fetchMock.mock.calls[0][1]?.signal as AbortSignal;
     expect(signal.aborted).toBe(false);
 
-    rerender(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli />);
+    rerender(<OperationsPrototype studyName="Bhayli, Vadodara, India" isBhayli onScenarioResult={onScenarioResult} />);
     expect(signal.aborted).toBe(true);
+    expect(onScenarioResult).toHaveBeenLastCalledWith(null);
     expect(screen.getByRole("button", { name: "Run Bhayli ford server scenario" })).toBeDisabled();
     expect(screen.queryByLabelText("Server-side network scenario result")).not.toBeInTheDocument();
   });
