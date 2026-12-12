@@ -125,7 +125,9 @@ def audit_census_intake(
         if row["source_class"] != "secondary_census_transcription":
             errors.append(f"{label}: source must remain classified as a secondary transcription")
         if row["primary_workbook_status"] != "official_ORGI_workbook_downloaded_and_reconciled":
-            errors.append(f"{label}: secondary lead must record reconciliation to the official workbook")
+            errors.append(
+                f"{label}: secondary lead must record reconciliation to the official workbook"
+            )
         if row["acceptance_status"] != "reconciled_secondary_lead_not_primary":
             errors.append(f"{label}: secondary transcription must remain labelled as secondary")
     
@@ -137,7 +139,9 @@ def audit_census_intake(
     else:
         official = official_bhayli_crosswalk_rows[0]
         if official.get("source_id", "").strip() != "CENSUS_INDIA_PCA_TV_2419":
-            errors.append("official Bhayli crosswalk source_id does not match the ORGI PCA TV catalog")
+            errors.append(
+                "official Bhayli crosswalk source_id does not match the ORGI PCA TV catalog"
+            )
         if official.get("full_census_location_code", "").strip() != EXPECTED_BHAYLI_CODE:
             errors.append("official Bhayli crosswalk location code does not match Ward 26")
         if official.get("benchmark_status", "").strip() != "verified_official_workbook_extraction":
@@ -149,7 +153,11 @@ def audit_census_intake(
             errors.append("official Bhayli workbook requires a valid SHA-256")
         for field in ("households", "population_total", "population_male", "population_female"):
             official_population[field] = _integer(official, field, errors, "Bhayli official row")
-        if official_population["population_male"] + official_population["population_female"] != official_population["population_total"]:
+        if (
+            official_population["population_male"]
+            + official_population["population_female"]
+            != official_population["population_total"]
+        ):
             errors.append("Bhayli official male + female must equal population_total")
         if official.get("project_circle_spatial_match", "").strip() != "pending":
             errors.append("Bhayli ward-to-project-circle spatial match must remain pending")
@@ -161,8 +169,14 @@ def audit_census_intake(
                 "population_female": "population_female",
             }
             for secondary_field, official_field in comparisons.items():
-                if bhayli_rows[0].get(secondary_field, "").strip() != str(official_population.get(official_field, "")):
-                    errors.append(f"Bhayli secondary lead {secondary_field} does not reconcile with official workbook")
+                if (
+                    bhayli_rows[0].get(secondary_field, "").strip()
+                    != str(official_population.get(official_field, ""))
+                ):
+                    errors.append(
+                        f"Bhayli secondary lead {secondary_field} "
+                        "does not reconcile with official workbook"
+                    )
         official_bhayli_valid = len(errors) == official_errors_before
 
     return {
