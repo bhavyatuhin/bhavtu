@@ -88,3 +88,14 @@ Sources:
 - Official Census data portal / Digital Library: https://censusindia.gov.in/census.website/en/data
 
 **Important limitation:** these national-level materials do not themselves contain or expose a Bhayli Ward 0026 polygon. No Bhayli map sheet/vector has been downloaded, no ward geometry has been verified, and the spatial gate remains open. Next request should explicitly seek the 2011 Vadodara town ward map/digital GIS record keyed to town code 802596 and Ward 0026 (Rural MDDS 519925), not a generic municipal ward layer.
+
+
+## ORGI confirms town-level ward-boundary GIS database — 13 December 2026
+
+A stronger primary-source confirmation was located in ORGI's Census of India 2011 / RGI-NSDI presentation (Digital Library catalog 42614, PDF resource 46282). Its “GIS Databases Available” slide explicitly lists **“Town Showing ward boundary”** as an available GIS database level. This confirms that the official 2011 GIS programme includes town ward-boundary data, rather than merely describing a general digital-mapping initiative.
+
+- ORGI presentation: https://censusindia.gov.in/nada/index.php/catalog/42614
+- Direct official PDF resource: https://censusindia.gov.in/nada/index.php/catalog/42614/download/46282/Census%20of%20India%202011-Indian%20Census%20in%20Brief.pdf
+- Official PCA TV ward row: https://censusindia.gov.in/nada/index.php/catalog/6677
+
+**Acquisition target is now precise:** request the town ward-boundary GIS record for Vadodara (M Corp. + OG), town code 802596, ward 0026, Rural MDDS 519925, from ORGI/Directorate of Census Operations Gujarat. The official presentation confirms that this data level exists in the programme, but does not itself provide the specific Bhayli polygon. The vector/map sheet has not been acquired, georeferenced or overlaid; spatial acceptance remains open. Do not substitute the current municipal ward layer or use the whole Vadodara town geometry as a proxy.
