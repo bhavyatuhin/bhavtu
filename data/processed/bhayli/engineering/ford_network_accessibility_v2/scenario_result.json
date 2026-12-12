@@ -2,7 +2,7 @@
   "scenario_id": "bhayli_ford",
   "scenario_name": "Bhayli mapped-ford closure stress test",
   "study_id": "bhayli",
-  "generated_utc": "2026-12-11T13:10:47.251556+00:00",
+  "generated_utc": "2026-12-12T16:18:43.362039+00:00",
   "scenario_assumption": "Hypothetical removal of all directed edges carrying OSM way ID 929704234, tagged as a ford in the mapped road network. The mapped tag does not prove a flooded or hydraulically significant crossing.",
   "origin": {
     "node_id": "3750038385",
@@ -16,6 +16,15 @@
     "total_removed_edge_length_m": 72.23301619916565,
     "oneway_tags": [
       "both"
+    ],
+    "segments": [
+      {
+        "segment_key": "929704234:8621899164:3750038385:20100",
+        "way_id": "929704234",
+        "source_u": "8621899164",
+        "source_v": "3750038385",
+        "length_m": 72.23301619916565
+      }
     ]
   },
   "graph": {
@@ -69,6 +78,31 @@
     "zero_out_degree_nodes_after_closure": 28
   },
   "facility_count": 88,
+  "population_access": {
+    "status": "computed",
+    "study_id": "bhayli",
+    "population_year": 2025,
+    "population_source": "WorldPop Global2 R2025A constrained population, 100 m",
+    "population_method": "Boundary-area-weighted WorldPop cell population, proportionally normalized to the WorldPop API boundary total; each cell centre is assigned to its nearest directed road-network node using the same metric CRS and graph as the published reference metrics.",
+    "population_estimate": 73123.52,
+    "population_cell_weight_total": 73123.51999999995,
+    "population_with_baseline_route": 72843.40123406604,
+    "population_with_closure_route": 72843.40123406604,
+    "population_newly_unreachable": 0.0,
+    "population_with_longer_route": 83.0141670885254,
+    "baseline_unreachable_population": 280.1187659339048,
+    "weighted_mean_nearest_healthcare_distance_baseline_m": 922.7739159822487,
+    "weighted_mean_nearest_healthcare_distance_closure_m": 922.8595324704177,
+    "weighted_mean_detour_m": 0.08561648816916585,
+    "cell_count": 1609,
+    "limitations": [
+      "Population weights are modelled gridded estimates, not census observations.",
+      "Healthcare features and their road-network snaps are not independently field verified.",
+      "Population-cell and facility snap offsets are included in the reported network distances.",
+      "Distances are network distances, not travel times or proof of service availability.",
+      "The same exact directed closure graph used for route recomputation is used here."
+    ]
+  },
   "facility_snap_summary": {
     "count": 88,
     "median_m": 24.16494195080356,
@@ -10656,6 +10690,7 @@
   "input_paths": {
     "roads": "processed/bhayli/transport_network/bhayli_roads_buffer_2km.geojson",
     "facilities": "processed/bhayli/essential_facilities/bhayli_healthcare_facilities_buffer_2km.geojson",
-    "origin": "processed/bhayli/engineering/ford_service_access_screening_v1/ford_crossing_point.geojson"
+    "origin": "processed/bhayli/engineering/ford_service_access_screening_v1/ford_crossing_point.geojson",
+    "population_cells": "processed/bhayli/engineering/population_weighted_access_v1/population_cells.json"
   }
 }

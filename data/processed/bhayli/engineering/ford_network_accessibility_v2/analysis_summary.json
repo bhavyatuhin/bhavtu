@@ -2,7 +2,7 @@
   "scenario_id": "bhayli_ford",
   "scenario_name": "Bhayli mapped-ford closure stress test",
   "study_id": "bhayli",
-  "generated_utc": "2026-12-11T13:10:47.251556+00:00",
+  "generated_utc": "2026-12-12T16:18:43.362039+00:00",
   "scenario_assumption": "Hypothetical removal of all directed edges carrying OSM way ID 929704234, tagged as a ford in the mapped road network. The mapped tag does not prove a flooded or hydraulically significant crossing.",
   "origin": {
     "node_id": "3750038385",
@@ -16,6 +16,15 @@
     "total_removed_edge_length_m": 72.23301619916565,
     "oneway_tags": [
       "both"
+    ],
+    "segments": [
+      {
+        "segment_key": "929704234:8621899164:3750038385:20100",
+        "way_id": "929704234",
+        "source_u": "8621899164",
+        "source_v": "3750038385",
+        "length_m": 72.23301619916565
+      }
     ]
   },
   "graph": {
@@ -111,7 +120,8 @@
   "input_paths": {
     "roads": "processed/bhayli/transport_network/bhayli_roads_buffer_2km.geojson",
     "facilities": "processed/bhayli/essential_facilities/bhayli_healthcare_facilities_buffer_2km.geojson",
-    "origin": "processed/bhayli/engineering/ford_service_access_screening_v1/ford_crossing_point.geojson"
+    "origin": "processed/bhayli/engineering/ford_service_access_screening_v1/ford_crossing_point.geojson",
+    "population_cells": "processed/bhayli/engineering/population_weighted_access_v1/population_cells.json"
   },
   "limitations": [
     "The mapped ford tag does not prove a watercourse or hydraulic crossing.",
