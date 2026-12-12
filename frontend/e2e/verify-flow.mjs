@@ -184,7 +184,7 @@ async function openOperations(studyId) {
 
 try {
   await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-  await page.getByText('R-ACCESS · Transport resilience', { exact: true }).waitFor({ state: 'visible' });
+  await page.getByText('BhavTu · Flood resilience & essential-service access', { exact: true }).waitFor({ state: 'visible' });
   await page.getByRole('status').filter({ hasText: 'Workspace ready' }).first().waitFor({ state: 'visible' });
 
   for (const studyId of ['savar', 'bhayli']) {
