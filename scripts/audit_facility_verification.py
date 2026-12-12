@@ -219,8 +219,10 @@ def audit_facilities(path: Path) -> dict[str, Any]:
             else:
                 try:
                     computed_distance = haversine_distance_m(
-                        float(osm_lat), float(osm_lon),
-                        float(registry_lat), float(registry_lon),
+                        float(osm_lat),
+                        float(osm_lon),
+                        float(registry_lat),
+                        float(registry_lon),
                     )
                     recorded_value = float(recorded_distance)
                     if recorded_value < 0:
