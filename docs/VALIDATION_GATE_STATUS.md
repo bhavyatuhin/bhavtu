@@ -80,3 +80,12 @@ A confirmed facility-to-OSM match must cite two evidence sources issued by **dif
 - Part 3 lists Sterling Hospitals Bhyali Vadodra, behind Waves Club, Bhayli, Vadodara 391410 (record 45155; 45156 is a duplicate row).
 - These records materially strengthen facility identity/address evidence. The national publication may reproduce state-submitted records; duplicate rows are not independent corroboration. Neither record includes coordinates, so both OSM point matches remain pending.
 - The secondary ABDM HFR ID/NIN lead for Bhayli PHC remains unverified against the primary HFR portal. No current operating status, staffing, emergency availability, public access or capacity is inferred.
+
+
+### Savar N5 chainage crosswalk — 12 December 2026
+
+- The RHD Online Road Network lists N5's Dhaka division from chainage 0.000 to 22.343 km and identifies the road start at Gabtoli. Its LRP table places LRP014e at chainage 14.195 km (23.8499441, 90.2582222); this is about 77.8 m from the mapped Savar event-landmark proxy. LRP015 at 14.296 km is about 108.5 m away.
+- The nearest OSM N5 edge in the committed Savar road snapshot is way 384957857, edge nodes 5619406354–2987573545, about 57.2 m from the proxy. This is a geometry proximity result, not a verified carriageway or event GPS match.
+- The two RHD 2025–26 IRI candidate sections in the maintenance-needs report (0.00–10.00 km and 17.00–22.34 km) do not cover the nearest LRP chainage context near 14.195 km. The reported IRI value 3.89 must not be attributed to the event location.
+- No exact event chainage is assigned. The location remains a media-landmark proxy, and no flood-time road passability is inferred. The next remote evidence need is a dated, carriageway-specific RHD IRI/condition record covering approximately chainage 14.0–15.0 km, plus an authoritative geometry crosswalk.
+- Automated audit: `scripts/audit_savar_n5_chainage_crosswalk.py`; source data: `data/validation/savar_n5_event_chainage_crosswalk.csv`.
