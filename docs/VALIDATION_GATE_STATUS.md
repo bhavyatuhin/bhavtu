@@ -19,8 +19,8 @@
 
 **Status: partial official asset/maintenance evidence; measured local condition and flood-time passability remain unverified.**
 
-- LGED e-GP tender 1367054 identifies SAIRCIP/Savar/26-27/RD-03: RCC improvement of the Panpara–Fulbaria Bus Stand Road, Road ID `326725016`, chainage 0–600 m, with associated pipe-drain works. The notice is recorded in `data/validation/road_condition_source_register.csv`.
-- This is a procurement-scope record, not a condition survey, as-built certificate, completion confirmation or observation of passability. Its geometry has not yet been crosswalked to the OSM graph.
+- Four LGED e-GP notices identify SAIRCIP Savar road packages RD-02, RD-03, RD-04 and RD-07, covering Road IDs `326723014`, `326725016`, `326725077` and `326724352`. The notices describe RCC improvements and associated drainage works, with tentative start/completion dates in 2027–2028. All four records are archived in `data/validation/road_condition_source_register.csv`.
+- These are procurement-scope records, not condition surveys, as-built certificates, completion confirmations or observations of passability. Their road IDs and chainages have not yet been crosswalked to the OSM graph.
 - RSDMS and the LGED GIS portal expose road inventory/condition attributes including IRI and maintenance history, but a dated Savar road-section extract is still not archived. No flood-time passability observations exist.
 
 **Next remote gate:** obtain the tender schedule and as-built/completion record, match Road ID 326725016 to the project road geometry, and acquire dated RSDMS condition fields with their survey dates and methods. Keep procurement, condition and passability as separate evidence types.
