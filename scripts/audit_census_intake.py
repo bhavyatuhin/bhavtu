@@ -91,7 +91,7 @@ def audit_census_intake(
         if not code or code in geocodes:
             errors.append(f"{label}: BBS geocode must be non-empty and unique")
         geocodes.add(code)
-        population = _integer(row, "population_total", errors, label)
+        population = _integer(row, "population_male_female_total_excluding_hijra", errors, label)
         male = _integer(row, "population_male", errors, label)
         female = _integer(row, "population_female", errors, label)
         households = _integer(row, "households_total_except_floating", errors, label)
