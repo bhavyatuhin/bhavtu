@@ -1,0 +1,77 @@
+# Remote validation data integration — 12 December 2026
+
+## What was added in this pass
+
+This is an evidence-intake improvement, not a claim that field observations or official exports have been acquired.
+
+### Population and census
+
+- Added `data/validation/savar_bbs_2022_union_census_u01_mirror.csv`: 12 Savar union rows transcribed from the structured Wikimedia Commons U01 Dhaka Division table. The rows preserve BBS geocodes, households, total/male/female population and age bands.
+- The 12 listed rows sum to **1,914,920 people** and **627,632 households**. This is a partial sum of the 12 union records only. It excludes any Savar Paurashava/ward rows not present in the extract and is not a complete Savar Upazila total or a population estimate for the project circle.
+- The BBS portal independently confirms that Census 2022 Union Statistics and Urban Area Report publications exist. The Commons table is a structured mirror; the original BBS table/workbook has not been archived in this repository.
+- Added `data/validation/bhayli_census_2011_ward_secondary_lead.csv` with a secondary transcription for the exact ORGI Bhayli (OG) Ward 26 code: 8,750 population, 4,553 male, 4,197 female and 1,929 households. These values remain **lead-only** until reconciled against the official PCA workbook.
+- The official ORGI catalogue confirms the 2011 Vadodara PCA TV dataset, ward-level geographic granularity, and Bhayli (OG) Ward 26 code `24 486 03898 802596 0026`. The official XLSX download could not be retrieved in this remote pass; the existing primary crosswalk therefore keeps all numeric fields blank.
+- No census-to-WorldPop comparison has been run: compatible 2022 Savar and 2011 Bhayli administrative polygons are not yet archived and spatially matched to the project circles.
+
+### Reproducibility
+
+- Added `scripts/audit_census_intake.py` and tests. The audit checks unique BBS geocodes, integer/non-negative values, male/female totals, age-band totals, provenance status and the rule that secondary Bhayli values cannot be promoted into the official crosswalk.
+- The audit deliberately labels the 12-row Savar sum as partial and keeps the Bhayli secondary values separate from the official ORGI workbook crosswalk.
+
+Run locally:
+
+```bash
+python scripts/audit_census_intake.py \
+  --savar-csv data/validation/savar_bbs_2022_union_census_u01_mirror.csv \
+  --bhayli-secondary-csv data/validation/bhayli_census_2011_ward_secondary_lead.csv \
+  --bhayli-official-crosswalk-csv data/validation/bhayli_census_2011_ward_crosswalk.csv \
+  --output reports/census_intake_audit.json
+```
+
+### Road-condition evidence
+
+Added `data/validation/road_condition_source_register.csv` and source-registry records for:
+
+- **Savar LGED roads:** LGED RSDMS describes road condition, CVD, IRI, AADT, construction/maintenance history, bridges and culverts. No filtered Savar export has been acquired.
+- **Savar N5:** RHD's official digital mapping describes national/regional/zilla roads and condition/maintenance information. No dated Savar N5 section-level extract has been acquired. RHD legacy RMMS explicitly warns that its information is under review.
+- **Bhayli:** Gujarat R&B's GujRAMS is an official road/bridge asset-management lead. VMC's GIS infrastructure platform is documented as integrating roads and stormwater assets. Neither has yielded a public Bhayli feature-level extract in this pass.
+- The next data operation is not another OSM analysis: establish the managing authority for each candidate link, then obtain dated road-section geometry/chainage, pavement condition, IRI where available, maintenance history and structure records. Compare agency links to OSM only after geometry/chainage matching.
+
+No road-condition measurement has been fabricated. OSM road class/surface tags and media reports are not measured pavement condition or flood-time passability.
+
+### Hazard validation
+
+Added `data/validation/hazard_event_validation_register.csv` to keep the four current event contexts distinct:
+
+- Savar N5, 6 October 2023: reported disruption near a named landmark; 11 ASF catalogue scenes intersect the proxy, none acquired on the reported date, and no imagery has been classified.
+- Bhayli TP-3/TP-4 2019 report: publication date is not a precise event date; the 31 July regional rainfall context has no same-day scene in the existing five-scene catalogue, and the first later scene is 31 days afterward.
+- Bhayli 25 July 2026 evacuation report: area-level only, without street coordinates or measured depths.
+- Bhayli 1 August 2026 pump-deployment report: municipal response context, not a mapped flood polygon or road-condition observation.
+
+The next remote hazard gate is to acquire date-matched satellite scenes where they exist, preserve acquisition time/orbit/polarisation and quality masks, classify only with a documented method, and compare detections with independent event reports. A non-detection must not be described as proof of dry roads. No event-scale classified flood extent is claimed by this update.
+
+### Facility validation
+
+The facility evidence register remains conservative:
+
+- Four candidate records are pending and zero are confirmed.
+- Sterling Bhayli now has an operator-linked map pin about 10.5 m from its OSM node, alongside independent NABH/HWBF institution/address evidence. The operator pin is not a surveyed footprint; the candidate remains pending.
+- CRP Savar has an operator-linked map point about 41.5 m from its OSM node and a separate WHO SEARO institutional record. It remains pending second-person geometry review.
+- Bhayli PHC has NHM and MoHFW publication identity/address evidence but no authoritative coordinates for the OSM point.
+- Savar Upazila Health Complex still has an 87.68 m DGHS-to-OSM offset and same-authority corroboration only.
+- No current staffing, live opening, emergency availability, public eligibility or facility capacity is inferred from directory/accreditation records.
+
+The next remote-only facility gate is to retrieve primary HFR / DGHS / Gujarat clinical-establishment records where possible, then independently review authoritative pins against OSM feature geometry and preserve unresolved cases as pending. Registry inclusion is not operational verification.
+
+## Acceptance status
+
+| Workstream | Current result | Still blocking a defensible full validation |
+|---|---|---|
+| Savar census | 12 union rows transcribed and arithmetic-audited as a structured mirror | Original BBS files, Paurashava/ward rows, compatible official polygons, project-circle crosswalk |
+| Bhayli census | Exact official ward identity; secondary numeric lead recorded separately | Official PCA XLSX and ward polygon; reconcile secondary values; temporal comparison to 2025 WorldPop |
+| Savar road condition | Official LGED/RHD source pathways documented | Dated local section-level exports and geometry/chainage crosswalk |
+| Bhayli road condition | Official Gujarat R&B/VMC source pathways documented | Establish road jurisdiction and obtain dated local road/asset extracts |
+| Hazard | Event chronology and available SAR windows explicitly registered | Event-matched imagery classification, independent flood extent/depth/passability observations |
+| Facilities | Remote identity/address/location evidence improved | Four candidate-to-OSM geometry reviews; primary registry retrieval; live operational status/capacity remain unverified |
+
+**Do not replace these gaps with inferred values.** The project circles are analytical extents, not administrative units. Census totals are only comparable to WorldPop after the same administrative polygon is used. Road-condition inventory is not flood-time passability. Satellite water detection is not a road-depth measurement.
