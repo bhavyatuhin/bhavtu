@@ -718,11 +718,12 @@ def run_scenario(scenario_id: str, *, data_dir: Path) -> dict[str, Any]:
             "source_v": data["source_v"],
             "length_m": float(data["length_m"]),
         }
-        for segment_key, data in sorted(
+        for data in sorted(
             {
                 data["segment_key"]: data
                 for _, _, _, data in closure_edges
-            }.items()
+            }.values(),
+            key=lambda item: item["segment_key"],
         )
     ]
     population_cells_path = (
