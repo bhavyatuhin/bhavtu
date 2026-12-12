@@ -54,6 +54,7 @@ export function buildIncidentDecisionRecord(input: {
           generated_utc: input.scenarioResult.generated_utc,
           physical_segments_removed: input.scenarioResult.closure.physical_segments_removed,
           facility_count: input.scenarioResult.facility_count,
+          population_access: input.scenarioResult.population_access,
         }
       : null,
     network_result: input.scenarioResult,
@@ -375,6 +376,16 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
                   <span>Median detour among affected routes: {summary.median_detour_m_affected_routes === null ? "—" : `${summary.median_detour_m_affected_routes.toFixed(1)} m`}</span>
                 </div>;
               })}
+            </div>
+            <div className="ops-server-directions" aria-label="Population-weighted healthcare access impact">
+              <b>Population-weighted healthcare access · same closure graph</b>
+              {serverResult.population_access.status === "computed" ? <>
+                <span>WorldPop {serverResult.population_access.population_year ?? "year not stated"} · {serverResult.population_access.population_source ?? "source metadata unavailable"} · {serverResult.population_access.cell_count.toLocaleString()} cells</span>
+                <span>{Math.round(serverResult.population_access.population_with_baseline_route).toLocaleString()} reachable at baseline → {Math.round(serverResult.population_access.population_with_closure_route).toLocaleString()} after closure</span>
+                <span>{Math.round(serverResult.population_access.population_newly_unreachable).toLocaleString()} newly unreachable · {Math.round(serverResult.population_access.population_with_longer_route).toLocaleString()} with longer routes</span>
+                <span>Weighted mean distance: {serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_baseline_m / 1000).toFixed(2) + " km"} baseline → {serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m === null ? "—" : (serverResult.population_access.weighted_mean_nearest_healthcare_distance_closure_m / 1000).toFixed(2) + " km"} disrupted · mean detour {serverResult.population_access.weighted_mean_detour_m === null ? "—" : Math.round(serverResult.population_access.weighted_mean_detour_m).toLocaleString() + " m"}</span>
+                <details><summary>Population-impact limitations</summary><ul>{serverResult.population_access.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
+              </> : <span>Population impact unavailable: {serverResult.population_access.reason}. Route recomputation remains available; no substitute closure is used.</span>}
             </div>
             <span>Origin: OSM node {serverResult.origin.node_id} · snap offset {serverResult.origin.snap_distance_m.toFixed(1)} m · {serverResult.origin.location_basis}</span>
             <span>{serverResult.scenario_assumption}</span>
