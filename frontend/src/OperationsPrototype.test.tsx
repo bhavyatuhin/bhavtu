@@ -363,6 +363,7 @@ describe("incident decision record", () => {
     const record = buildIncidentDecisionRecord({
       studyId: "savar", generatedUtc: "2026-12-11T12:00:00Z", samplesCm: [50, 50, 50],
       watchThresholdCm: 30, warningThresholdCm: 45, alertState: "warning",
+      inputQualityState: "fresh",
       operatorAcknowledged: true, scenarioAssumptionReviewed: true, scenarioResult: null,
     });
     expect(record.evidence_class).toBe("synthetic");
