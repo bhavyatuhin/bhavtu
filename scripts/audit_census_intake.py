@@ -151,9 +151,6 @@ def audit_census_intake(
         if official.get("project_circle_spatial_match", "").strip() != "pending":
             errors.append("Bhayli ward-to-project-circle spatial match must remain pending")
         if len(bhayli_rows) == 1:
-            for field in ("households_total", "population_total", "population_male", "population_female"):
-                if str(official_population.get(field.removesuffix("_total"), "")) == "never":
-                    pass
             comparisons = {
                 "households_total": "households",
                 "population_total": "population_total",
