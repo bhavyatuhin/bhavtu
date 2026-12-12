@@ -33,20 +33,24 @@ def audit_rows(
         errors.append("event location must remain explicitly a media-landmark proxy")
     if row.get("chainage_assignment_status") != "nearest_reference_only_not_assigned":
         errors.append("the nearest LRP must not be promoted to an exact event chainage")
+
+    nearest_chainage: float | None = None
+    lrp_distance: float | None = None
+    osm_distance: float | None = None
     try:
         nearest_chainage = float(row["nearest_lrp_chainage_km"])
         lrp_distance = float(row["proxy_to_nearest_lrp_distance_m"])
         osm_distance = float(row["proxy_to_osm_edge_distance_m"])
     except (KeyError, TypeError, ValueError):
         errors.append("crosswalk chainage and proximity values must be numeric")
-        nearest_chainage = lrp_distance = osm_distance = float("nan")
+
     if row.get("nearest_lrp_id") != "LRP014e":
         errors.append("nearest RHD reference must remain LRP014e")
-    if not 14.0 <= nearest_chainage <= 14.4:
+    if nearest_chainage is not None and not 14.0 <= nearest_chainage <= 14.4:
         errors.append("nearest LRP context is outside the expected 14 km reference window")
-    if not 0 <= lrp_distance <= 250:
+    if lrp_distance is not None and not 0 <= lrp_distance <= 250:
         errors.append("RHD LRP proximity is outside the documented review tolerance")
-    if not 0 <= osm_distance <= 250:
+    if osm_distance is not None and not 0 <= osm_distance <= 250:
         errors.append("OSM N5 edge proximity is outside the documented review tolerance")
 
     overlaps: list[dict[str, Any]] = []
@@ -59,7 +63,7 @@ def audit_rows(
         except (KeyError, TypeError, ValueError):
             errors.append("Savar N5 IRI candidate has invalid chainage bounds")
             continue
-        if start <= nearest_chainage <= end:
+        if nearest_chainage is not None and start <= nearest_chainage <= end:
             overlaps.append({"start_km": start, "end_km": end})
     if overlaps:
         errors.append("an IRI candidate now overlaps the nearest LRP context; review crosswalk")
@@ -72,18 +76,18 @@ def audit_rows(
     if not row.get("limitations"):
         errors.append("crosswalk limitations must be explicit")
 
+    iri_count = sum(
+        1
+        for item in iri_rows
+        if item.get("study_id") == "savar" and item.get("road_no") == "N5"
+    )
     return {
         "status": "fail" if errors else "pass",
         "record_count": len(crosswalk_rows),
         "nearest_lrp_chainage_context_km": nearest_chainage,
         "proxy_to_nearest_lrp_distance_m": lrp_distance,
         "proxy_to_osm_n5_edge_distance_m": osm_distance,
-        "iri_candidate_section_count": len(
-            [
-                item for item in iri_rows
-                if item.get("study_id") == "savar" and item.get("road_no") == "N5"
-            ]
-        ),
+        "iri_candidate_section_count": iri_count,
         "iri_sections_covering_nearest_lrp_context": overlaps,
         "errors": errors,
         "limitations": [
