@@ -36,7 +36,7 @@ Demonstrate a coherent, evidence-bounded engineering response to transport disru
 
 ### P1 — Couple the same disruption to population-weighted healthcare access
 
-**Implementation status: connected in the current integration branch; awaiting full CI and deployment validation.**
+**Implementation status: merged to main; post-merge repository CI and browser E2E passed. Live deployment verification and exact-identity assertions for both real study scenarios remain in progress.**
 
 - The backend computes nearest-healthcare distances from every population-cell road node using multi-source shortest paths on the reversed directed graph.
 - Baseline and disrupted population summaries use the exact same graph and graph-with-closure used by the facility-route scenario.
@@ -45,7 +45,7 @@ Demonstrate a coherent, evidence-bounded engineering response to transport disru
 - Missing population cells are reported as unavailable; mismatched study-area identifiers fail closed. No alternative closure preset is substituted.
 - WorldPop values remain modelled estimates; boundary, snap-distance and facility-completeness limitations remain attached.
 
-**Acceptance:** route geometry, facility-route results and population-impact summary refer to one scenario ID and one exact closure graph. Automated unit tests cover directionality, disconnection, detours, missing data and study-ID mismatch; full CI and deployed API checks remain pending.
+**Acceptance:** route geometry, facility-route results and population-impact summary refer to one scenario ID and one exact closure graph. Automated unit tests cover directionality, disconnection, detours, missing data and study-ID mismatch; deployed API checks and exact closure-identity assertions for both real study scenarios remain pending.
 
 ### P2 — Validate the event and hazard evidence independently
 
