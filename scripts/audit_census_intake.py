@@ -4,6 +4,7 @@
 This does not spatially match administrative units to project circles or promote
 a third-party transcription to an official census extract.
 """
+
 from __future__ import annotations
 
 import argparse
