@@ -14,7 +14,7 @@ Status: **Accepted** (in force), **Proposed** (needs review), **Open** (undecide
 | D-008 | Accepted | Credentials only via environment variables / git-ignored `.env`; stored as `SecretStr` | Rule from the brief. |
 | D-009 | Accepted | Raw data is not committed; each acquisition writes a manifest (URL/query, UTC time, tool versions, SHA-256) that is committed | Reproducibility without large files. |
 | D-010 | Accepted | Phase 0 map uses OpenStreetMap standard tiles for development only | OSM's tile servers are not for heavy production use; replace before any public deployment. Attribution is shown. |
-| D-011 | Accepted | Solution name: **R-ACCESS — Resilient Access Continuity and Early-warning Support System** | A clear operational concept tying monitoring to transport continuity; repository remains `wfeo`. |
+| D-011 | Accepted | Solution name: **BhavTu — Resilient Access Continuity and Early-warning Support System** | A clear operational concept tying monitoring to transport continuity; repository remains `wfeo`. |
 | D-012 | Accepted | Review gate after every phase | Per instruction ("do not proceed beyond the initial foundation without review"). |
 | D-013 | **Open** | Exact study-area polygon (5-15 km2, Savar) | Human decision at the Phase 1 gate, informed by a screening table. |
 | D-014 | **Open** | Code licence and data-sharing terms for outputs | Depends on competition rules and the licences in DATA_SOURCES.md (e.g. ODbL share-alike on derived OSM databases). |

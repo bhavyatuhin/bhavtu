@@ -14,9 +14,9 @@ This is the controlling plan for the final submission sprint. It replaces the ol
 
 ### Proposed solution
 
-**R-ACCESS — Resilient Access Continuity and Early-warning Support System**
+**BhavTu — Resilient Access Continuity and Early-warning Support System**
 
-R-ACCESS is a low-cost, human-supervised transport-continuity system for communities where water-related road disruption can isolate people from healthcare and other essential services.
+BhavTu is a low-cost, human-supervised transport-continuity system for communities where water-related road disruption can isolate people from healthcare and other essential services.
 
 It combines:
 
@@ -30,7 +30,7 @@ The differentiator is not another flood map or an unverified AI prediction. It i
 
 ### Challenge 4 resilience framing — the 4Rs
 
-The official brief highlights robustness, redundancy, resourcefulness and rapidity as a useful resilience lens. The submission must explicitly show how R-ACCESS addresses each dimension:
+The official brief highlights robustness, redundancy, resourcefulness and rapidity as a useful resilience lens. The submission must explicitly show how BhavTu addresses each dimension:
 
 - **Robustness:** quality-checked repeated measurements, surveyed reference datum and human verification.
 - **Redundancy:** alternate road access, alternate communications where approved, store-and-forward and manual reporting.
@@ -80,7 +80,7 @@ The official Challenge 4 page requires a response to disruption from shocks and 
 
 | WFEO criterion | Weight | What judges need to see | Evidence / gap |
 |---|---:|---|---|
-| Innovation and creativity | 15% | A joined-up monitoring → verification → access-continuity workflow, not only a map | R-ACCESS architecture, browser-side disruption analysis, on-demand backend recomputation and a separate human-review demonstration; live sensor integration remains proposed |
+| Innovation and creativity | 15% | A joined-up monitoring → verification → access-continuity workflow, not only a map | BhavTu architecture, browser-side disruption analysis, on-demand backend recomputation and a separate human-review demonstration; live sensor integration remains proposed |
 | Engineering design and technical quality | 20% | Traceable inputs, clear algorithms, robust network analysis, alert logic, uncertainty and tests | Existing GIS/network foundation and CI; catchment sensitivity and field verification remain limitations |
 | Technical feasibility and practical implementation | 20% | Real components, deployment steps, operating roles, communications fallback and maintenance | Component architecture can be specified; installation site, threshold calibration and authority approval are not established |
 | Affordability and sustainability | 15% | Transparent bill of materials, low-power design, repairability, recurring costs and lifecycle assumptions | An indicative hardware BOM exists; site-specific installation, power sizing, connectivity, commissioning, maintenance and lifecycle costs remain incomplete |
@@ -159,7 +159,7 @@ This is a deadline-driven sequence. A work package is not complete until its out
 **Exit gate:** every number and map used in the submission traces to a file, method and evidence class.
 
 ### WP2 — Engineering design and feasibility
-- Freeze R-ACCESS architecture and operating workflow.
+- Freeze BhavTu architecture and operating workflow.
 - Specify sensor-node components and communications options without implying deployment.
 - Define alert state machine, data-quality checks, human verification and closure/reopening authority.
 - Prepare an itemised indicative bill of materials with source links, currency/date, assumptions and low/base/high cost range.

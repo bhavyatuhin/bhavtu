@@ -1,4 +1,4 @@
-# R-ACCESS — Feasibility Study and Indicative Cost Model
+# BhavTu — Feasibility Study and Indicative Cost Model
 
 **Version:** 0.1 · **Prepared:** 2026-12-07  
 **Status:** desktop study and retail-price estimate only; no field procurement or deployment claimed  
@@ -169,7 +169,7 @@ Impact claims should be reported with denominators, observation periods and unce
 
 ## 11. Transferability to Savar
 
-Savar may benefit from the same architecture, but it must not inherit Bhayli's thresholds, costs, drainage assumptions or network results. A separate Savar survey, data-quality audit, authority workflow, communications test and cost refresh are required. The Bangladesh LoRa monitoring study (2026) provides relevant regional context for a low-power sensor/gateway design, but its reported performance and costs are not R-ACCESS results: https://doi.org/10.1016/j.procs.2026.06.403.
+Savar may benefit from the same architecture, but it must not inherit Bhayli's thresholds, costs, drainage assumptions or network results. A separate Savar survey, data-quality audit, authority workflow, communications test and cost refresh are required. The Bangladesh LoRa monitoring study (2026) provides relevant regional context for a low-power sensor/gateway design, but its reported performance and costs are not BhavTu results: https://doi.org/10.1016/j.procs.2026.06.403.
 
 ## 12. References
 
