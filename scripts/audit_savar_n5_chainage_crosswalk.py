@@ -23,10 +23,7 @@ def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     phi1, phi2 = math.radians(lat1), math.radians(lat2)
     d_phi = math.radians(lat2 - lat1)
     d_lambda = math.radians(lon2 - lon1)
-    a = (
-        math.sin(d_phi / 2) ** 2
-        + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda / 2) ** 2
-    )
+    a = math.sin(d_phi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda / 2) ** 2
     return 2 * radius_m * math.asin(math.sqrt(a))
 
 
@@ -44,9 +41,10 @@ def audit_rows(rows: list[dict[str, str]]) -> dict[str, Any]:
     for row in rows:
         if row["source_authority"] != "Roads and Highways Department Bangladesh":
             raise ValueError("LRP rows must retain the issuing authority.")
-        if row["event_reference_latitude"] != first["event_reference_latitude"] or row[
-            "event_reference_longitude"
-        ] != first["event_reference_longitude"]:
+        if (
+            row["event_reference_latitude"] != first["event_reference_latitude"]
+            or row["event_reference_longitude"] != first["event_reference_longitude"]
+        ):
             raise ValueError("All rows must use the same event-road proxy coordinate.")
         chainage = float(row["chainage_km"])
         distance = haversine_m(
