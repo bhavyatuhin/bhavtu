@@ -1,10 +1,10 @@
-# R-ACCESS — Technical Design
+# BhavTu — Technical Design
 
 **Version:** 0.1 · **Prepared:** 2026-12-07 · **Status:** proposed system design; not a deployed installation
 
 ## 1. Design objective
 
-R-ACCESS (Resilient Access Continuity and Early-warning Support System) is a low-cost, human-supervised system for detecting rising water at selected transport pinch points and helping local operators preserve access to essential services.
+BhavTu (Resilient Access Continuity and Early-warning Support System) is a low-cost, human-supervised system for detecting rising water at selected transport pinch points and helping local operators preserve access to essential services.
 
 The system is designed around an operational chain:
 
@@ -14,9 +14,9 @@ This follows the four interrelated pillars of people-centred early warning syste
 
 ## 1.1 Resilience logic: the 4Rs
 
-The Challenge 4 brief discusses resilience through robustness, redundancy, resourcefulness and rapidity. R-ACCESS maps to each dimension as follows:
+The Challenge 4 brief discusses resilience through robustness, redundancy, resourcefulness and rapidity. BhavTu maps to each dimension as follows:
 
-| Resilience dimension | R-ACCESS design contribution | Evidence boundary |
+| Resilience dimension | BhavTu design contribution | Evidence boundary |
 |---|---|---|
 | **Robustness** | Repeated sensor samples, range/timestamp checks, surveyed site datum, human confirmation before closure | Robustness of a real installation is untested until field validation |
 | **Redundancy** | Alternate road paths to essential facilities; optional alternate communications; store-and-forward and manual reporting fallback | The Bhayli ford result is a hypothetical graph test, not proof that an alternate route is safe in an event |
@@ -217,5 +217,5 @@ No performance target should be presented as achieved until a measured pilot exi
 - UNDRR / WMO / ITU / IFRC, Early Warnings for All: https://earlywarningsforall.org/site/early-warnings-all
 - UNDRR, Words into Action: Multi-hazard early warning systems: https://www.undrr.org/words-into-action/guide-multi-hazard-early-warning
 - WFEO 2027 Challenge 4: https://worldengineeringday.net/hackathon/2027-challenge-4/
-- Bangladesh LoRa flood-monitoring research (2026, Procedia Computer Science): https://doi.org/10.1016/j.procs.2026.06.403 — use as evidence that this class of architecture has been studied, not as a performance claim for R-ACCESS.
+- Bangladesh LoRa flood-monitoring research (2026, Procedia Computer Science): https://doi.org/10.1016/j.procs.2026.06.403 — use as evidence that this class of architecture has been studied, not as a performance claim for BhavTu.
 - FLOODLINK, infrastructure-independent LoRa warning and emergency communication (IEEE, 2026): https://doi.org/10.1109/I-SMAC70384.2026.11747927 — reported prototype cost and test results belong to that separate study, not this project.
