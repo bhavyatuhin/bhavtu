@@ -91,7 +91,7 @@
     "population_grid_calibration": "not_performed"
   },
   "boundary_leads": {
-    "bhayli": "Official ORGI Part XII-A catalog 398 and Map Division identified; map PDF/vector not retrieved or georeferenced.",
+    "bhayli": "Official ORGI Part XII-A catalog 398 and Map Division identified. ORGI catalog 42621 and Census 2011 cartography materials document digital town/ward mapping and town shapefile production; these are programme-level evidence, not the Bhayli Ward 0026 polygon. Exact 2011 Vadodara town code 802596 / Ward 0026 / Rural MDDS 519925 map sheet or vector remains not retrieved or georeferenced.",
     "savar": "RHD-hosted Union/Ward Boundary feature service metadata inspected; no feature geometry or verified census-vintage crosswalk downloaded. Third-party BBS2022 union layer is not a municipal ward geometry."
   },
   "unresolved": [
