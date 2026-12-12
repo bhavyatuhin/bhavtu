@@ -72,9 +72,7 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
                 )
             )
             nonempty = [
-                str(value).strip()
-                for value in values
-                if value is not None and str(value).strip()
+                str(value).strip() for value in values if value is not None and str(value).strip()
             ]
             if len(nonempty) >= 3:
                 header_row = candidate_row
@@ -83,9 +81,7 @@ def extract_workbook(workbook_path: Path, output_csv: Path, output_json: Path) -
                 "Could not identify a nearby source header row; refusing field mapping."
             )
 
-        headers = next(
-            sheet.iter_rows(min_row=header_row, max_row=header_row, values_only=True)
-        )
+        headers = next(sheet.iter_rows(min_row=header_row, max_row=header_row, values_only=True))
         row_values = match["values"]
         output_csv.parent.mkdir(parents=True, exist_ok=True)
         with output_csv.open("w", encoding="utf-8", newline="") as stream:
