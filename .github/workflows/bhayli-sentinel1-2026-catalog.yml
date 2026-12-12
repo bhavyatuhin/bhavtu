@@ -1,0 +1,82 @@
+name: Bhayli Sentinel-1 2026 report-context inventory
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/query_bhayli_sentinel1_catalog_2026.py"
+      - "data/boundaries/bhayli_study_area.geojson"
+      - ".github/workflows/bhayli-sentinel1-2026-catalog.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/query_bhayli_sentinel1_catalog_2026.py"
+      - "data/boundaries/bhayli_study_area.geojson"
+      - ".github/workflows/bhayli-sentinel1-2026-catalog.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-validation-artifacts
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: astral-sh/setup-uv@v5
+      - name: Lint and run date-matched catalogue query
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run ruff check ../scripts/query_bhayli_sentinel1_catalog_2026.py
+          uv run python ../scripts/query_bhayli_sentinel1_catalog_2026.py
+      - name: Validate catalogue chronology and output
+        working-directory: backend
+        run: |
+          uv run python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("../data/raw/bhayli/sentinel1_catalog_2026_july_context.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          assert data["study_id"] == "bhayli"
+          assert data["status"] == "catalogue_inventory_only_no_imagery_downloaded_or_classified"
+          assert data["report_contexts"]["bhayli_evacuation_report"]["publication_date"] == "2026-07-25"
+          assert data["report_contexts"]["bhayli_evacuation_report"]["reported_action_date"] == "2026-07-24"
+          assert data["report_contexts"]["bhayli_pump_deployment_report"]["publication_date"] == "2026-08-01"
+          assert data["report_contexts"]["bhayli_pump_deployment_report"]["reported_action_date"] == "2026-07-31"
+          records = data["search_result"]["records"]
+          assert len(records) == data["unique_scene_count"]
+          for day, count in data["reported_action_date_acquisition_counts_india"].items():
+              assert count == sum(row["start_date_india"] == day for row in records)
+          print("Bhayli 2026 ASF catalogue chronology validated; no flood extent inferred.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bhayli-sentinel1-catalogue-2026
+          path: data/raw/bhayli/sentinel1_catalog_2026_july_context.json
+          if-no-files-found: error
+      - name: Commit catalogue metadata on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/bhayli/sentinel1_catalog_2026_july_context.json
+          if git diff --cached --quiet; then
+            echo "Catalogue metadata is already current."
+          else
+            git commit -m "Add Bhayli Sentinel-1 2026 catalogue metadata"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            echo "Unable to push generated catalogue metadata after three fast-forward retries."
+            exit 1
+          fi
