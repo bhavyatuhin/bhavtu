@@ -10,6 +10,7 @@ from app.network.disruption import (
     build_graph,
     compare_routes,
     oneway_direction,
+    population_access_summary,
     route_result,
     run_scenario,
     validate_graph_topology,
@@ -438,3 +439,76 @@ def test_build_graph_excludes_restricted_access_but_keeps_endpoint_identity_audi
     assert quality["access_restricted_features"] == 1
     assert quality["routable_road_features"] == 1
     assert quality["unique_osm_node_ids"] == 3
+
+
+
+def test_population_access_uses_the_exact_disrupted_graph(tmp_path):
+    import json
+
+    graph = nx.MultiDiGraph()
+    graph.add_edge("a", "b", length_m=100.0)
+    graph.add_edge("b", "c", length_m=100.0)
+    graph.add_edge("a", "c", length_m=500.0)
+    closed = graph.copy()
+    closed.remove_edge("b", "c")
+    cells_path = tmp_path / "population_cells.json"
+    cells_path.write_text(
+        json.dumps(
+            {
+                "study_area_id": "savar",
+                "population_year": 2025,
+                "population_total": 175.0,
+                "population_source": "test fixture",
+                "cells": [
+                    {"node_id": "a", "population": 100.0, "snap_distance_m": 5.0},
+                    {"node_id": "b", "population": 50.0, "snap_distance_m": 10.0},
+                    {"node_id": "c", "population": 25.0, "snap_distance_m": 0.0},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    facilities = [{"facility_node": "c", "facility_snap_distance_m": 10.0}]
+
+    result = population_access_summary(
+        graph, closed, facilities, cells_path, study_id="savar"
+    )
+
+    assert result["status"] == "computed"
+    assert result["population_with_baseline_route"] == 175.0
+    assert result["population_with_closure_route"] == 125.0
+    assert result["population_newly_unreachable"] == 50.0
+    assert result["population_with_longer_route"] == 100.0
+    assert result["weighted_mean_nearest_healthcare_distance_baseline_m"] == 135.0
+    assert result["weighted_mean_nearest_healthcare_distance_closure_m"] == 406.0
+    assert result["weighted_mean_detour_m"] == 240.0
+
+
+def test_population_access_fails_closed_for_a_study_id_mismatch(tmp_path):
+    import json
+
+    cells_path = tmp_path / "population_cells.json"
+    cells_path.write_text(
+        json.dumps({"study_area_id": "bhayli", "cells": [{"node_id": "a", "population": 1}]}),
+        encoding="utf-8",
+    )
+    graph = nx.MultiDiGraph()
+    graph.add_node("a")
+    try:
+        population_access_summary(graph, graph.copy(), [], cells_path, study_id="savar")
+    except ValueError as exc:
+        assert "study_area_id" in str(exc)
+    else:
+        raise AssertionError("A mismatched population study area must be rejected.")
+
+
+def test_population_access_reports_missing_population_cells_as_unavailable(tmp_path):
+    graph = nx.MultiDiGraph()
+    result = population_access_summary(
+        graph, graph.copy(), [], tmp_path / "missing.json", study_id="savar"
+    )
+    assert result == {
+        "status": "unavailable",
+        "reason": "Population-cell dataset is not present in this deployment.",
+        "study_id": "savar",
+    }
