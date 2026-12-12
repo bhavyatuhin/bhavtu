@@ -17,26 +17,15 @@
 
 ## 2. Road asset and condition validation
 
-**Status: partial official asset/maintenance evidence; measured local condition and flood-time passability remain unverified.**
+**Status: official asset identity and historical inventory lengths corroborated; current pavement condition and flood-time passability remain unverified.**
 
-- Four LGED e-GP notices identify SAIRCIP Savar road packages RD-02, RD-03, RD-04 and RD-07, covering Road IDs `326723014`, `326725016`, `326725077` and `326724352`. The notices describe RCC improvements and associated drainage works, with tentative start/completion dates in 2027–2028. All four records are archived in `data/validation/road_condition_source_register.csv`.
-- These are procurement-scope records, not condition surveys, as-built certificates, completion confirmations or observations of passability. Their road IDs and chainages have not yet been crosswalked to the OSM graph.
-- RSDMS and the LGED GIS portal expose road inventory/condition attributes including IRI and maintenance history, but a dated Savar road-section extract is still not archived. No flood-time passability observations exist.
+- Four LGED e-GP SAIRCIP notices identify Road IDs `326723014`, `326725016`, `326725077` and `326724352` and specify RCC improvement/drainage works and chainages. The notices are procurement records, not completed-work evidence.
+- A separate 2017 LGED road-inventory publication independently lists the same four road codes and names, with inventory lengths of 5.45 km, 1.00 km, 1.20 km and 1.10 km respectively. The road-ID/name crosswalk to the tender notices is now archived in `data/validation/road_condition_source_register.csv`.
+- The inventory publication is historical and does not provide current pavement condition or georeferenced geometry. Tender chainages are not yet matched to OSM segments.
+- LGED RSDMS and GIS expose IRI, CVD, AADT, construction/maintenance history and road inventory reporting, but a dated Savar section-level condition export has not yet been acquired. No flood-time passability observations exist.
 
-**Next remote gate:** obtain the tender schedule and as-built/completion record, match Road ID 326725016 to the project road geometry, and acquire dated RSDMS condition fields with their survey dates and methods. Keep procurement, condition and passability as separate evidence types.
+**Next remote gate:** acquire current RSDMS/GIS geometry and dated condition fields for these four road IDs; reconcile full road lengths and tender chainages to OSM; preserve survey date and method. Keep procurement, inventory, pavement condition and passability as separate evidence types.
 
-## 2. Hardware validation
-
-**Status: pending — zero measured observations.**
-
-The hardware audit currently reports:
-- observation_count = 0
-- status = pending
-- no measured sensor calibration, complete-node power, radio-link or fail-safe observations.
-
-The CI-generated hardware report is a readiness audit, not a hardware test. Synthetic fixtures validate metric calculations only and are never device evidence.
-
-**Gate to promote:** an appropriately qualified adult/technician must carry out the bench work on the exact documented hardware revisions. Preserve raw instrument evidence, calibration references, configuration, firmware revision, timestamps and predeclared acceptance limits. Enter only actual observations in 'data/validation/hardware_validation_observations.csv'; run 'scripts/audit_hardware_validation.py'. Do not infer field reliability, outdoor protection or radio coverage from bench results.
 
 ## 3. Healthcare-facility verification
 
