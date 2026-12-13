@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import CriticalityPanel from './CriticalityPanel';
-import InterventionPanel from './InterventionPanel';
 import EvidenceValidationPanel from './EvidenceValidationPanel';
 import { buildFacilityImpactCsv, buildScenarioJson, type FacilityImpactExportRow, type ScenarioExport } from './ScenarioExport';
 import { DEPTH_SPEED_MODEL, shortestTimePath, shortestTravelTimes, speedAtStandingWaterDepth } from './FloodTransportModel';
@@ -1035,8 +1034,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <details className="details"><summary>Population model and interpretation limits</summary><p>{populationMetrics.interpretation}</p><ul>{populationMetrics.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
           <p className="network-method">Source: {populationMetrics.population_source}. Population is modelled and boundary-weighted, not a census count. Distances are network distances, not travel times; this precomputed closure is hypothetical, not an observed flood impact.</p>
         </article>}
-        <div id="intervention-screening"><InterventionPanel studyId={studyId} /></div>
-        <div id="road-criticality"><CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} /></div>
+        <CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} />
         <div id="evidence-audit"><EvidenceValidationPanel studyId={studyId} /></div>
         <div id="route-analysis" className="network-route-grid">
           <article className="network-card">
