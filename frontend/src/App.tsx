@@ -1524,7 +1524,7 @@ ro?.observe(host);
         return 'no-response';
       });
     }, 15000);
-    layer.setParams({ TIME: gfmDate } as L.WMSParams);
+    layer.setParams({ TIME: gfmDate } as unknown as L.WMSParams);
   }, [gfmDate, layerOn['gfm-observed-floods']]);
 
   /* ---- draw backend-recomputed baseline, alternative and closed-link routes ---- */
