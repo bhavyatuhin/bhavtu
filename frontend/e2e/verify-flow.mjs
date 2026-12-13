@@ -99,10 +99,15 @@ async function verifyMapLayers(studyId) {
       const text = match?.textContent ?? '';
       return /Loaded · [1-9][0-9,]* features/.test(text) || text.includes('Error');
     }, name, { timeout: 60_000 }).catch(async (error) => {
-      const status = await row.textContent();
-      const title = await row.getAttribute('title');
-      const selectedStudy = await page.getByLabel('Study region').inputValue();
-      throw new Error(`${studyId}: ${name} did not load for selected study ${selectedStudy}; row=${status}; detail=${title}; ${error.message}`);
+      const diagnostic = await page.evaluate(() => ({
+        selectedStudy: document.querySelector('[aria-label="Study region"]')?.value ?? null,
+        activeTab: Array.from(document.querySelectorAll('.tabs button')).find((item) => item.getAttribute('aria-current') === 'page')?.textContent ?? null,
+        panelOpen: document.querySelector('.panel-left')?.getAttribute('data-open') ?? null,
+        layerRows: document.querySelectorAll('.layers label').length,
+        mapHidden: document.querySelector('.map-view')?.hidden ?? null,
+        panelText: document.querySelector('.panel-left')?.textContent?.slice(0, 1200) ?? null,
+      }));
+      throw new Error(`${studyId}: ${name} did not load; diagnostic=${JSON.stringify(diagnostic)}; ${error.message}`);
     });
     const status = await row.textContent();
     assert.match(status ?? '', /Loaded · [1-9][0-9,]* features/, `${studyId}: ${name} failed to load: ${status}; detail=${await row.getAttribute('title')}`);
@@ -168,6 +173,7 @@ async function verifyMapLayers(studyId) {
 
 async function openOperations(studyId) {
   await page.getByRole('button', { name: 'Map', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('.panel-left')?.getAttribute('data-open') === 'true');
   const studySelect = page.getByLabel('Study region');
   await studySelect.waitFor({ state: 'visible' });
   await studySelect.selectOption(studyId);
