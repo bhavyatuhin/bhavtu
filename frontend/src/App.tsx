@@ -1676,7 +1676,7 @@ ro?.observe(host);
   };
 
   const layerUi = (l: LayerDef): { tone: Tone; text: string; disabled: boolean; title?: string } => {
-    if (l.wmsUrl) return { tone: 'ok', text: 'External WMS', disabled: false, title: l.hint };
+    if (l.wmsUrl) return { tone: 'ok', text: layerOn[l.id] ? 'External WMS · on' : 'External WMS · off', disabled: false, title: l.hint };
     if (l.localPath || l.staticPaths) {
       const localStudy = l.studyId;
       const staticAvailable = !!(cid && l.staticPaths?.[cid as 'savar' | 'bhayli']);
@@ -1685,8 +1685,8 @@ ro?.observe(host);
       const st = layerStatus[key];
       if (st === 'loading') return { tone: 'warn', text: 'Loading', disabled: false };
       if (st === 'error') return { tone: 'bad', text: 'Error', disabled: false, title: layerError[key] };
-      if (st === 'ready' && layerOn[l.id]) return { tone: 'ok', text: `Loaded · ${layerFeatureCount[key] ?? 0} features`, disabled: false };
-      return { tone: 'ok', text: 'Available', disabled: false, title: l.hint };
+      if (st === 'ready') return { tone: 'ok', text: `Loaded · ${layerFeatureCount[key] ?? 0} · ${layerOn[l.id] ? 'on' : 'off'}`, disabled: false, title: l.hint };
+      return { tone: 'ok', text: layerOn[l.id] ? 'Ready · on' : 'Ready · off', disabled: false, title: `Select the checkbox to display this layer. ${l.hint}` };
     }
     if (!l.api) return { tone: 'off', text: 'Not connected', disabled: true, title: l.hint };
     if (backend !== 'online') return { tone: 'off', text: backend === 'checking' ? 'Checking' : 'API only', disabled: true };
@@ -1722,14 +1722,14 @@ ro?.observe(host);
     }
     const featureCount = layerFeatureCount[key] ?? selected?.layer_feature_counts?.[l.id];
     const isEmpty = featureCount === 0 || selected?.layer_integrity?.[l.id] === 'empty';
-    if (st === 'ready' && layerOn[l.id]) {
+    if (st === 'ready') {
       return isEmpty
-        ? { tone: 'warn', text: 'Loaded — 0 features', disabled: false }
-        : { tone: 'ok', text: 'Loaded', disabled: false };
+        ? { tone: 'warn', text: `Loaded · 0 features · ${layerOn[l.id] ? 'on' : 'off'}`, disabled: false }
+        : { tone: 'ok', text: `Loaded · ${layerOn[l.id] ? 'on' : 'off'}`, disabled: false };
     }
     return isEmpty
-      ? { tone: 'warn', text: 'Available (0 features)', disabled: false }
-      : { tone: 'ok', text: 'Available', disabled: false };
+      ? { tone: 'warn', text: 'Ready · 0 features', disabled: false }
+      : { tone: 'ok', text: layerOn[l.id] ? 'Ready · on' : 'Ready · off', disabled: false, title: `Select the checkbox to display this layer. ${l.hint}` };
   };
 
   const facilityLegend = cid && rid && layerOn.facilities ? legend[layerKey(cid, rid, 'facilities')] : undefined;
