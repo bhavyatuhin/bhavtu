@@ -598,6 +598,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
   const [error, setError] = useState('');
   const [origin, setOrigin] = useState<Point>(SOURCES[studyId].origin);
   const [originText, setOriginText] = useState({ lat: String(SOURCES[studyId].origin[1]), lon: String(SOURCES[studyId].origin[0]) });
+  const [originFeedback, setOriginFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const mapHost = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const overlayRef = useRef<L.LayerGroup | null>(null);
@@ -839,8 +840,12 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
   const exportFacilityCsv = () => downloadExport('r-access-' + studyId + '-facility-impacts.csv', buildFacilityImpactCsv(exportRows), 'text/csv;charset=utf-8');
   const applyOrigin = () => {
     const lat = Number(originText.lat), lon = Number(originText.lon);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return;
+    if (!originText.lat.trim() || !originText.lon.trim() || !Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      setOriginFeedback({ type: 'error', message: 'Enter a valid latitude (−90 to 90) and longitude (−180 to 180).' });
+      return;
+    }
     setOrigin([lon, lat]);
+    setOriginFeedback({ type: 'success', message: `Origin applied at ${lat.toFixed(5)}, ${lon.toFixed(5)}. Road snapping, routes and accessibility results are recalculated for this location.` });
   };
   const depthRouteLine = routeGeometry(selectedDepthRoute as Route);
   const routeLine = routeGeometry(selectedDisrupted);
@@ -902,10 +907,11 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
         <div className="network-controls">
           <div className="network-origin">
             <strong>TRIP ORIGIN</strong>
-            <label>Latitude<input aria-label="Origin latitude" value={originText.lat} onChange={(event) => setOriginText((current) => ({ ...current, lat: event.target.value }))} /></label>
-            <label>Longitude<input aria-label="Origin longitude" value={originText.lon} onChange={(event) => setOriginText((current) => ({ ...current, lon: event.target.value }))} /></label>
+            <label>Latitude<input aria-label="Origin latitude" value={originText.lat} onChange={(event) => { setOriginText((current) => ({ ...current, lat: event.target.value })); setOriginFeedback(null); }} /></label>
+            <label>Longitude<input aria-label="Origin longitude" value={originText.lon} onChange={(event) => { setOriginText((current) => ({ ...current, lon: event.target.value })); setOriginFeedback(null); }} /></label>
             <button type="button" onClick={applyOrigin}>Set origin</button>
-            <small>Snapped to nearest road segment · {Math.round(snappedOrigin.distance)} m offset{snappedOrigin.distance > 250 ? ' · WARNING: origin is more than 250 m from mapped roads' : ''}</small>
+            <small>Snapped to nearest road segment · {Number.isFinite(snappedOrigin.distance) ? `${Math.round(snappedOrigin.distance)} m offset${snappedOrigin.distance > 250 ? ' · WARNING: origin is more than 250 m from mapped roads' : ''}` : 'No routable road snap found'}</small>
+            {originFeedback && <small className="network-origin-feedback" data-state={originFeedback.type} role="status" aria-live="polite">{originFeedback.message}</small>}
           </div>
           <div className="network-closure">
             <strong>SIMULATE FLOOD-RELATED ROAD CLOSURES</strong>
