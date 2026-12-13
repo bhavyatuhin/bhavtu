@@ -179,7 +179,13 @@ async function verifyMapLayers(studyId) {
 
 async function openOperations(studyId) {
   await page.getByRole('button', { name: 'Map', exact: true }).click();
-  await page.waitForFunction(() => document.querySelector('.panel-left')?.getAttribute('data-open') === 'true');
+  await page.waitForFunction(() => {
+    const panelOpen = document.querySelector('.panel-left')?.getAttribute('data-open') === 'true';
+    const map = document.querySelector('.map-view');
+    const host = document.querySelector('.map-host');
+    const bounds = host?.getBoundingClientRect();
+    return panelOpen && map && !map.hidden && bounds && bounds.width > 0 && bounds.height > 0;
+  });
   const studySelect = page.getByLabel('Study region');
   await studySelect.waitFor({ state: 'visible' });
   await studySelect.selectOption(studyId);
