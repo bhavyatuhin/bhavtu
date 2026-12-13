@@ -208,7 +208,7 @@ async function verifyMapLayers(studyId) {
   })) directWmsUrl.searchParams.set(key, value);
   const directResponse = await fetch(directWmsUrl);
   assert.equal(directResponse.status, 200, `${studyId}: direct live GFM GetMap request failed`);
-  assert.match(directResponse.headers.get('content-type') ?? '', /image\\/png/i, `${studyId}: direct GFM GetMap did not return PNG imagery`);
+  assert.ok((directResponse.headers.get('content-type') ?? '').toLowerCase().includes('image/png'), `${studyId}: direct GFM GetMap did not return PNG imagery`);
   const directTile = Buffer.from(await directResponse.arrayBuffer());
   assert.ok(directTile.length > 1000, `${studyId}: direct GFM GetMap image is unexpectedly empty`);
   assert.deepEqual([...directTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: direct GFM GetMap response is not a PNG image`);
