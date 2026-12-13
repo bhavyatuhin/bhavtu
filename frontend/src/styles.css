@@ -2604,6 +2604,7 @@ input.select {
 
 .network-analysis [id="hazard-screening"],
 .network-analysis [id="intervention-screening"],
+.network-analysis [id="road-criticality"],
 .network-analysis [id="network-scenario-controls"],
 .network-analysis [id="evidence-audit"],
 .network-analysis [id="route-analysis"],
