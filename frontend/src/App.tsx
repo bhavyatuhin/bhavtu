@@ -1695,7 +1695,7 @@ ro?.observe(host);
       const st = layerStatus[key];
       if (st === 'loading') return { tone: 'warn', text: 'Loading', disabled: false };
       if (st === 'error') return { tone: 'bad', text: 'Error', disabled: false, title: layerError[key] };
-      if (st === 'ready') return { tone: 'ok', text: `Loaded · ${layerFeatureCount[key] ?? 0} · ${layerOn[l.id] ? 'on' : 'off'}`, disabled: false, title: l.hint };
+      if (st === 'ready') return { tone: 'ok', text: `Loaded · ${layerFeatureCount[key] ?? 0} features · ${layerOn[l.id] ? 'on' : 'off'}`, disabled: false, title: l.hint };
       return { tone: 'ok', text: layerOn[l.id] ? 'Ready · on' : 'Ready · off', disabled: false, title: `Select the checkbox to display this layer. ${l.hint}` };
     }
     if (!l.api) return { tone: 'off', text: 'Not connected', disabled: true, title: l.hint };
