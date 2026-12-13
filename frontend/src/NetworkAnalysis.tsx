@@ -1021,7 +1021,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <details className="details"><summary>Population model and interpretation limits</summary><p>{populationMetrics.interpretation}</p><ul>{populationMetrics.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
           <p className="network-method">Source: {populationMetrics.population_source}. Population is modelled and boundary-weighted, not a census count. Distances are network distances, not travel times; this precomputed closure is hypothetical, not an observed flood impact.</p>
         </article>}
-        <CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} />
+        <div id="intervention-screening"><CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} /></div>
         <EvidenceValidationPanel studyId={studyId} />
         <div className="network-route-grid">
           <article className="network-card">
