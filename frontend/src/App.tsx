@@ -1526,26 +1526,27 @@ ro?.observe(host);
     };
   }, [scenarioMapData, basemap, backend, cid]);
 
-  /* ---- frame the study area after the map view is visible ---- */
+  /* ---- centre the map on the selected study after its view is visible ---- */
   useEffect(() => {
     const map = mapRef.current;
     if (!map || tab === 'scenarios') return;
     const frame = requestAnimationFrame(() => {
       if (mapRef.current !== map) return;
       const container = map.getContainer();
-      if (!container.isConnected) return;
+      if (!container?.isConnected) return;
       const bounds = container.getBoundingClientRect();
-      // Leaflet cannot safely reset its view while its container is hidden.
-      // The tab dependency retries framing when the map becomes visible again.
+      // Do not issue a Leaflet view reset while the map is hidden or has no size.
       if (bounds.width <= 0 || bounds.height <= 0) return;
-      if (bbox) {
-        map.fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]], { padding: [28, 28] });
-      } else if (selected?.center_lat_lng) {
-        map.setView(selected.center_lat_lng, FALLBACK.zoom);
-      }
+      const center = summary?.coverage?.center_lat_lng ?? selected?.center_lat_lng ?? [FALLBACK.lat, FALLBACK.lng];
+      map.whenReady(() => {
+        if (mapRef.current !== map || !container.isConnected) return;
+        const visible = container.getBoundingClientRect();
+        if (visible.width <= 0 || visible.height <= 0) return;
+        map.setView(center, FALLBACK.zoom, { animate: false });
+      });
     });
     return () => cancelAnimationFrame(frame);
-  }, [bbox, selected, tab]);
+  }, [summary?.coverage?.center_lat_lng, selected, tab]);
 
   /* ---- load / show / hide data layers ---- */
   useEffect(() => {
