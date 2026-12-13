@@ -290,7 +290,7 @@ describe("App", () => {
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith("/data/savar_reported_waterlogging_evidence_2023.geojson", { signal: undefined });
-      expect(within(row).getByText("Loaded · 3 · on")).toBeInTheDocument();
+      expect(within(row).getByText("Loaded · 3 features · on")).toBeInTheDocument();
     });
   });
 
@@ -358,7 +358,7 @@ describe("App", () => {
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith("/data/bhayli_tp3_tp4_waterlogging_context_2019.geojson", { signal: undefined });
-      expect(within(row).getByText("Loaded · 7 · on")).toBeInTheDocument();
+      expect(within(row).getByText("Loaded · 7 features · on")).toBeInTheDocument();
     });
   });
 
