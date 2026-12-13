@@ -1220,6 +1220,8 @@ const roomy =
   const geoRef = useRef(new Map<string, L.GeoJSON>());
   const scenarioRouteRef = useRef<L.GeoJSON | null>(null);
   const gfmLayerRef = useRef<L.TileLayer.WMS | null>(null);
+  const gfmNoResponseTimerRef = useRef<number | null>(null);
+  const gfmAppliedDateRef = useRef<string | null>(null);
   const inflightRef = useRef(new Set<string>());
   const wantRef = useRef(new Set<string>());
   const genRef = useRef(0);
@@ -1438,20 +1440,27 @@ ro?.observe(host);
     const map = mapRef.current;
     if (!map) return;
 
-    if (gfmLayerRef.current && map.hasLayer(gfmLayerRef.current)) {
-      map.removeLayer(gfmLayerRef.current);
-    }
-    gfmLayerRef.current = null;
-    setGfmError(null);
-    if (!layerOn['gfm-observed-floods']) {
+    const enabled = layerOn['gfm-observed-floods'];
+    if (!enabled) {
+      const existing = gfmLayerRef.current;
+      if (existing && map.hasLayer(existing)) map.removeLayer(existing);
+      gfmLayerRef.current = null;
+      gfmAppliedDateRef.current = null;
+      if (gfmNoResponseTimerRef.current !== null) window.clearTimeout(gfmNoResponseTimerRef.current);
+      gfmNoResponseTimerRef.current = null;
       setGfmTileStatus('off');
+      setGfmError(null);
       return;
     }
-    setGfmTileStatus('loading');
+
+    if (gfmLayerRef.current && map.hasLayer(gfmLayerRef.current)) return;
 
     const gfmDefinition = LAYERS.find((item) => item.id === 'gfm-observed-floods');
     if (!gfmDefinition?.wmsUrl || !gfmDefinition.wmsLayers) return;
-    const wmsOptions = {
+    setGfmError(null);
+    setGfmTileStatus('loading');
+
+    const layer = L.tileLayer.wms(gfmDefinition.wmsUrl, {
       layers: gfmDefinition.wmsLayers,
       format: 'image/png',
       transparent: true,
@@ -1459,33 +1468,63 @@ ro?.observe(host);
       TIME: gfmDate,
       opacity: 0.82,
       attribution: 'Flood observations &copy; Copernicus Emergency Management Service Global Flood Monitoring (GFM), Sentinel-1',
+    });
+    const scheduleNoResponse = () => {
+      if (gfmNoResponseTimerRef.current !== null) window.clearTimeout(gfmNoResponseTimerRef.current);
+      gfmNoResponseTimerRef.current = window.setTimeout(() => {
+        setGfmTileStatus((current) => {
+          if (current !== 'loading') return current;
+          setGfmError('No GFM map tile response was received within 15 seconds. The request may be delayed or unavailable; this does not indicate whether flooding is present.');
+          return 'no-response';
+        });
+      }, 15000);
     };
-    const layer = L.tileLayer.wms(gfmDefinition.wmsUrl, wmsOptions);
-    const noResponseTimer = window.setTimeout(() => {
+    const onTileError = () => {
+      setGfmTileStatus((current) => current === 'responding' || current === 'partial' ? 'partial' : 'tile-error');
+      setGfmError('A GFM map tile could not be loaded. Check the selected date, coverage and external service response.');
+    };
+    const onTileLoad = () => {
+      if (gfmNoResponseTimerRef.current !== null) window.clearTimeout(gfmNoResponseTimerRef.current);
+      gfmNoResponseTimerRef.current = null;
+      setGfmTileStatus((current) => current === 'tile-error' || current === 'partial' ? 'partial' : 'responding');
+    };
+    layer.on('tileerror', onTileError);
+    layer.on('tileload', onTileLoad);
+    layer.addTo(map);
+    gfmLayerRef.current = layer;
+    gfmAppliedDateRef.current = gfmDate;
+    scheduleNoResponse();
+    scenarioRouteRef.current?.bringToFront();
+
+    return () => {
+      if (gfmNoResponseTimerRef.current !== null) window.clearTimeout(gfmNoResponseTimerRef.current);
+      gfmNoResponseTimerRef.current = null;
+      layer.off('tileerror', onTileError);
+      layer.off('tileload', onTileLoad);
+      if (map.hasLayer(layer)) map.removeLayer(layer);
+      if (gfmLayerRef.current === layer) gfmLayerRef.current = null;
+      gfmAppliedDateRef.current = null;
+    };
+  }, [layerOn['gfm-observed-floods']]);
+
+  /* Update the WMS TIME dimension in-place; recreating GridLayer on every date
+     change can leave a detached tile layer listening to the map's viewreset. */
+  useEffect(() => {
+    const layer = gfmLayerRef.current;
+    if (!layer || !layerOn['gfm-observed-floods'] || gfmAppliedDateRef.current === gfmDate) return;
+    gfmAppliedDateRef.current = gfmDate;
+    setGfmError(null);
+    setGfmTileStatus('loading');
+    if (gfmNoResponseTimerRef.current !== null) window.clearTimeout(gfmNoResponseTimerRef.current);
+    gfmNoResponseTimerRef.current = window.setTimeout(() => {
       setGfmTileStatus((current) => {
         if (current !== 'loading') return current;
         setGfmError('No GFM map tile response was received within 15 seconds. The request may be delayed or unavailable; this does not indicate whether flooding is present.');
         return 'no-response';
       });
     }, 15000);
-    layer.on('tileerror', () => {
-      setGfmTileStatus((current) => current === 'responding' ? 'partial' : current === 'partial' ? 'partial' : 'tile-error');
-      setGfmError('A GFM map tile could not be loaded. Check the selected date, coverage and external service response.');
-    });
-    layer.on('tileload', () => {
-      setGfmTileStatus((current) => current === 'tile-error' || current === 'partial' ? 'partial' : 'responding');
-    });
-    layer.addTo(map);
-    gfmLayerRef.current = layer;
-    scenarioRouteRef.current?.bringToFront();
-
-    return () => {
-      window.clearTimeout(noResponseTimer);
-      layer.off();
-      if (map.hasLayer(layer)) map.removeLayer(layer);
-      if (gfmLayerRef.current === layer) gfmLayerRef.current = null;
-    };
-  }, [layerOn['gfm-observed-floods'], gfmDate]);
+    layer.setParams({ TIME: gfmDate });
+  }, [gfmDate, layerOn['gfm-observed-floods']]);
 
   /* ---- draw backend-recomputed baseline, alternative and closed-link routes ---- */
   useEffect(() => {
