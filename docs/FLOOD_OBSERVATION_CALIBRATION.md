@@ -89,3 +89,9 @@ Until each link is independently supported, rainfall must not be converted direc
 - Bangladesh Water Development Board hydrology portal: https://hydrology.bwdb.gov.bd/
 - BWDB water-level availability register: https://hydrology.bwdb.gov.bd/includes/water_level_data_available_print.php
 - Copernicus Global Flood Monitoring access and documentation: https://global-flood.emergency.copernicus.eu/
+
+## Copernicus GFM WMS-T integration status
+
+The application is configured to request the public Copernicus Global Flood Monitoring (GFM) temporal Web Map Service at `https://geoserver.gfm.eodc.eu/geoserver/gfm/wms`, using the documented observed-flood-extent layer `gfm:observed_flood_extent_group_layer`. The GFM WMS-T is documented as freely accessible; the separate GFM portal account is not a prerequisite for this WMS connection.
+
+In the application, the Dataset panel now reports the state of actual map-tile requests: configured/off, requesting tiles, WMS responding after a tile loads, or tile error. A responding tile is a service-response check only; it is not evidence that a flood was detected. A transparent tile can reflect no product for the selected area/date, and satellite non-detection must not be interpreted as proof of dry roads. GFM output availability depends on Sentinel-1 acquisition and processing. Local calibration and independent event validation remain outstanding.
