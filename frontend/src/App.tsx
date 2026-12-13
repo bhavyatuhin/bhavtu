@@ -1887,7 +1887,8 @@ ro?.observe(host);
                             <div className="layer-extra">
                               <label>
                                 Observation date
-                                <input type="date" value={gfmDate} onChange={(event) => setGfmDate(event.target.value)} />
+                                <input type="date" min="2015-01-01" max={isoDay(0)} value={gfmDate} onChange={(event) => setGfmDate(event.target.value)} />
+                                <small className="note">GFM archive begins 1 Jan 2015. Available dates depend on Sentinel-1 acquisitions and product processing.</small>
                               </label>
                               {gfmError && <p className="note note-bad">{gfmError}</p>}
                             </div>
