@@ -1159,7 +1159,7 @@ export default function App() {
   const [modisDate, setModisDate] = useState(() => isoDay(-1));
   const [gfmDate, setGfmDate] = useState(() => isoDay(-1));
   const [gfmError, setGfmError] = useState<string | null>(null);
-  const [gfmTileStatus, setGfmTileStatus] = useState<'off' | 'loading' | 'responding' | 'partial' | 'tile-error'>('off');
+  const [gfmTileStatus, setGfmTileStatus] = useState<'off' | 'loading' | 'responding' | 'partial' | 'tile-error' | 'no-response'>('off');
   const [layerOn, setLayerOn] = useState<Record<string, boolean>>({ 'study-area': true, roads: true, waterways: true });
 
 const roomy =
@@ -1461,6 +1461,13 @@ ro?.observe(host);
       attribution: 'Flood observations &copy; Copernicus Emergency Management Service Global Flood Monitoring (GFM), Sentinel-1',
     };
     const layer = L.tileLayer.wms(gfmDefinition.wmsUrl, wmsOptions);
+    const noResponseTimer = window.setTimeout(() => {
+      setGfmTileStatus((current) => {
+        if (current !== 'loading') return current;
+        setGfmError('No GFM map tile response was received within 15 seconds. The request may be delayed or unavailable; this does not indicate whether flooding is present.');
+        return 'no-response';
+      });
+    }, 15000);
     layer.on('tileerror', () => {
       setGfmTileStatus((current) => current === 'responding' ? 'partial' : current === 'partial' ? 'partial' : 'tile-error');
       setGfmError('A GFM map tile could not be loaded. Check the selected date, coverage and external service response.');
@@ -1473,6 +1480,7 @@ ro?.observe(host);
     scenarioRouteRef.current?.bringToFront();
 
     return () => {
+      window.clearTimeout(noResponseTimer);
       layer.off();
       if (map.hasLayer(layer)) map.removeLayer(layer);
       if (gfmLayerRef.current === layer) gfmLayerRef.current = null;
@@ -2228,7 +2236,7 @@ ro?.observe(host);
                         </li>
                         <li>
                           <span>Flood extent (GFM)</span>
-                          <Tag tone={gfmTileStatus === 'responding' ? 'ok' : gfmTileStatus === 'partial' || gfmTileStatus === 'loading' ? 'warn' : gfmTileStatus === 'tile-error' ? 'bad' : 'off'}>{gfmTileStatus === 'responding' ? 'Tiles responding' : gfmTileStatus === 'partial' ? 'Partial tile errors' : gfmTileStatus === 'tile-error' ? 'Tile error' : gfmTileStatus === 'loading' ? 'Requesting tiles' : 'WMS configured · off'}</Tag>
+                          <Tag tone={gfmTileStatus === 'responding' ? 'ok' : gfmTileStatus === 'partial' || gfmTileStatus === 'loading' || gfmTileStatus === 'no-response' ? 'warn' : gfmTileStatus === 'tile-error' ? 'bad' : 'off'}>{gfmTileStatus === 'responding' ? 'Tiles responding' : gfmTileStatus === 'partial' ? 'Partial tile errors' : gfmTileStatus === 'tile-error' ? 'Tile error' : gfmTileStatus === 'no-response' ? 'No tile response' : gfmTileStatus === 'loading' ? 'Requesting tiles' : 'WMS configured · off'}</Tag>
                         </li>
                       </ul>
                       <p className="note">Enable the Copernicus GFM observed-flood layer in Map layers to request date-specific tiles. A successful tile response confirms service connectivity, not that flooding was detected; partial tile errors indicate mixed results. Transparent tiles may mean no product is available for the selected area/date.</p>
