@@ -206,6 +206,14 @@ async function verifyMapLayers(studyId) {
     for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 0) visiblePixels += 1;
     return { width: bitmap.width, height: bitmap.height, visiblePixels, pixelCount: bitmap.width * bitmap.height };
   }, buffer.toString('base64'));
+  const studyBounds = studyBbox.split(',').map(Number);
+  const toWebMercator = (longitude, latitude) => [
+    longitude * 20037508.34 / 180,
+    Math.log(Math.tan((90 + Math.max(-85.05112878, Math.min(85.05112878, latitude))) * Math.PI / 360)) / (Math.PI / 180) * 20037508.34 / 180,
+  ];
+  const projectedMin = toWebMercator(studyBounds[0], studyBounds[1]);
+  const projectedMax = toWebMercator(studyBounds[2], studyBounds[3]);
+  const projectedStudyBbox = [...projectedMin, ...projectedMax].join(',');
   const directTimes = [...new Set([gfmDateValue, String(gfmItem.properties?.datetime ?? '')].filter(Boolean))];
   let directTile = Buffer.alloc(0);
   let pixelStats = { width: 0, height: 0, visiblePixels: 0, pixelCount: 0 };
@@ -218,8 +226,8 @@ async function verifyMapLayers(studyId) {
       REQUEST: 'GetMap',
       LAYERS: 'gfm:observed_flood_extent_group_layer',
       STYLES: '',
-      SRS: 'EPSG:4326',
-      BBOX: studyBbox,
+      SRS: 'EPSG:3857',
+      BBOX: projectedStudyBbox,
       WIDTH: '512',
       HEIGHT: '512',
       FORMAT: 'image/png',
@@ -228,8 +236,12 @@ async function verifyMapLayers(studyId) {
     })) directWmsUrl.searchParams.set(key, value);
     const directResponse = await fetch(directWmsUrl);
     assert.equal(directResponse.status, 200, `${studyId}: direct live GFM GetMap request failed for TIME=${timeValue}`);
-    assert.ok((directResponse.headers.get('content-type') ?? '').toLowerCase().includes('image/png'), `${studyId}: direct GFM GetMap did not return PNG imagery`);
-    const candidateTile = Buffer.from(await directResponse.arrayBuffer());
+    const candidateBuffer = Buffer.from(await directResponse.arrayBuffer());
+    const contentType = (directResponse.headers.get('content-type') ?? '').toLowerCase();
+    if (!contentType.includes('image/png')) {
+      throw new Error(`${studyId}: direct GFM GetMap did not return PNG imagery for TIME=${timeValue}; content-type=${contentType}; response=${candidateBuffer.toString('utf8', 0, 800)}`);
+    }
+    const candidateTile = candidateBuffer;
     assert.ok(candidateTile.length > 1000, `${studyId}: direct GFM GetMap image is unexpectedly empty`);
     assert.deepEqual([...candidateTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: direct GFM GetMap response is not a PNG image`);
     const candidateStats = await inspectPng(candidateTile);
