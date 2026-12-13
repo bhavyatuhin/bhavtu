@@ -866,8 +866,8 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = filename;
     document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
   };
-  const exportScenarioJson = () => downloadExport('r-access-' + studyId + '-scenario.json', buildScenarioJson(scenarioReport), 'application/json;charset=utf-8');
-  const exportFacilityCsv = () => downloadExport('r-access-' + studyId + '-facility-impacts.csv', buildFacilityImpactCsv(exportRows), 'text/csv;charset=utf-8');
+  const exportScenarioJson = () => downloadExport('bhavtu-' + studyId + '-scenario.json', buildScenarioJson(scenarioReport), 'application/json;charset=utf-8');
+  const exportFacilityCsv = () => downloadExport('bhavtu-' + studyId + '-facility-impacts.csv', buildFacilityImpactCsv(exportRows), 'text/csv;charset=utf-8');
   const applyOrigin = () => {
     const lat = Number(originText.lat), lon = Number(originText.lon);
     if (!originText.lat.trim() || !originText.lon.trim() || !Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
