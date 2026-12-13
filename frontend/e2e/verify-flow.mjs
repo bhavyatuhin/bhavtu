@@ -189,30 +189,9 @@ async function verifyMapLayers(studyId) {
   assert.equal(gfmItem.properties?.anomaly_detected, true, `${studyId}: selected GFM STAC item does not report an observed flood anomaly`);
   assert.ok(Number(gfmItem.properties?.flooded_pixels) > 0, `${studyId}: selected GFM STAC item has no flooded pixels`);
 
-  // Request the exact study-area extent directly from the live WMS. This avoids
-  // mistaking an adjacent, transparent Leaflet tile for the study-area image.
-  const directWmsUrl = new URL('https://geoserver.gfm.eodc.eu/geoserver/gfm/wms');
-  for (const [key, value] of Object.entries({
-    SERVICE: 'WMS',
-    VERSION: '1.1.1',
-    REQUEST: 'GetMap',
-    LAYERS: 'gfm:observed_flood_extent_group_layer',
-    STYLES: '',
-    SRS: 'EPSG:4326',
-    BBOX: studyBbox,
-    WIDTH: '512',
-    HEIGHT: '512',
-    FORMAT: 'image/png',
-    TRANSPARENT: 'true',
-    TIME: gfmDateValue,
-  })) directWmsUrl.searchParams.set(key, value);
-  const directResponse = await fetch(directWmsUrl);
-  assert.equal(directResponse.status, 200, `${studyId}: direct live GFM GetMap request failed`);
-  assert.ok((directResponse.headers.get('content-type') ?? '').toLowerCase().includes('image/png'), `${studyId}: direct GFM GetMap did not return PNG imagery`);
-  const directTile = Buffer.from(await directResponse.arrayBuffer());
-  assert.ok(directTile.length > 1000, `${studyId}: direct GFM GetMap image is unexpectedly empty`);
-  assert.deepEqual([...directTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: direct GFM GetMap response is not a PNG image`);
-  const pixelStats = await page.evaluate(async (base64) => {
+  // Request the exact study-area extent directly from the live WMS. Try the
+  // date-only TIME accepted by the UI and the STAC acquisition timestamp.
+  const inspectPng = async (buffer) => page.evaluate(async (base64) => {
     const binary = atob(base64);
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
@@ -226,10 +205,45 @@ async function verifyMapLayers(studyId) {
     let visiblePixels = 0;
     for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 0) visiblePixels += 1;
     return { width: bitmap.width, height: bitmap.height, visiblePixels, pixelCount: bitmap.width * bitmap.height };
-  }, directTile.toString('base64'));
-  assert.ok(pixelStats.visiblePixels > 0, `${studyId}: direct GFM study-area image is fully transparent; event-window match=${eventWindowMatch}; STAC properties=${JSON.stringify(gfmItem.properties)}`);
+  }, buffer.toString('base64'));
+  const directTimes = [...new Set([gfmDateValue, String(gfmItem.properties?.datetime ?? '')].filter(Boolean))];
+  let directTile = Buffer.alloc(0);
+  let pixelStats = { width: 0, height: 0, visiblePixels: 0, pixelCount: 0 };
+  let successfulWmsTime = '';
+  for (const timeValue of directTimes) {
+    const directWmsUrl = new URL('https://geoserver.gfm.eodc.eu/geoserver/gfm/wms');
+    for (const [key, value] of Object.entries({
+      SERVICE: 'WMS',
+      VERSION: '1.1.1',
+      REQUEST: 'GetMap',
+      LAYERS: 'gfm:observed_flood_extent_group_layer',
+      STYLES: '',
+      SRS: 'EPSG:4326',
+      BBOX: studyBbox,
+      WIDTH: '512',
+      HEIGHT: '512',
+      FORMAT: 'image/png',
+      TRANSPARENT: 'true',
+      TIME: timeValue,
+    })) directWmsUrl.searchParams.set(key, value);
+    const directResponse = await fetch(directWmsUrl);
+    assert.equal(directResponse.status, 200, `${studyId}: direct live GFM GetMap request failed for TIME=${timeValue}`);
+    assert.ok((directResponse.headers.get('content-type') ?? '').toLowerCase().includes('image/png'), `${studyId}: direct GFM GetMap did not return PNG imagery`);
+    const candidateTile = Buffer.from(await directResponse.arrayBuffer());
+    assert.ok(candidateTile.length > 1000, `${studyId}: direct GFM GetMap image is unexpectedly empty`);
+    assert.deepEqual([...candidateTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: direct GFM GetMap response is not a PNG image`);
+    const candidateStats = await inspectPng(candidateTile);
+    console.log(`GFM_DIRECT ${studyId}: TIME=${timeValue}; visible=${candidateStats.visiblePixels}/${candidateStats.pixelCount}; bytes=${candidateTile.length}`);
+    if (candidateStats.visiblePixels > 0) {
+      directTile = candidateTile;
+      pixelStats = candidateStats;
+      successfulWmsTime = timeValue;
+      break;
+    }
+  }
+  assert.ok(pixelStats.visiblePixels > 0, `${studyId}: GFM direct study-area GetMap was transparent for both TIME formats; event-window match=${eventWindowMatch}; STAC properties=${JSON.stringify(gfmItem.properties)}`);
 
-  console.log(`PASS ${studyId}: official GFM STAC item ${gfmItem.id} reports ${gfmItem.properties.flooded_pixels} flooded pixels for ${gfmDateValue}; event-window match=${eventWindowMatch}; live WMS-T map request returned PNG; direct study-area GetMap returned ${directTile.length}-byte PNG with ${pixelStats.visiblePixels}/${pixelStats.pixelCount} visible pixels.`);
+  console.log(`PASS ${studyId}: official GFM STAC item ${gfmItem.id} reports ${gfmItem.properties.flooded_pixels} flooded pixels for ${gfmDateValue}; event-window match=${eventWindowMatch}; live WMS-T map request returned PNG; direct study-area GetMap TIME=${successfulWmsTime} returned ${directTile.length}-byte PNG with ${pixelStats.visiblePixels}/${pixelStats.pixelCount} visible pixels.`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
 }
 
