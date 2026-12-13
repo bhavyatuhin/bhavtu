@@ -1460,7 +1460,7 @@ ro?.observe(host);
     setGfmError(null);
     setGfmTileStatus('loading');
 
-    const layer = L.tileLayer.wms(gfmDefinition.wmsUrl, {
+    const wmsOptions = {
       layers: gfmDefinition.wmsLayers,
       format: 'image/png',
       transparent: true,
@@ -1468,7 +1468,8 @@ ro?.observe(host);
       TIME: gfmDate,
       opacity: 0.82,
       attribution: 'Flood observations &copy; Copernicus Emergency Management Service Global Flood Monitoring (GFM), Sentinel-1',
-    });
+    } as L.WMSOptions;
+    const layer = L.tileLayer.wms(gfmDefinition.wmsUrl, wmsOptions);
     const scheduleNoResponse = () => {
       if (gfmNoResponseTimerRef.current !== null) window.clearTimeout(gfmNoResponseTimerRef.current);
       gfmNoResponseTimerRef.current = window.setTimeout(() => {
@@ -1523,7 +1524,7 @@ ro?.observe(host);
         return 'no-response';
       });
     }, 15000);
-    layer.setParams({ TIME: gfmDate });
+    layer.setParams({ TIME: gfmDate } as L.WMSParams);
   }, [gfmDate, layerOn['gfm-observed-floods']]);
 
   /* ---- draw backend-recomputed baseline, alternative and closed-link routes ---- */
