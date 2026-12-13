@@ -687,6 +687,10 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
     const snap = snappedNetwork.snapped.get('facility:' + facility.id);
     return { ...facility, node: snap?.node ?? '', snapMetres: snap?.distance ?? Infinity };
   }).filter((facility) => Boolean(facility.node)), [facilities, snappedNetwork]);
+  const unroutedFacilities = useMemo(
+    () => facilities.filter((facility) => !snappedNetwork.snapped.get('facility:' + facility.id)?.node),
+    [facilities, snappedNetwork],
+  );
   const baselineDistanceMap = useMemo(() => {
     if (!roads.length || !snappedOrigin.node) return new Map<string, number>();
     return shortestDistances(graph, snappedOrigin.node, new Set());
@@ -997,11 +1001,16 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           </div>
         </div>
         <div className="network-kpis">
-          <div><span>FACILITIES ANALYSED</span><strong>{routedFacilities.length}</strong></div>
+          <div><span>FACILITIES ROUTED</span><strong>{routedFacilities.length}</strong><small>of {facilities.length} loaded</small></div>
+          <div><span>FACILITIES NOT ROUTABLE</span><strong data-alert={unroutedFacilities.length > 0}>{unroutedFacilities.length}</strong></div>
           <div><span>FACILITIES DISCONNECTED</span><strong data-alert={impacted > 0}>{impacted}</strong></div>
           <div><span>FACILITIES WITH DETOUR</span><strong>{detoured}</strong></div>
-          <div><span>SIMULATED CLOSURES</span><strong>{selectedClosures.length}</strong></div>
         </div>
+        {unroutedFacilities.length > 0 && <details className="details network-unrouted-facilities">
+          <summary>Review {unroutedFacilities.length} loaded healthcare point(s) excluded from routing</summary>
+          <p>These source features loaded, but could not be assigned to a routable road-graph node. They are excluded from route and closure-impact calculations; this is not evidence that the facilities are closed.</p>
+          <ul>{unroutedFacilities.map((facility) => <li key={facility.id}>{facility.name} · {facility.category} · source ID {facility.id}</li>)}</ul>
+        </details>}
         <div className="network-export-bar">
           <div><strong>SCENARIO OUTPUT</strong><small>Export the active origin, closure selection and facility-level results</small></div>
           <div><button type="button" onClick={exportScenarioJson}>Export scenario JSON</button><button type="button" onClick={exportFacilityCsv}>Export facility CSV</button></div>
@@ -1059,7 +1068,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           </article>
         </div>
         <article className="network-card network-matrix">
-          <div className="network-card-title"><div><span>FACILITY ACCESSIBILITY IMPACT MATRIX</span><h3>Reachability before and after disruption</h3></div><small>{visibleMatrix.length} shown · {matrix.length} facilities · healthcare points</small></div>
+          <div className="network-card-title"><div><span>FACILITY ACCESSIBILITY IMPACT MATRIX</span><h3>Reachability before and after disruption</h3></div><small>{visibleMatrix.length} shown · {matrix.length} routable · {facilities.length} loaded</small></div>
           <div className="network-matrix-controls">
             <input type="search" aria-label="Search facilities" placeholder="Facility name, category or OSM ID" value={facilitySearch} onChange={(event) => setFacilitySearch(event.target.value)} />
             <select aria-label="Filter facility impacts" value={facilityFilter} onChange={(event) => setFacilityFilter(event.target.value as FacilityImpactFilter)}>
