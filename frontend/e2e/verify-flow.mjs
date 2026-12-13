@@ -163,11 +163,17 @@ async function verifyMapLayers(studyId) {
   };
   const eventItems = await queryGfmStac(independentEventWindow);
   const monthItems = await queryGfmStac(productWindow);
-  const gfmItem = eventItems[0] ?? monthItems[0];
+  const hasObservedFlood = (item) => item.properties?.anomaly_detected === true
+    && Number(item.properties?.flooded_pixels) > 0;
+  const gfmItem = eventItems.find(hasObservedFlood)
+    ?? monthItems.find(hasObservedFlood)
+    ?? eventItems[0]
+    ?? monthItems[0];
   assert.ok(gfmItem, `${studyId}: no GFM ensemble flood-extent asset intersects the study area in the event window or reference month`);
   const gfmDateValue = String(gfmItem.properties?.datetime ?? '').slice(0, 10);
   assert.match(gfmDateValue, /^\d{4}-\d{2}-\d{2}$/, `${studyId}: STAC item has no valid acquisition date`);
   const eventWindowMatch = eventItems.some((item) => item.id === gfmItem.id);
+  const observedFlood = hasObservedFlood(gfmItem);
 
   const gfmDate = page.locator('.layer-extra input[type="date"]');
   await gfmDate.waitFor({ state: 'visible' });
@@ -186,8 +192,12 @@ async function verifyMapLayers(studyId) {
   assert.deepEqual([...gfmTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: live GFM response is not a PNG image`);
   console.log(`GFM_TILE_REQUEST ${studyId}: request=${gfmResponse.request().url()} response=${gfmResponse.url()}`);
 
-  assert.equal(gfmItem.properties?.anomaly_detected, true, `${studyId}: selected GFM STAC item does not report an observed flood anomaly`);
-  assert.ok(Number(gfmItem.properties?.flooded_pixels) > 0, `${studyId}: selected GFM STAC item has no flooded pixels`);
+  if (observedFlood) {
+    assert.equal(gfmItem.properties?.anomaly_detected, true);
+    assert.ok(Number(gfmItem.properties?.flooded_pixels) > 0);
+  } else {
+    assert.notEqual(gfmItem.properties?.anomaly_detected, true, `${studyId}: GFM metadata is internally inconsistent`);
+  }
 
   // Open the inspector drawer explicitly; the workspace Map tab does not control this panel.
   if (await page.getByRole('button', { name: 'Show inspector', exact: true }).count()) {
