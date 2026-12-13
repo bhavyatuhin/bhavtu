@@ -241,7 +241,7 @@ const TABS: { id: TabId; label: string; title: string; sub: string }[] = [
   { id: 'project', label: 'Map', title: 'Study-area map', sub: 'Separate case-study boundaries and mapped infrastructure context' },
   { id: 'layers', label: 'Layers', title: 'Layers', sub: 'Data layers and connection status' },
   { id: 'measure', label: 'Measure', title: 'Measure', sub: 'Distance, area and radius on the map' },
-  { id: 'scenarios', label: 'Operations', title: 'Incident operations', sub: 'Demonstrate a human-supervised alert and access-continuity workflow' },
+  { id: 'scenarios', label: 'Network Analysis', title: 'Network & hazard analysis', sub: 'Terrain exposure screening, healthcare access, intervention priorities and disruption scenarios' },
 ];
 
 const INSP_TABS: { id: InspTab; label: string }[] = [

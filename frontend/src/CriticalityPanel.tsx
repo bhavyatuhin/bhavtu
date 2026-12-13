@@ -187,7 +187,7 @@ export default function CriticalityPanel({ studyId, onSelectLink }: { studyId: '
   const maxScore = Math.max(1, ...topLinks.map((link) => link.access_loss_population_minutes_penalty_60));
 
   return (
-    <article className="network-card criticality-panel" aria-label="Population-weighted road criticality">
+    <article id="intervention-screening" className="network-card criticality-panel" aria-label="Population-weighted road criticality and intervention screening">
       <div className="network-card-title">
         <div><span>POPULATION-WEIGHTED ROAD CRITICALITY</span><h3>Which links matter most for healthcare access?</h3></div>
         <small>{summary ? summary.generated_utc.slice(0, 10) : 'Reproducible analysis'}</small>
