@@ -97,7 +97,7 @@ async function verifyMapLayers(studyId) {
       const match = Array.from(document.querySelectorAll('.layers label'))
         .find((item) => item.textContent?.includes(layerName));
       const text = match?.textContent ?? '';
-      return /Loaded · [1-9][0-9,]* features/.test(text) || /\\bError\\b/.test(text);
+      return /Loaded · [1-9][0-9,]* features/.test(text) || text.includes('Error');
     }, name, { timeout: 60_000 }).catch(async (error) => {
       const status = await row.textContent();
       const title = await row.getAttribute('title');
