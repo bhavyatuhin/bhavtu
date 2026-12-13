@@ -930,6 +930,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
         <a href="#hazard-screening">Hazard screening</a>
         <a href="#intervention-screening">Intervention screening</a>
         <a href="#network-scenario-controls">Disruption scenarios</a>
+        <a href="#operations-workflow">Operational workflow</a>
       </nav>
       {loading && <div className="network-empty">Loading roads, facilities and terrain-derived exposure candidates…</div>}
       {error && <div className="network-error" role="alert">{error}</div>}
