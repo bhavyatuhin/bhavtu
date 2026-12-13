@@ -189,8 +189,11 @@ async function verifyMapLayers(studyId) {
   assert.equal(gfmItem.properties?.anomaly_detected, true, `${studyId}: selected GFM STAC item does not report an observed flood anomaly`);
   assert.ok(Number(gfmItem.properties?.flooded_pixels) > 0, `${studyId}: selected GFM STAC item has no flooded pixels`);
 
-  // Re-open the map inspector before switching to its Dataset tab; the tab is inert while the drawer is closed.
-  await page.getByRole('button', { name: 'Map', exact: true }).click();
+  // Open the inspector drawer explicitly; the workspace Map tab does not control this panel.
+  const inspectorToggle = page.getByRole('button', { name: /^(Show|Hide) inspector$/ });
+  if (await page.getByRole('button', { name: 'Show inspector', exact: true }).count()) {
+    await page.getByRole('button', { name: 'Show inspector', exact: true }).click();
+  }
   await page.getByRole('tab', { name: 'Dataset', exact: true }).click();
   const statusRow = page.locator('.status-list li').filter({ hasText: 'Flood extent (GFM)' });
   await statusRow.getByText('Tiles responding', { exact: true }).waitFor({ state: 'visible', timeout: 20_000 });
