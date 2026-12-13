@@ -320,7 +320,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
   };
 
   return (
-    <section className="ops-workspace" aria-label="R-ACCESS incident operations prototype">
+    <section id="operations-workflow" className="ops-workspace" aria-label="BhavTu operational workflow">
       <div className="ops-banner">
         <span className="ops-demo-dot" />
         <div>
