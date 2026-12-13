@@ -123,7 +123,7 @@ async function openOperations(studyId) {
   await studySelect.waitFor({ state: 'visible' });
   await studySelect.selectOption(studyId);
   await verifyMapLayers(studyId);
-  await page.getByRole('button', { name: 'Operations', exact: true }).click();
+  await page.getByRole('button', { name: 'Network Analysis', exact: true }).click();
 
   const workspace = page.getByRole('region', { name: 'Road network disruption analysis' });
   await workspace.waitFor({ state: 'visible' });
