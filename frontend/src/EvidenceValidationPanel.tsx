@@ -72,7 +72,7 @@ export default function EvidenceValidationPanel({ studyId }: { studyId: 'savar' 
     <section className="network-card independent-evidence-panel" aria-label="Independent event evidence validation">
       <div className="network-card-title">
         <div><span>INDEPENDENT EVENT EVIDENCE</span><h3>Observed-event validation status</h3></div>
-        <span className="independent-evidence-status">Evidence audit</span>
+        <span className="independent-evidence-status">Remote evidence only · not field validated</span>
       </div>
       {loading ? (
         <p className="network-muted">Loading source and event evidence audit…</p>
