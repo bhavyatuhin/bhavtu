@@ -137,7 +137,7 @@ async function verifyMapLayers(studyId) {
   const gfmResponse = await gfmResponsePromise;
   assert.equal(new URL(gfmResponse.url()).searchParams.get('TIME'), '2023-10-06');
   assert.equal(gfmResponse.status(), 200, 'GFM test tile endpoint did not return HTTP 200');
-  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\\/png/i);
+  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\/png/i);
 
   console.log(`PASS ${studyId}: date selection receives an HTTP 200 PNG response for GFM WMS-T TIME=2023-10-06 (stub tile; provider availability and Leaflet rendering are not asserted).`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
