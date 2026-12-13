@@ -171,11 +171,18 @@ async function verifyMapLayers(studyId) {
 
   const gfmDate = page.locator('.layer-extra input[type="date"]');
   await gfmDate.waitFor({ state: 'visible' });
+  const studyExtent = studyBbox.split(',').map(Number);
+  const studyCenter = [(studyExtent[0] + studyExtent[2]) / 2, (studyExtent[1] + studyExtent[3]) / 2];
   const gfmResponsePromise = page.waitForResponse((response) => {
     const url = new URL(response.url());
+    const tileBounds = (url.searchParams.get('BBOX') ?? '').split(',').map(Number);
+    const coversStudyCenter = tileBounds.length === 4
+      && tileBounds[0] <= studyCenter[0] && tileBounds[2] >= studyCenter[0]
+      && tileBounds[1] <= studyCenter[1] && tileBounds[3] >= studyCenter[1];
     return url.hostname === 'geoserver.gfm.eodc.eu'
       && url.pathname === '/geoserver/gfm/wms'
-      && url.searchParams.get('TIME') === gfmDateValue;
+      && url.searchParams.get('TIME') === gfmDateValue
+      && coversStudyCenter;
   }, { timeout: 60_000 });
   await gfmDate.fill(gfmDateValue);
   const gfmResponse = await gfmResponsePromise;
@@ -199,7 +206,8 @@ async function verifyMapLayers(studyId) {
     for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 0) visiblePixels += 1;
     return { width: bitmap.width, height: bitmap.height, visiblePixels, pixelCount: bitmap.width * bitmap.height };
   }, gfmTile.toString('base64'));
-  assert.ok(pixelStats.visiblePixels > 0, `${studyId}: GFM WMS returned a fully transparent tile; no observed flood pixels were rendered in this map tile`);
+  const responseBbox = new URL(gfmResponse.url()).searchParams.get('BBOX');
+  assert.ok(pixelStats.visiblePixels > 0, `${studyId}: GFM WMS returned a fully transparent study-centre tile; BBOX=${responseBbox}; event-window match=${eventWindowMatch}; STAC properties=${JSON.stringify(gfmItem.properties)}`);
 
   console.log(`PASS ${studyId}: official GFM STAC item ${gfmItem.id} supplies ensemble_flood_extent for ${gfmDateValue}; event-window match=${eventWindowMatch}; live WMS-T returned ${gfmTile.length}-byte PNG with ${pixelStats.visiblePixels}/${pixelStats.pixelCount} visible pixels; STAC metadata=${JSON.stringify(gfmItem.properties)}.`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
