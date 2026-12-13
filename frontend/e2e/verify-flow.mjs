@@ -329,7 +329,7 @@ try {
     const jsonDownloadPromise = page.waitForEvent('download');
     await workspace.getByRole('button', { name: 'Export scenario JSON' }).click();
     const jsonDownload = await jsonDownloadPromise;
-    assert.equal(jsonDownload.suggestedFilename(), `r-access-${studyId}-scenario.json`);
+    assert.equal(jsonDownload.suggestedFilename(), `bhavtu-${studyId}-scenario.json`);
     const jsonPath = await jsonDownload.path();
     assert.ok(jsonPath);
     const report = JSON.parse(await readFile(jsonPath, 'utf8'));
@@ -345,7 +345,7 @@ try {
     const csvDownloadPromise = page.waitForEvent('download');
     await workspace.getByRole('button', { name: 'Export facility CSV' }).click();
     const csvDownload = await csvDownloadPromise;
-    assert.equal(csvDownload.suggestedFilename(), `r-access-${studyId}-facility-impacts.csv`);
+    assert.equal(csvDownload.suggestedFilename(), `bhavtu-${studyId}-facility-impacts.csv`);
     const csvPath = await csvDownload.path();
     assert.ok(csvPath);
     const csv = await readFile(csvPath, 'utf8');
