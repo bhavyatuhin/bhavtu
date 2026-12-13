@@ -240,7 +240,6 @@ async function openOperations(studyId) {
   const studySelect = page.getByLabel('Study region');
   await studySelect.waitFor({ state: 'visible' });
   await studySelect.selectOption(studyId);
-  await verifyMapLayers(studyId);
   await page.getByRole('button', { name: 'Network Analysis', exact: true }).click();
 
   const workspace = page.getByRole('region', { name: 'Road network disruption analysis' });
@@ -450,6 +449,11 @@ try {
     assert.ok(csv.trim().split(/\r?\n/).length > 1, `${studyId}: CSV has no facility rows`);
 
     console.log(`PASS ${studyId}: committed roads/facilities/exposure/population loaded; closures recomputed; ${matrixRows} facilities; JSON and CSV exports verified.`);
+
+    // Keep the independent real-provider map audit after the network workflow,
+    // so an external catalogue outage cannot skip the section-order assertion.
+    await page.getByRole('button', { name: 'Map', exact: true }).click();
+    await verifyMapLayers(studyId);
   }
 
   assert.deepEqual(pageErrors, [], 'browser runtime errors occurred');
