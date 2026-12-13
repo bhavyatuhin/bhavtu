@@ -248,7 +248,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `r-access-${record.study_id}-synthetic-incident-decision-record.json`;
+    link.download = `bhavtu-${record.study_id}-synthetic-incident-decision-record.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -292,7 +292,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `r-access-${serverResult.study_id}-${serverResult.scenario_id}-server-results.${extension}`;
+    link.download = `bhavtu-${serverResult.study_id}-${serverResult.scenario_id}-server-results.${extension}`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -341,7 +341,7 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
 
       <div className="ops-heading">
         <div>
-          <p className="ops-eyebrow">R-ACCESS / INCIDENT WORKFLOW</p>
+          <p className="ops-eyebrow">BHAVTU / OPERATIONAL WORKFLOW</p>
           <h2>From water-level signal to access continuity</h2>
           <p>{studyName} · A human-supervised operational sequence</p>
         </div>
