@@ -135,6 +135,9 @@ async function verifyMapLayers(studyId) {
   await gfmDate.fill('2023-10-06');
   const gfmRequest = await gfmRequestPromise;
   assert.equal(new URL(gfmRequest.url()).searchParams.get('TIME'), '2023-10-06');
+  const gfmStatusRow = page.locator('.status-list li').filter({ hasText: 'Flood extent (GFM)' });
+  await gfmStatusRow.getByText('Tiles responding', { exact: true }).waitFor({ state: 'visible', timeout: 15_000 });
+
   console.log(`PASS ${studyId}: date selection issues a GFM WMS-T request with TIME=2023-10-06 (stub tile; provider availability not asserted).`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
 }
