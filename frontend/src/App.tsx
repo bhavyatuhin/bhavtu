@@ -1159,7 +1159,7 @@ export default function App() {
   const [modisDate, setModisDate] = useState(() => isoDay(-1));
   const [gfmDate, setGfmDate] = useState(() => isoDay(-1));
   const [gfmError, setGfmError] = useState<string | null>(null);
-  const [gfmTileStatus, setGfmTileStatus] = useState<'off' | 'loading' | 'responding' | 'tile-error'>('off');
+  const [gfmTileStatus, setGfmTileStatus] = useState<'off' | 'loading' | 'responding' | 'partial' | 'tile-error'>('off');
   const [layerOn, setLayerOn] = useState<Record<string, boolean>>({ 'study-area': true, roads: true, waterways: true });
 
 const roomy =
@@ -1462,12 +1462,11 @@ ro?.observe(host);
     };
     const layer = L.tileLayer.wms(gfmDefinition.wmsUrl, wmsOptions);
     layer.on('tileerror', () => {
-      setGfmTileStatus((current) => current === 'responding' ? current : 'tile-error');
+      setGfmTileStatus((current) => current === 'responding' ? 'partial' : current === 'partial' ? 'partial' : 'tile-error');
       setGfmError('A GFM map tile could not be loaded. Check the selected date, coverage and external service response.');
     });
     layer.on('tileload', () => {
-      setGfmTileStatus('responding');
-      setGfmError(null);
+      setGfmTileStatus((current) => current === 'tile-error' || current === 'partial' ? 'partial' : 'responding');
     });
     layer.addTo(map);
     gfmLayerRef.current = layer;
@@ -2228,10 +2227,10 @@ ro?.observe(host);
                         </li>
                         <li>
                           <span>Flood extent (GFM)</span>
-                          <Tag tone={gfmTileStatus === 'responding' ? 'ok' : gfmTileStatus === 'tile-error' ? 'bad' : gfmTileStatus === 'loading' ? 'warn' : 'off'}>{gfmTileStatus === 'responding' ? 'WMS responding' : gfmTileStatus === 'tile-error' ? 'Tile error' : gfmTileStatus === 'loading' ? 'Requesting tiles' : 'WMS configured · off'}</Tag>
+                          <Tag tone={gfmTileStatus === 'responding' ? 'ok' : gfmTileStatus === 'partial' || gfmTileStatus === 'loading' ? 'warn' : gfmTileStatus === 'tile-error' ? 'bad' : 'off'}>{gfmTileStatus === 'responding' ? 'Tiles responding' : gfmTileStatus === 'partial' ? 'Partial tile errors' : gfmTileStatus === 'tile-error' ? 'Tile error' : gfmTileStatus === 'loading' ? 'Requesting tiles' : 'WMS configured · off'}</Tag>
                         </li>
-                      <p className="note">Enable the Copernicus GFM observed-flood layer in Map layers to request date-specific tiles. “WMS responding” confirms map tiles loaded, not that flooding was detected; transparent tiles may mean no product is available for the selected area/date.</p>
                       </ul>
+                      <p className="note">Enable the Copernicus GFM observed-flood layer in Map layers to request date-specific tiles. A successful tile response confirms service connectivity, not that flooding was detected; partial tile errors indicate mixed results. Transparent tiles may mean no product is available for the selected area/date.</p>
                       {backend === 'static' && <p className="note">The workspace runs from committed GitHub GeoJSON data. Map layers and study-area selection do not depend on a backend service. Live network-scenario recomputation is not included in this static mode.</p>}
                       {backend === 'online' && catalogError && (
                         <p className="note note-bad">Dataset catalog unavailable: {catalogError}</p>
