@@ -165,6 +165,12 @@ async function openOperations(studyId) {
   assert.ok((await interventionPanel.locator('.intervention-row').count()) >= 1, studyId + ': intervention ranking did not render');
   await interventionPanel.getByText('Proposed alternative connection').waitFor({ state: 'visible' });
   await interventionPanel.getByText(/Stress-test access-loss (?:reduction|increase)/).waitFor({ state: 'visible' });
+  const evidenceReadiness = page.getByRole('region', { name: 'Evidence readiness by domain' });
+  await evidenceReadiness.waitFor({ state: 'visible', timeout: 60_000 });
+  await evidenceReadiness.getByText('Not yet acquired', { exact: true }).waitFor({ state: 'visible' });
+  await evidenceReadiness.getByText(studyId === 'savar' ? '2/2 remote matches' : '2/2 remote matches', { exact: true }).waitFor({ state: 'visible' });
+  await evidenceReadiness.getByText('not tested out of scope', { exact: true }).waitFor({ state: 'visible' });
+
   // Related scenario outputs must stay adjacent to their controls; the route
   // comparison and facility impact matrix are deliberately before population,
   // critical-road priorities and the evidence audit.
