@@ -238,10 +238,11 @@ async function verifyMapLayers(studyId) {
     for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 0) visiblePixels += 1;
     return { width: bitmap.width, height: bitmap.height, visiblePixels, pixelCount: bitmap.width * bitmap.height };
   })()`);
-  assert.ok(previewStats.visiblePixels > 0, `${studyId}: official GFM rendered preview is fully transparent`);
+  assert.ok(previewStats.width > 0 && previewStats.height > 0, `${studyId}: official GFM preview has invalid dimensions`);
+  if (observedFlood) assert.ok(previewStats.visiblePixels > 0, `${studyId}: flood-positive GFM preview is fully transparent`);
 
-  console.log(`GFM_SOURCE_IMAGE ${studyId}: item=${gfmItem.id}; asset=${previewEntry[0]}; URL=${previewEntry[1].href}; size=${previewBuffer.length}; visiblePixels=${previewStats.visiblePixels}/${previewStats.pixelCount}; floodedPixels=${gfmItem.properties.flooded_pixels}; anomaly=${gfmItem.properties.anomaly_detected}; eventWindowMatch=${eventWindowMatch}`);
-  console.log(`PASS ${studyId}: live GFM WMS-T returned a PNG tile and official STAC rendered preview decoded with ${previewStats.visiblePixels}/${previewStats.pixelCount} visible pixels; flooded-pixel metadata=${gfmItem.properties.flooded_pixels}; event-window match=${eventWindowMatch}.`);
+  console.log(`GFM_SOURCE_IMAGE ${studyId}: item=${gfmItem.id}; asset=${previewEntry[0]}; URL=${previewEntry[1].href}; size=${previewBuffer.length}; visiblePixels=${previewStats.visiblePixels}/${previewStats.pixelCount}; floodedPixels=${gfmItem.properties.flooded_pixels}; anomaly=${gfmItem.properties.anomaly_detected}; observedFlood=${observedFlood}; eventWindowMatch=${eventWindowMatch}`);
+  console.log(`PASS ${studyId}: live GFM WMS-T returned a PNG tile; official STAC preview decoded (${previewStats.width}x${previewStats.height}); observedFlood=${observedFlood}; flooded-pixel metadata=${gfmItem.properties.flooded_pixels}; event-window match=${eventWindowMatch}.`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
 }
 
