@@ -1526,16 +1526,26 @@ ro?.observe(host);
     };
   }, [scenarioMapData, basemap, backend, cid]);
 
-  /* ---- frame the study area when selected dataset or summary bounds change ---- */
+  /* ---- frame the study area after the map view is visible ---- */
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
-    if (bbox) {
-      map.fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]], { padding: [28, 28] });
-    } else if (selected?.center_lat_lng) {
-      map.setView(selected.center_lat_lng, FALLBACK.zoom);
-    }
-  }, [bbox, selected]);
+    if (!map || tab === 'scenarios') return;
+    const frame = requestAnimationFrame(() => {
+      if (mapRef.current !== map) return;
+      const container = map.getContainer();
+      if (!container.isConnected) return;
+      const bounds = container.getBoundingClientRect();
+      // Leaflet cannot safely reset its view while its container is hidden.
+      // The tab dependency retries framing when the map becomes visible again.
+      if (bounds.width <= 0 || bounds.height <= 0) return;
+      if (bbox) {
+        map.fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]], { padding: [28, 28] });
+      } else if (selected?.center_lat_lng) {
+        map.setView(selected.center_lat_lng, FALLBACK.zoom);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [bbox, selected, tab]);
 
   /* ---- load / show / hide data layers ---- */
   useEffect(() => {
