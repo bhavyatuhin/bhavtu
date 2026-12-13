@@ -132,7 +132,7 @@ async function verifyMapLayers(studyId) {
   const gfmItem = (stac.features ?? []).find((item) => item.assets?.ensemble_flood_extent?.href);
   assert.ok(gfmItem, `${studyId}: no GFM ensemble flood-extent asset intersects the study area in October 2023`);
   const gfmDateValue = String(gfmItem.properties?.datetime ?? '').slice(0, 10);
-  assert.match(gfmDateValue, /^2023-10-\\d{2}$/, `${studyId}: STAC item has no valid October 2023 acquisition date`);
+  assert.match(gfmDateValue, /^2023-10-\d{2}$/, `${studyId}: STAC item has no valid October 2023 acquisition date`);
 
   const gfmDate = page.locator('.layer-extra input[type="date"]');
   await gfmDate.waitFor({ state: 'visible' });
@@ -145,7 +145,7 @@ async function verifyMapLayers(studyId) {
   await gfmDate.fill(gfmDateValue);
   const gfmResponse = await gfmResponsePromise;
   assert.equal(gfmResponse.status(), 200, `${studyId}: live GFM WMS-T request failed`);
-  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\\/png/i, `${studyId}: live GFM did not return a PNG map tile`);
+  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\/png/i, `${studyId}: live GFM did not return a PNG map tile`);
   const gfmTile = await gfmResponse.body();
   assert.ok(gfmTile.length > 1000, `${studyId}: live GFM map tile is unexpectedly empty`);
   assert.deepEqual([...gfmTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: live GFM response is not a PNG image`);
