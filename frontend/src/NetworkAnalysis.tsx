@@ -1005,7 +1005,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <div><span>FACILITIES ROUTED</span><strong>{routedFacilities.length}</strong><small>of {facilities.length} loaded</small></div>
           <div><span>FACILITIES NOT ROUTABLE</span><strong data-alert={unroutedFacilities.length > 0}>{unroutedFacilities.length}</strong></div>
           <div><span>FACILITIES DISCONNECTED</span><strong data-alert={impacted > 0}>{impacted}</strong></div>
-          <div><span>FACILITIES WITH DETOUR</span><strong>{detoured}</strong></div>
+          <div><span>SIMULATED CLOSURES</span><strong>{selectedClosures.length}</strong></div>
         </div>
         {unroutedFacilities.length > 0 && <details className="details network-unrouted-facilities">
           <summary>Review {unroutedFacilities.length} loaded healthcare point(s) excluded from routing</summary>
