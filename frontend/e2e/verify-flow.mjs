@@ -207,7 +207,7 @@ async function verifyMapLayers(studyId) {
   assert.ok(previewEntry?.[1]?.href, `${studyId}: official GFM STAC scene has no rendered preview asset; asset keys=${Object.keys(gfmItem.assets ?? {}).join(', ')}`);
   const previewResponse = await fetch(previewEntry[1].href);
   assert.equal(previewResponse.status, 200, `${studyId}: official GFM rendered preview download failed`);
-  const previewType = (previewResponse.headers.get('content-type') ?? '').toLowerCase();
+  assert.ok(/image\\/(png|jpeg|webp)/i.test(previewType), `${studyId}: GFM preview is not an image; content-type=${previewType}`);
   assert.ok(/image\\/(png|jpeg|webp)/i.test(previewType), `${studyId}: GFM preview is not an image; content-type=${previewType}`);
   const previewBuffer = Buffer.from(await previewResponse.arrayBuffer());
   assert.ok(previewBuffer.length > 1000, `${studyId}: GFM rendered preview is unexpectedly small`);
