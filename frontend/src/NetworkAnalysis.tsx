@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import CriticalityPanel from './CriticalityPanel';
 import EvidenceValidationPanel from './EvidenceValidationPanel';
+import EvidenceReadinessPanel from './EvidenceReadinessPanel';
 import { buildFacilityImpactCsv, buildScenarioJson, type FacilityImpactExportRow, type ScenarioExport } from './ScenarioExport';
 import { DEPTH_SPEED_MODEL, shortestTimePath, shortestTravelTimes, speedAtStandingWaterDepth } from './FloodTransportModel';
 
@@ -1081,7 +1082,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <p className="network-method">Source: {populationMetrics.population_source}. Population is modelled and boundary-weighted, not a census count. Distances are network distances, not travel times; this precomputed closure is hypothetical, not an observed flood impact.</p>
         </article>}
         <CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} />
-        <div id="evidence-audit"><EvidenceValidationPanel studyId={studyId} /></div>
+        <div id="evidence-audit"><EvidenceValidationPanel studyId={studyId} /><EvidenceReadinessPanel studyId={studyId} /></div>
         <p className="network-method">Method: OSM road segments retain unique source-feature identities; selected closures remove only the matching source road segment. Condition presets use overlap-ranked intersections with stable and conditioning-sensitive terrain-flow corridors; depth-aware speeds use the cited Pregnolato et al. (2017) literature curve, transferred without local calibration. The selected depth is a user-defined scenario assumption, not measured water. Flow velocity and rainfall-to-depth hydrology are not modelled. Population cells are boundary-weighted WorldPop estimates snapped to their nearest road node by the reproducible data build; nearest-healthcare network distances are recalculated for the active closure set. This remains a hypothetical network stress test, not an observed flood impact.</p>
       </>}
     </section>
