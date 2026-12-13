@@ -197,7 +197,7 @@ export default function InterventionPanel({ studyId }: { studyId: 'savar' | 'bha
   );
 
   return (
-    <section className="network-card intervention-panel" aria-label="Healthcare access intervention optimisation">
+    <section id="intervention-screening" className="network-card intervention-panel" aria-label="Healthcare access intervention optimisation">
       <div className="network-card-title">
         <div><span>INTERVENTION OPTIMISATION</span><h3>Which modelled improvements deliver the greatest access benefit?</h3></div>
         <small>{summary ? summary.generated_utc?.slice(0, 10) ?? 'Reproducible scenarios' : 'Reproducible scenarios'}</small>
