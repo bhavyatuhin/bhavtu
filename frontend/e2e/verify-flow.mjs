@@ -143,6 +143,18 @@ async function openOperations(studyId) {
   assert.ok((await interventionPanel.locator('.intervention-row').count()) >= 1, studyId + ': intervention ranking did not render');
   await interventionPanel.getByText('Proposed alternative connection').waitFor({ state: 'visible' });
   await interventionPanel.getByText(/Stress-test access-loss (?:reduction|increase)/).waitFor({ state: 'visible' });
+  // Related scenario outputs must stay adjacent to their controls; the route
+  // comparison and facility impact matrix are deliberately before population,
+  // critical-road priorities and the evidence audit.
+  const sectionOrder = await workspace.evaluate((root) => {
+    const ids = ['network-scenario-controls', 'route-analysis', 'network-matrix', 'network-population', 'road-criticality', 'evidence-audit'];
+    return ids.map((id) => {
+      const node = root.querySelector('#' + id + ', .' + id);
+      return { id, position: node ? Array.from(root.querySelectorAll('*')).indexOf(node) : -1 };
+    });
+  });
+  assert.ok(sectionOrder.every((item) => item.position >= 0), `${studyId}: a grouped feature section is missing: ${JSON.stringify(sectionOrder)}`);
+  assert.deepEqual(sectionOrder.map((item) => item.id), ['network-scenario-controls', 'route-analysis', 'network-matrix', 'network-population', 'road-criticality', 'evidence-audit']);
   const jumpLinks = workspace.locator('.network-jump-nav a');
   assert.equal(await jumpLinks.count(), 7, `${studyId}: expected seven section shortcuts`);
   const jumpTargets = await jumpLinks.evaluateAll((links) => links.map((link) => {
