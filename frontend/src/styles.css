@@ -2556,3 +2556,67 @@ input.select {
 @media (max-width: 680px) {
   .independent-evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Network analysis section navigation: visible, spaced, and reachable while scrolling. */
+.network-jump-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  margin: 0 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.network-jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.network-jump-nav a:hover {
+  border-color: var(--signal);
+  background: rgba(92, 200, 228, 0.1);
+  color: var(--signal);
+}
+
+.network-jump-nav a:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.network-analysis [id="hazard-screening"],
+.network-analysis [id="intervention-screening"],
+.network-analysis [id="network-scenario-controls"] {
+  scroll-margin-top: 66px;
+}
+
+@media (max-width: 560px) {
+  .network-jump-nav {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .network-jump-nav a {
+    flex: 1 1 145px;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+}
