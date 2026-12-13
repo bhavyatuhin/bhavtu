@@ -8,6 +8,7 @@ const page = await browser.newPage({ acceptDownloads: true, viewport: { width: 1
 const pageErrors = [];
 
 page.on('pageerror', (error) => pageErrors.push(error.stack ?? error.message));
+page.on('console', (message) => { if (message.type() === 'error') console.log(`BROWSER_CONSOLE_ERROR ${message.text()}`); });
 page.on('framenavigated', (frame) => { if (frame === page.mainFrame()) console.log(`NAVIGATED ${frame.url()}`); });
 // Raster tiles are decorative for this workflow; skip them so the test exercises
 // the actual application/data flow without depending on a tile provider.
@@ -112,7 +113,7 @@ async function verifyMapLayers(studyId) {
         mapHidden: document.querySelector('.map-view')?.hidden ?? null,
         panelText: document.querySelector('.panel-left')?.textContent?.slice(0, 1200) ?? null,
       }));
-      throw new Error(`${studyId}: ${name} did not load; diagnostic=${JSON.stringify(diagnostic)}; ${error.message}`);
+      throw new Error(`${studyId}: ${name} did not load; diagnostic=${JSON.stringify(diagnostic)}; pageErrors=${JSON.stringify(pageErrors)}; ${error.message}`);
     });
     const status = await row.textContent();
     assert.match(status ?? '', /Loaded · [1-9][0-9,]* features/, `${studyId}: ${name} failed to load: ${status}; detail=${await row.getAttribute('title')}`);
