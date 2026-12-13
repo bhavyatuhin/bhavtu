@@ -214,7 +214,7 @@ const LAYERS: LayerDef[] = [
     api: null,
     wmsUrl: 'https://geoserver.gfm.eodc.eu/geoserver/gfm/wms',
     wmsLayers: 'gfm:observed_flood_extent_group_layer',
-    hint: 'External satellite-derived flood observations from Copernicus Global Flood Monitoring. A transparent map on a date may mean no mapped flood product for this area/date. Compare with local evidence; SAR can miss water under dense urban fabric or vegetation.',
+    hint: 'Public Copernicus Global Flood Monitoring WMS-T observed flood extent. Select a date to request Sentinel-1-derived observations. A transparent tile may mean no mapped product for that area/date; compare with local evidence.',
   },
 ];
 
@@ -363,7 +363,7 @@ const SOURCES: { name: string; what: string; href: string }[] = [
   },
   {
     name: 'Copernicus GFM flood extent',
-    what: 'Sentinel-1 observed flood extent. Needs a free GFM account, so it is not connected yet',
+    what: 'Public Copernicus GFM Sentinel-1 observed flood extent via temporal WMS; coverage depends on satellite acquisitions and product availability',
     href: 'https://portal.gfm.eodc.eu/',
   },
 ];
@@ -1159,6 +1159,7 @@ export default function App() {
   const [modisDate, setModisDate] = useState(() => isoDay(-1));
   const [gfmDate, setGfmDate] = useState(() => isoDay(-1));
   const [gfmError, setGfmError] = useState<string | null>(null);
+  const [gfmTileStatus, setGfmTileStatus] = useState<'off' | 'loading' | 'responding' | 'tile-error'>('off');
   const [layerOn, setLayerOn] = useState<Record<string, boolean>>({ 'study-area': true, roads: true, waterways: true });
 
 const roomy =
@@ -1442,7 +1443,11 @@ ro?.observe(host);
     }
     gfmLayerRef.current = null;
     setGfmError(null);
-    if (!layerOn['gfm-observed-floods']) return;
+    if (!layerOn['gfm-observed-floods']) {
+      setGfmTileStatus('off');
+      return;
+    }
+    setGfmTileStatus('loading');
 
     const gfmDefinition = LAYERS.find((item) => item.id === 'gfm-observed-floods');
     if (!gfmDefinition?.wmsUrl || !gfmDefinition.wmsLayers) return;
@@ -1456,8 +1461,14 @@ ro?.observe(host);
       attribution: 'Flood observations &copy; Copernicus Emergency Management Service Global Flood Monitoring (GFM), Sentinel-1',
     };
     const layer = L.tileLayer.wms(gfmDefinition.wmsUrl, wmsOptions);
-    layer.on('tileerror', () => setGfmError('The Copernicus GFM WMS did not return a tile. Check the date or external service availability.'));
-    layer.on('tileload', () => setGfmError(null));
+    layer.on('tileerror', () => {
+      setGfmTileStatus((current) => current === 'responding' ? current : 'tile-error');
+      setGfmError('A GFM map tile could not be loaded. Check the selected date, coverage and external service response.');
+    });
+    layer.on('tileload', () => {
+      setGfmTileStatus('responding');
+      setGfmError(null);
+    });
     layer.addTo(map);
     gfmLayerRef.current = layer;
     scenarioRouteRef.current?.bringToFront();
@@ -2217,7 +2228,7 @@ ro?.observe(host);
                         </li>
                         <li>
                           <span>Flood extent (GFM)</span>
-                          <Tag tone="warn">Pending</Tag>
+                          <Tag tone={gfmTileStatus === 'responding' ? 'ok' : gfmTileStatus === 'tile-error' ? 'bad' : gfmTileStatus === 'loading' ? 'warn' : 'off'}>{gfmTileStatus === 'responding' ? 'WMS responding' : gfmTileStatus === 'tile-error' ? 'Tile error' : gfmTileStatus === 'loading' ? 'Requesting tiles' : 'WMS configured · off'}</Tag>
                         </li>
                       </ul>
                       {backend === 'static' && <p className="note">The workspace runs from committed GitHub GeoJSON data. Map layers and study-area selection do not depend on a backend service. Live network-scenario recomputation is not included in this static mode.</p>}
