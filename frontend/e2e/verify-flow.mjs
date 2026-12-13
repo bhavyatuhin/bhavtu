@@ -11,11 +11,6 @@ page.on('pageerror', (error) => pageErrors.push(error.stack ?? error.message));
 // Raster tiles are decorative for this workflow; skip them so the test exercises
 // the actual application/data flow without depending on a tile provider.
 await page.route(/https:\/\/[^/]*tile\.openstreetmap\.org\//, (route) => route.abort());
-const transparentPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC', 'base64');
-await page.route('https://geoserver.gfm.eodc.eu/**', (route) => route.fulfill({
-  status: 200, contentType: 'image/png', body: transparentPng
-}));
-
 await page.route('**/data/processed/healthcare_intervention_optimisation_v1/**', async (route) => {
   const url = route.request().url();
   const studyId = url.includes('/savar_') ? 'savar' : 'bhayli';
@@ -125,21 +120,37 @@ async function verifyMapLayers(studyId) {
   const gfmRow = layerRow('Copernicus GFM observed flood extent');
   const gfmToggle = gfmRow.locator('input[type="checkbox"]');
   if (!(await gfmToggle.isChecked())) await gfmRow.locator('.check').click();
+  const studyBbox = studyId === 'savar' ? '90.15,23.75,90.35,23.90' : '73.10,22.20,73.30,22.40';
+  const stacUrl = new URL('https://stac.eodc.eu/api/v1/search');
+  stacUrl.searchParams.set('collections', 'GFM');
+  stacUrl.searchParams.set('bbox', studyBbox);
+  stacUrl.searchParams.set('datetime', '2023-10-01T00:00:00Z/2023-10-31T23:59:59Z');
+  stacUrl.searchParams.set('limit', '100');
+  const stacResponse = await fetch(stacUrl);
+  assert.equal(stacResponse.status, 200, `${studyId}: official GFM STAC catalogue is unavailable`);
+  const stac = await stacResponse.json();
+  const gfmItem = (stac.features ?? []).find((item) => item.assets?.ensemble_flood_extent?.href);
+  assert.ok(gfmItem, `${studyId}: no GFM ensemble flood-extent asset intersects the study area in October 2023`);
+  const gfmDateValue = String(gfmItem.properties?.datetime ?? '').slice(0, 10);
+  assert.match(gfmDateValue, /^2023-10-\\d{2}$/, `${studyId}: STAC item has no valid October 2023 acquisition date`);
+
   const gfmDate = page.locator('.layer-extra input[type="date"]');
   await gfmDate.waitFor({ state: 'visible' });
   const gfmResponsePromise = page.waitForResponse((response) => {
     const url = new URL(response.url());
     return url.hostname === 'geoserver.gfm.eodc.eu'
       && url.pathname === '/geoserver/gfm/wms'
-      && url.searchParams.get('TIME') === '2023-10-06';
-  }, { timeout: 30_000 });
-  await gfmDate.fill('2023-10-06');
+      && url.searchParams.get('TIME') === gfmDateValue;
+  }, { timeout: 60_000 });
+  await gfmDate.fill(gfmDateValue);
   const gfmResponse = await gfmResponsePromise;
-  assert.equal(new URL(gfmResponse.url()).searchParams.get('TIME'), '2023-10-06');
-  assert.equal(gfmResponse.status(), 200, 'GFM test tile endpoint did not return HTTP 200');
-  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\/png/i);
+  assert.equal(gfmResponse.status(), 200, `${studyId}: live GFM WMS-T request failed`);
+  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\\/png/i, `${studyId}: live GFM did not return a PNG map tile`);
+  const gfmTile = await gfmResponse.body();
+  assert.ok(gfmTile.length > 1000, `${studyId}: live GFM map tile is unexpectedly empty`);
+  assert.deepEqual([...gfmTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: live GFM response is not a PNG image`);
 
-  console.log(`PASS ${studyId}: date selection receives an HTTP 200 PNG response for GFM WMS-T TIME=2023-10-06 (stub tile; provider availability and Leaflet rendering are not asserted).`);
+  console.log(`PASS ${studyId}: official GFM STAC item ${gfmItem.id} supplies ensemble_flood_extent for ${gfmDateValue}; live WMS-T returned an actual PNG tile (${gfmTile.length} bytes).`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
 }
 
@@ -186,6 +197,7 @@ async function openOperations(studyId) {
     });
   });
   assert.ok(sectionOrder.every((item) => item.position >= 0), `${studyId}: a grouped feature section is missing: ${JSON.stringify(sectionOrder)}`);
+  assert.ok(sectionOrder.every((item, index) => index === 0 || sectionOrder[index - 1].position < item.position), `${studyId}: grouped sections are not in the required visual order: ${JSON.stringify(sectionOrder)}`);
   assert.deepEqual(sectionOrder.map((item) => item.id), ['network-scenario-controls', 'route-analysis', 'network-matrix', 'network-population', 'road-criticality', 'evidence-audit']);
   const jumpLinks = workspace.locator('.network-jump-nav a');
   assert.equal(await jumpLinks.count(), 7, `${studyId}: expected seven section shortcuts`);
