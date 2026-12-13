@@ -2365,6 +2365,7 @@ input.select {
 .network-origin small { display: block; margin-top: 8px; color: var(--text-faint); }
 .network-origin-feedback[data-state="success"] { color: #4cc38a; }
 .network-origin-feedback[data-state="error"] { color: #ef6b5f; }
+.network-criticality-feedback { margin: 0 0 12px; padding: 10px 12px; border: 1px solid rgba(76,195,138,.5); background: rgba(76,195,138,.08); color: #78d6a6; font-size: 12px; line-height: 1.5; scroll-margin-top: 18px; }
 .network-closure > p { color: var(--text-dim); margin: -3px 0 10px; }
 .network-candidate-search { display: grid; gap: 5px; margin: 12px 0 8px; color: var(--text-dim); font-size: 11px; }
 .network-candidate-search input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--line-strong); background: var(--bg-0); color: var(--text); }

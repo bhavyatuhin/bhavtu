@@ -599,7 +599,9 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
   const [origin, setOrigin] = useState<Point>(SOURCES[studyId].origin);
   const [originText, setOriginText] = useState({ lat: String(SOURCES[studyId].origin[1]), lon: String(SOURCES[studyId].origin[0]) });
   const [originFeedback, setOriginFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [criticalityFeedback, setCriticalityFeedback] = useState<string>('');
   const mapHost = useRef<HTMLDivElement | null>(null);
+  const scenarioControlsRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const overlayRef = useRef<L.LayerGroup | null>(null);
 
@@ -789,6 +791,29 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
     setConditionPreset('manual');
     setSelectedClosures((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key]);
   };
+  const applyCriticalityLink = (sourceKey: string) => {
+    // Criticality outputs use the same road source but carry a stable frontend key.
+    // Resolve that key against the currently loaded graph before changing scenario state.
+    let edge = roads.find((item) => item.key === sourceKey);
+    if (!edge) {
+      const parts = sourceKey.split(':');
+      if (parts.length === 5) {
+        const [osmType, wayId, u, v] = parts;
+        const endpointKey = keyFor(u, v);
+        const matches = roads.filter((item) => item.osmType === osmType && item.wayId === wayId && item.endpointKey === endpointKey);
+        if (matches.length === 1) edge = matches[0];
+      }
+    }
+    if (!edge) {
+      setCriticalityFeedback('Could not match this ranked road link to the active scenario network. No closure was applied.');
+      scenarioControlsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    setConditionPreset('manual');
+    setSelectedClosures((current) => current.includes(edge!.key) ? current : [...current, edge!.key]);
+    setCriticalityFeedback(`${edge.name || edge.highway} · OSM way ${edge.wayId} is selected as a hypothetical closure in the active scenario. Accessibility, route and population outputs are recalculated from the current origin.`);
+    scenarioControlsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const applyConditionPreset = (preset: Exclude<FloodConditionPreset, 'manual'>) => {
     setConditionPreset(preset);
     setSelectedClosures(selectFloodConditionCandidateKeys(candidateImpacts, preset));
@@ -904,7 +929,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
       {loading && <div className="network-empty">Loading roads, facilities and terrain-derived exposure candidates…</div>}
       {error && <div className="network-error" role="alert">{error}</div>}
       {!loading && !error && <>
-        <div className="network-controls">
+        <div className="network-controls" ref={scenarioControlsRef}>
           <div className="network-origin">
             <strong>TRIP ORIGIN</strong>
             <label>Latitude<input aria-label="Origin latitude" value={originText.lat} onChange={(event) => { setOriginText((current) => ({ ...current, lat: event.target.value })); setOriginFeedback(null); }} /></label>
@@ -916,6 +941,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <div className="network-closure">
             <strong>SIMULATE FLOOD-RELATED ROAD CLOSURES</strong>
             <p>Select pre-screened road links that intersect stable or sensitivity-tested flow corridors. Their access impacts are recalculated for the active origin; these are hypothetical closures, not observed floods.</p>
+            {criticalityFeedback && <p className="network-criticality-feedback" role="status" aria-live="polite">{criticalityFeedback}</p>}
             <div className="network-condition-controls" aria-label="Flood condition screening scenarios">
               <strong>FLOOD-CONDITION STRESS TEST</strong>
               <p>These presets progressively apply road-link removal rules to mapped flow-corridor intersections. They are relative exposure scenarios, not calibrated water depths or observed flood extents.</p>
@@ -979,7 +1005,7 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <details className="details"><summary>Population model and interpretation limits</summary><p>{populationMetrics.interpretation}</p><ul>{populationMetrics.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
           <p className="network-method">Source: {populationMetrics.population_source}. Population is modelled and boundary-weighted, not a census count. Distances are network distances, not travel times; this precomputed closure is hypothetical, not an observed flood impact.</p>
         </article>}
-        <CriticalityPanel studyId={studyId} onSelectLink={toggleClosure} />
+        <CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} />
         <EvidenceValidationPanel studyId={studyId} />
         <div className="network-route-grid">
           <article className="network-card">
