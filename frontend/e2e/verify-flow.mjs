@@ -143,6 +143,13 @@ async function openOperations(studyId) {
   assert.ok((await interventionPanel.locator('.intervention-row').count()) >= 1, studyId + ': intervention ranking did not render');
   await interventionPanel.getByText('Proposed alternative connection').waitFor({ state: 'visible' });
   await interventionPanel.getByText(/Stress-test access-loss (?:reduction|increase)/).waitFor({ state: 'visible' });
+  const jumpLinks = workspace.locator('.network-jump-nav a');
+  assert.equal(await jumpLinks.count(), 6, `${studyId}: expected six section shortcuts`);
+  const jumpTargets = await jumpLinks.evaluateAll((links) => links.map((link) => {
+    const id = (link.getAttribute('href') || '').slice(1);
+    return { id, exists: Boolean(id && document.getElementById(id)) };
+  }));
+  assert.ok(jumpTargets.every((target) => target.exists), `${studyId}: a section shortcut points to a missing target: ${JSON.stringify(jumpTargets)}`);
 
 
   const matrixRows = workspace.locator('.network-matrix tbody tr');
