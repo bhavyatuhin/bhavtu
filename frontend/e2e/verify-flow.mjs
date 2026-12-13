@@ -11,6 +11,11 @@ page.on('pageerror', (error) => pageErrors.push(error.stack ?? error.message));
 // Raster tiles are decorative for this workflow; skip them so the test exercises
 // the actual application/data flow without depending on a tile provider.
 await page.route(/https:\/\/[^/]*tile\.openstreetmap\.org\//, (route) => route.abort());
+const transparentPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l1sAAAAASUVORK5CYII=', 'base64');
+await page.route('https://geoserver.gfm.eodc.eu/**', (route) => route.fulfill({
+  status: 200, contentType: 'image/png', body: transparentPng
+}));
+
 await page.route('**/data/processed/healthcare_intervention_optimisation_v1/**', async (route) => {
   const url = route.request().url();
   const studyId = url.includes('/savar_') ? 'savar' : 'bhayli';
@@ -114,6 +119,22 @@ async function verifyMapLayers(studyId) {
     }
     await waitForLoaded(name);
   }
+
+  // Exercise the date-specific GFM WMS-T request without relying on the external
+  // provider. The response is a transparent test tile, not flood evidence.
+  const gfmRow = layerRow('Copernicus GFM observed flood extent');
+  const gfmToggle = gfmRow.locator('input[type="checkbox"]');
+  if (!(await gfmToggle.isChecked())) await gfmRow.locator('.check').click();
+  const gfmDate = page.locator('.layer-extra input[type="date"]');
+  await gfmDate.waitFor({ state: 'visible' });
+  await gfmDate.fill('2023-10-06');
+  const gfmRequest = await page.waitForRequest((request) => {
+    if (!request.url().includes('geoserver.gfm.eodc.eu/geoserver/gfm/wms')) return false;
+    const url = new URL(request.url());
+    return url.searchParams.get('TIME') === '2023-10-06';
+  }, { timeout: 30_000 });
+  assert.equal(new URL(gfmRequest.url()).searchParams.get('TIME'), '2023-10-06');
+  console.log(`PASS ${studyId}: date selection issues a GFM WMS-T request with TIME=2023-10-06 (stub tile; provider availability not asserted).`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
 }
 
