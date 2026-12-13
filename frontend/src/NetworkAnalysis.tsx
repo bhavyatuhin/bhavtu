@@ -926,10 +926,26 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
         <span className="network-status">{loading ? 'LOADING NETWORK' : error ? 'DATA ERROR' : `${routableRoadCount.toLocaleString()} ROUTABLE LINKS${unknownDirectionRoadCount ? ` · ${unknownDirectionRoadCount.toLocaleString()} DIRECTION-UNKNOWN EXCLUDED` : ''}`}</span>
       </header>
       <div className="network-disclaimer">SCENARIO MODEL · Road closures are hypothetical. Flow-corridor intersections indicate screening candidates, not confirmed floodwater or live road conditions. Estimated travel times use parseable OSM maxspeed tags or indicative road-class defaults, not measured traffic.</div>
+      <nav className="network-jump-nav" aria-label="Network analysis sections">
+        <a href="#hazard-screening">Hazard screening</a>
+        <a href="#intervention-screening">Intervention screening</a>
+        <a href="#network-scenario-controls">Disruption scenarios</a>
+      </nav>
       {loading && <div className="network-empty">Loading roads, facilities and terrain-derived exposure candidates…</div>}
       {error && <div className="network-error" role="alert">{error}</div>}
       {!loading && !error && <>
-        <div className="network-controls" ref={scenarioControlsRef}>
+        <section id="hazard-screening" className="network-card hazard-screening-panel" aria-label="Terrain and flood hazard exposure screening">
+          <div className="network-card-title"><div><span>HAZARD SCREENING · TERRAIN-DERIVED EVIDENCE</span><h3>Potential flood-exposure corridors</h3></div><small>Screening only · not a flood forecast</small></div>
+          <p className="network-muted">This panel screens mapped roads against DEM-derived flow-concentration corridors. Stable corridors persist across tested terrain-conditioning scenarios; sensitivity corridors vary with conditioning. These are investigation candidates, not observed inundation or confirmed flooded roads.</p>
+          <div className="network-kpis">
+            <div><span>ROAD EXPOSURE CANDIDATES</span><strong>{candidateImpacts.length.toLocaleString()}</strong></div>
+            <div><span>STABLE-FLOW CANDIDATES</span><strong>{candidateImpacts.filter((item) => item.stable).length.toLocaleString()}</strong></div>
+            <div><span>SENSITIVITY CANDIDATES</span><strong>{candidateImpacts.filter((item) => !item.stable).length.toLocaleString()}</strong></div>
+            <div><span>SELECTED FOR STRESS TEST</span><strong>{selectedClosures.length.toLocaleString()}</strong></div>
+          </div>
+          <p className="network-muted">Evidence basis: committed terrain-derived D8 flow corridors and road-intersection datasets. Rainfall is not converted into water depth; no hydraulic inundation model, measured street-water depth, or live road-condition feed is claimed. See the Layers tab for the underlying terrain and hydrology layers.</p>
+        </section>
+        <div id="network-scenario-controls" className="network-controls" ref={scenarioControlsRef}>
           <div className="network-origin">
             <strong>TRIP ORIGIN</strong>
             <label>Latitude<input aria-label="Origin latitude" value={originText.lat} onChange={(event) => { setOriginText((current) => ({ ...current, lat: event.target.value })); setOriginFeedback(null); }} /></label>
