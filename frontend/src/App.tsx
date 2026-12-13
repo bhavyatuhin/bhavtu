@@ -1664,7 +1664,9 @@ ro?.observe(host);
   const selectTab = (id: TabId) => {
     setTab(id);
     if (id === 'measure' && (tool === 'pointer' || tool === 'pan')) setTool('distance');
-    if (id === 'layers') setLeftOpen(true);
+    // Reopen the workspace panel when returning from Network Analysis so the
+    // study selector and layer controls are immediately available on the map.
+    if (id === 'project' || id === 'layers') setLeftOpen(true);
     if (id === 'scenarios') {
       setLeftOpen(false);
       setRightOpen(false);
