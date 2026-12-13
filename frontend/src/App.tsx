@@ -4,6 +4,7 @@ import L from 'leaflet';
 import type { FeatureCollection, GeoJsonObject } from 'geojson';
 import OperationsPrototype from './OperationsPrototype';
 import NetworkAnalysis from './NetworkAnalysis';
+import GfmCatalogEvidence from './GfmCatalogEvidence';
 import type { NetworkScenarioResult } from './api';
 
 /* ──────────────────────────────────────────────────────────────
@@ -2293,6 +2294,7 @@ ro?.observe(host);
                         </li>
                       </ul>
                       <p className="note">Enable the Copernicus GFM observed-flood layer in Map layers to request date-specific tiles. A successful tile response confirms service connectivity, not that flooding was detected; partial tile errors indicate mixed results. Transparent tiles may mean no product is available for the selected area/date.</p>
+                      {cid && (cid === 'savar' || cid === 'bhayli') && <GfmCatalogEvidence studyId={cid} date={gfmDate} />}
                       {backend === 'static' && <p className="note">The workspace runs from committed GitHub GeoJSON data. Map layers and study-area selection do not depend on a backend service. Live network-scenario recomputation is not included in this static mode.</p>}
                       {backend === 'online' && catalogError && (
                         <p className="note note-bad">Dataset catalog unavailable: {catalogError}</p>
