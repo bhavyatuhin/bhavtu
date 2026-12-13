@@ -127,18 +127,19 @@ async function verifyMapLayers(studyId) {
   if (!(await gfmToggle.isChecked())) await gfmRow.locator('.check').click();
   const gfmDate = page.locator('.layer-extra input[type="date"]');
   await gfmDate.waitFor({ state: 'visible' });
-  const gfmRequestPromise = page.waitForRequest((request) => {
-    if (!request.url().includes('geoserver.gfm.eodc.eu/geoserver/gfm/wms')) return false;
-    const url = new URL(request.url());
-    return url.searchParams.get('TIME') === '2023-10-06';
+  const gfmResponsePromise = page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return url.hostname === 'geoserver.gfm.eodc.eu'
+      && url.pathname === '/geoserver/gfm/wms'
+      && url.searchParams.get('TIME') === '2023-10-06';
   }, { timeout: 30_000 });
   await gfmDate.fill('2023-10-06');
-  const gfmRequest = await gfmRequestPromise;
-  assert.equal(new URL(gfmRequest.url()).searchParams.get('TIME'), '2023-10-06');
-  const gfmStatusRow = page.locator('.status-list li').filter({ hasText: 'Flood extent (GFM)' });
-  await gfmStatusRow.getByText('Tiles responding', { exact: true }).waitFor({ state: 'visible', timeout: 15_000 });
+  const gfmResponse = await gfmResponsePromise;
+  assert.equal(new URL(gfmResponse.url()).searchParams.get('TIME'), '2023-10-06');
+  assert.equal(gfmResponse.status(), 200, 'GFM test tile endpoint did not return HTTP 200');
+  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\\/png/i);
 
-  console.log(`PASS ${studyId}: date selection issues a GFM WMS-T request with TIME=2023-10-06 (stub tile; provider availability not asserted).`);
+  console.log(`PASS ${studyId}: date selection receives an HTTP 200 PNG response for GFM WMS-T TIME=2023-10-06 (stub tile; provider availability and Leaflet rendering are not asserted).`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
 }
 
