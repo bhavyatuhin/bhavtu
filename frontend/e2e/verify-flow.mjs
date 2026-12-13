@@ -8,6 +8,7 @@ const page = await browser.newPage({ acceptDownloads: true, viewport: { width: 1
 const pageErrors = [];
 
 page.on('pageerror', (error) => pageErrors.push(error.stack ?? error.message));
+page.on('framenavigated', (frame) => { if (frame === page.mainFrame()) console.log(`NAVIGATED ${frame.url()}`); });
 // Raster tiles are decorative for this workflow; skip them so the test exercises
 // the actual application/data flow without depending on a tile provider.
 await page.route(/https:\/\/[^/]*tile\.openstreetmap\.org\//, (route) => route.abort());
@@ -100,6 +101,10 @@ async function verifyMapLayers(studyId) {
       return /Loaded · [1-9][0-9,]* features/.test(text) || text.includes('Error');
     }, name, { timeout: 60_000 }).catch(async (error) => {
       const diagnostic = await page.evaluate(() => ({
+        url: location.href,
+        title: document.title,
+        readyState: document.readyState,
+        bodyText: document.body?.innerText?.slice(0, 1200) ?? null,
         selectedStudy: document.querySelector('[aria-label="Study region"]')?.value ?? null,
         activeTab: Array.from(document.querySelectorAll('.tabs button')).find((item) => item.getAttribute('aria-current') === 'page')?.textContent ?? null,
         panelOpen: document.querySelector('.panel-left')?.getAttribute('data-open') ?? null,
