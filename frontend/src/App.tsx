@@ -364,7 +364,7 @@ const SOURCES: { name: string; what: string; href: string }[] = [
   {
     name: 'Copernicus GFM flood extent',
     what: 'Public Copernicus GFM Sentinel-1 observed flood extent via temporal WMS; coverage depends on satellite acquisitions and product availability',
-    href: 'https://portal.gfm.eodc.eu/',
+    href: 'https://extwiki.eodc.eu/GFM/PUM/DataAccess/WMS-T',
   },
 ];
 
@@ -2230,6 +2230,7 @@ ro?.observe(host);
                           <span>Flood extent (GFM)</span>
                           <Tag tone={gfmTileStatus === 'responding' ? 'ok' : gfmTileStatus === 'tile-error' ? 'bad' : gfmTileStatus === 'loading' ? 'warn' : 'off'}>{gfmTileStatus === 'responding' ? 'WMS responding' : gfmTileStatus === 'tile-error' ? 'Tile error' : gfmTileStatus === 'loading' ? 'Requesting tiles' : 'WMS configured · off'}</Tag>
                         </li>
+                      <p className="note">Enable the Copernicus GFM observed-flood layer in Map layers to request date-specific tiles. “WMS responding” confirms map tiles loaded, not that flooding was detected; transparent tiles may mean no product is available for the selected area/date.</p>
                       </ul>
                       {backend === 'static' && <p className="note">The workspace runs from committed GitHub GeoJSON data. Map layers and study-area selection do not depend on a backend service. Live network-scenario recomputation is not included in this static mode.</p>}
                       {backend === 'online' && catalogError && (
