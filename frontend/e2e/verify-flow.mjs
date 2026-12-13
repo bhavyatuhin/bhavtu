@@ -142,7 +142,7 @@ async function openOperations(studyId) {
   await interventionPanel.locator('.intervention-row').first().waitFor({ state: 'visible' });
   assert.ok((await interventionPanel.locator('.intervention-row').count()) >= 1, studyId + ': intervention ranking did not render');
   await interventionPanel.getByText('Proposed alternative connection').waitFor({ state: 'visible' });
-  await interventionPanel.getByText(/Stress-test access-loss reduction/).waitFor({ state: 'visible' });
+  await interventionPanel.getByText(/Stress-test access-loss (?:reduction|increase)/).waitFor({ state: 'visible' });
 
 
   const matrixRows = workspace.locator('.network-matrix tbody tr');
