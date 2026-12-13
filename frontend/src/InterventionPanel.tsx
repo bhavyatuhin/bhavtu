@@ -237,6 +237,19 @@ export default function InterventionPanel({ studyId }: { studyId: 'savar' | 'bha
           {ranked.map((item) => {
             const b = item.benefits;
             const delta = b.change_in_population_weighted_mean_travel_time_min;
+            const stressLossChange = b.reduction_in_top_link_disruption_access_loss_person_minutes;
+            const stressUnreachableChange = b.reduction_in_top_link_disruption_newly_unreachable_population;
+            const deltaLabel = delta === null
+              ? '—'
+              : Math.abs(delta) < 0.0005
+                ? '0.000 min'
+                : (delta < 0 ? '−' : '+') + fmt(Math.abs(delta), 3) + ' min';
+            const stressLossLabel = stressLossChange < -0.5
+              ? 'Stress-test access-loss increase'
+              : 'Stress-test access-loss reduction';
+            const stressUnreachableLabel = stressUnreachableChange < -0.5
+              ? 'Stress-test newly unreachable increase'
+              : 'Stress-test newly unreachable reduction';
             const after = item.intervention_route_distribution;
             return (
               <article className="intervention-row" key={item.scenario_id}>
@@ -246,8 +259,8 @@ export default function InterventionPanel({ studyId }: { studyId: 'savar' | 'bha
                 </div>
                 <small className="intervention-scenario-id">{item.scenario_id}</small>
                 <div className="intervention-stats">
-                  <span>Reachable-only mean change* <b>{delta === null ? '—' : (delta <= 0 ? '−' : '+') + fmt(Math.abs(delta), 3) + ' min'}</b></span>
-                  <span>Population benefiting <b>{fmt(b.population_weight_benefiting_with_new_route_or_faster_access, 0)}</b></span>
+                  <span>Reachable-only mean change* <b>{deltaLabel}</b></span>
+                  <span>Population gaining route redundancy or faster access <b>{fmt(b.population_weight_benefiting_with_new_route_or_faster_access, 0)}</b></span>
                 <span>Newly reachable <b>{fmt(b.population_weight_newly_reachable, 0)}</b></span>
                 <span>Change in reachable population <b>{fmt(b.change_in_reachable_population_weight, 0)}</b></span>
                 <span>After mean travel time <b>{fmt(item.intervention_access.population_weighted_mean_travel_time_min_reachable_only, 3)} min</b></span>
@@ -255,8 +268,8 @@ export default function InterventionPanel({ studyId }: { studyId: 'savar' | 'bha
                   <span>Comparable person-minutes saved <b>{fmt(b.population_weighted_time_saved_person_minutes_comparable_reachable_origins, 0)}</b></span>
                 <span>Mean reduction among improved comparable origins <b>{fmt(b.population_weighted_mean_time_reduction_min_among_comparable_improved_origins, 3)} min</b></span>
                 <span>P50 / P90 reduction among improved origins <b>{fmt(b.population_weighted_p50_time_reduction_min_among_comparable_improved_origins, 3)} / {fmt(b.population_weighted_p90_time_reduction_min_among_comparable_improved_origins, 3)} min</b></span>
-                  <span>Stress-test access-loss reduction <b>{fmt(b.reduction_in_top_link_disruption_access_loss_person_minutes, 0)} person-min</b></span>
-                  <span>Stress-test newly unreachable reduction <b>{fmt(b.reduction_in_top_link_disruption_newly_unreachable_population, 0)}</b></span>
+                  <span>{stressLossLabel} <b>{fmt(Math.abs(stressLossChange), 0)} person-min</b></span>
+                  <span>{stressUnreachableLabel} <b>{fmt(Math.abs(stressUnreachableChange), 0)}</b></span>
                 </div>
                 <div className="intervention-route-classes">
                   <span>After: 1 route {fmt(after.single_route_population_weight, 0)}</span>
