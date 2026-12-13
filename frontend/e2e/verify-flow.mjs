@@ -127,12 +127,13 @@ async function verifyMapLayers(studyId) {
   if (!(await gfmToggle.isChecked())) await gfmRow.locator('.check').click();
   const gfmDate = page.locator('.layer-extra input[type="date"]');
   await gfmDate.waitFor({ state: 'visible' });
-  await gfmDate.fill('2023-10-06');
-  const gfmRequest = await page.waitForRequest((request) => {
+  const gfmRequestPromise = page.waitForRequest((request) => {
     if (!request.url().includes('geoserver.gfm.eodc.eu/geoserver/gfm/wms')) return false;
     const url = new URL(request.url());
     return url.searchParams.get('TIME') === '2023-10-06';
   }, { timeout: 30_000 });
+  await gfmDate.fill('2023-10-06');
+  const gfmRequest = await gfmRequestPromise;
   assert.equal(new URL(gfmRequest.url()).searchParams.get('TIME'), '2023-10-06');
   console.log(`PASS ${studyId}: date selection issues a GFM WMS-T request with TIME=2023-10-06 (stub tile; provider availability not asserted).`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
