@@ -190,7 +190,6 @@ async function verifyMapLayers(studyId) {
   assert.ok(Number(gfmItem.properties?.flooded_pixels) > 0, `${studyId}: selected GFM STAC item has no flooded pixels`);
 
   // Open the inspector drawer explicitly; the workspace Map tab does not control this panel.
-  const inspectorToggle = page.getByRole('button', { name: /^(Show|Hide) inspector$/ });
   if (await page.getByRole('button', { name: 'Show inspector', exact: true }).count()) {
     await page.getByRole('button', { name: 'Show inspector', exact: true }).click();
   }
@@ -202,7 +201,7 @@ async function verifyMapLayers(studyId) {
   // flood product. Validate the official scene's rendered preview asset instead
   // of mistaking a transparent map tile for missing source imagery.
   const previewEntry = Object.entries(gfmItem.assets ?? {}).find(([key, asset]) =>
-    /preview|rendered|quicklook/i.test(key)
+    /thumbnail|preview|rendered|quicklook/i.test(key)
     && (/^image\\//i.test(asset.type ?? '') || /\\.(png|jpe?g|webp)(?:\\?|$)/i.test(asset.href ?? '')),
   );
   assert.ok(previewEntry?.[1]?.href, `${studyId}: official GFM STAC scene has no rendered preview asset; asset keys=${Object.keys(gfmItem.assets ?? {}).join(', ')}`);
