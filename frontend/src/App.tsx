@@ -1628,6 +1628,21 @@ ro?.observe(host);
   }, [redraw]);
 
   /* ---- handlers ---- */
+  useEffect(() => {
+    if (tab === 'scenarios') return;
+    // Leaflet keeps its instance while the map view is hidden behind Operations.
+    // Recalculate its viewport after it becomes visible again to avoid a blank/black canvas.
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      mapRef.current?.invalidateSize({ pan: false });
+      secondFrame = requestAnimationFrame(() => mapRef.current?.invalidateSize({ pan: false }));
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, [tab]);
+
   const selectTab = (id: TabId) => {
     setTab(id);
     if (id === 'measure' && (tool === 'pointer' || tool === 'pan')) setTool('distance');
@@ -1913,10 +1928,10 @@ ro?.observe(host);
             </button>
           </div>
 
-          {tab === 'scenarios' ? (
+          {tab === 'scenarios' && (
             <div className="scenario-workspace"><NetworkAnalysis studyId={cid === 'bhayli' ? 'bhayli' : 'savar'} studyName={studyName} /><OperationsPrototype studyName={studyName} isBhayli={cid === 'bhayli'} apiBase={API_BASE} onScenarioResult={handleScenarioResult} /></div>
-          ) : (
-            <>
+          )}
+          <div className="map-view" hidden={tab === 'scenarios'}>
           <div className="map-frame">
             <div ref={hostRef} className="map-host" data-tool={tool} role="application" aria-label={hasStudy ? `Map of ${studyName} study area` : `Map centred near ${FALLBACK.name}, orientation only`} />
             <div className="map-progress" data-busy={busy} aria-hidden="true"><i /></div>
@@ -1988,8 +2003,7 @@ ro?.observe(host);
             <span>Active tool: {TOOL_META[tool].label}</span>
             <span>{TOOL_META[tool].hint}</span>
           </div>
-            </>
-          )}
+          </div>
         </main>
 
         {/* ───────────── Inspector ───────────── */}
