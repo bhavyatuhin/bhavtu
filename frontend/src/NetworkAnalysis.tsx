@@ -1012,30 +1012,6 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <p>These source features loaded, but could not be assigned to a routable road-graph node. They are excluded from route and closure-impact calculations; this is not evidence that the facilities are closed.</p>
           <ul>{unroutedFacilities.map((facility) => <li key={facility.id}>{facility.name} · {facility.category} · source ID {facility.id}</li>)}</ul>
         </details>}
-        <div className="network-export-bar">
-          <div><strong>SCENARIO OUTPUT</strong><small>Export the active origin, closure selection and facility-level results</small></div>
-          <div><button type="button" onClick={exportScenarioJson}>Export scenario JSON</button><button type="button" onClick={exportFacilityCsv}>Export facility CSV</button></div>
-        </div>
-        {populationMetrics && <article className="network-card network-population">
-          <div className="network-card-title"><div><span>POPULATION-WEIGHTED HEALTHCARE ACCESS · {populationMetrics.population_year}</span><h3>Active scenario population impact</h3></div><small>WorldPop model · 100 m cells</small></div>
-          {populationCells.length ? <p className="network-muted">Live recalculation from {dynamicPopulationMetrics.cellCount.toLocaleString()} boundary-weighted population cells against the currently selected road closures and mapped healthcare network.</p> : <p className="network-muted">Per-cell WorldPop weights and road-node assignments are not yet published for this study area. Showing the committed reference result until the reproducible data build publishes them.</p>}
-          <div className="network-kpis network-population-kpis">
-            <div><span>ESTIMATED STUDY POPULATION</span><strong>{Math.round(dynamicPopulationMetrics.total || populationMetrics.population_estimate_exact_boundary).toLocaleString()}</strong></div>
-            <div><span>POPULATION WITH BASELINE ROUTE</span><strong>{Math.round(populationCells.length ? dynamicPopulationMetrics.baselineReachable : populationMetrics.population_with_baseline_route).toLocaleString()}</strong><small>{((populationCells.length ? dynamicPopulationMetrics.baselineReachable : populationMetrics.population_with_baseline_route) / populationMetrics.population_estimate_exact_boundary * 100).toFixed(1)}% of modelled study population</small></div>
-            <div><span>NEWLY UNREACHABLE IN ACTIVE SCENARIO</span><strong>{Math.round(populationCells.length ? dynamicPopulationMetrics.newlyUnreachable : populationMetrics.population_newly_unreachable_under_hypothetical_closure).toLocaleString()}</strong></div>
-            <div><span>BASELINE UNREACHABLE</span><strong>{Math.round(populationCells.length ? dynamicPopulationMetrics.total - dynamicPopulationMetrics.baselineReachable : populationMetrics.baseline_unreachable_population).toLocaleString()}</strong></div>
-          </div>
-          <div className="network-route-stats">
-            <div><small>WEIGHTED MEAN NETWORK DISTANCE · BASELINE</small><b>{formatKm(dynamicPopulationMetrics.meanBaseline ?? populationMetrics.population_weighted_mean_nearest_healthcare_distance_baseline_m)}</b></div>
-            <div><small>WEIGHTED MEAN NETWORK DISTANCE · ACTIVE CLOSURES</small><b>{formatKm(dynamicPopulationMetrics.meanClosure ?? populationMetrics.population_weighted_mean_nearest_healthcare_distance_closure_m)}</b></div>
-            <div><small>POPULATION-WEIGHTED MEAN DETOUR</small><b>{formatKm(dynamicPopulationMetrics.meanDetour ?? populationMetrics.population_weighted_mean_detour_m)}</b></div>
-          </div>
-          <p className="network-route-note">{populationCells.length ? Math.round(dynamicPopulationMetrics.longerRoute).toLocaleString() + ' people have a longer nearest-healthcare route in the active scenario' : 'Reference closure: OSM way ' + populationMetrics.closure_way_id} · population-weighted P90 road snap: {Math.round(populationMetrics.population_weighted_p90_nearest_road_snap_m)} m · maximum cell snap: {Math.round(populationMetrics.maximum_population_cell_snap_distance_m)} m.</p>
-          <details className="details"><summary>Population model and interpretation limits</summary><p>{populationMetrics.interpretation}</p><ul>{populationMetrics.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
-          <p className="network-method">Source: {populationMetrics.population_source}. Population is modelled and boundary-weighted, not a census count. Distances are network distances, not travel times; this precomputed closure is hypothetical, not an observed flood impact.</p>
-        </article>}
-        <CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} />
-        <div id="evidence-audit"><EvidenceValidationPanel studyId={studyId} /></div>
         <div id="route-analysis" className="network-route-grid">
           <article className="network-card">
             <div className="network-card-title"><div><span>ROUTE COMPARISON</span><h3>Baseline vs disrupted access</h3></div><select aria-label="Facility destination" value={selected?.id ?? ''} onChange={(event) => setSelectedFacility(event.target.value)}>{facilities.map((facility) => <option key={facility.id} value={facility.id}>{facility.name}</option>)}</select></div>
@@ -1082,6 +1058,30 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
             {visibleMatrix.map((row) => <tr key={row.facility.id}><td>{row.facility.name}</td><td>{row.facility.category}</td><td>{row.beforeDistance !== undefined ? formatKm(row.beforeDistance + row.facility.snapMetres + snappedOrigin.distance) : '—'}</td><td>{row.afterDistance !== undefined ? formatKm(row.afterDistance + row.facility.snapMetres + snappedOrigin.distance) : '—'}</td><td>{row.delta === null ? '—' : row.delta > 5 ? '+' + formatKm(row.delta) : '0.00 km'}</td><td>{row.baselineMinutes === undefined ? '—' : row.baselineMinutes.toFixed(1) + ' min'}</td><td>{row.depthMinutes === undefined ? '—' : row.depthMinutes.toFixed(1) + ' min'}</td><td>{row.timeDeltaMinutes === null ? '—' : row.timeDeltaMinutes > 0.05 ? '+' + row.timeDeltaMinutes.toFixed(1) + ' min' : '0.0 min'}</td><td>{Math.round(row.facility.snapMetres)} m{row.facility.snapMetres > 250 ? ' · verify' : ''}</td><td><span data-impact={row.beforeDistance === undefined ? 'unknown' : row.afterDistance === undefined ? 'critical' : (row.delta ?? 0) > 5 ? 'detour' : 'stable'}>{row.beforeDistance === undefined ? 'NO BASELINE' : row.afterDistance === undefined ? 'DISCONNECTED' : (row.delta ?? 0) > 5 ? 'DETOUR' : 'NO CHANGE'}</span></td></tr>)}
           </tbody></table></div>
         </article>
+        <div className="network-export-bar">
+          <div><strong>SCENARIO OUTPUT</strong><small>Export the active origin, closure selection and facility-level results</small></div>
+          <div><button type="button" onClick={exportScenarioJson}>Export scenario JSON</button><button type="button" onClick={exportFacilityCsv}>Export facility CSV</button></div>
+        </div>
+        {populationMetrics && <article className="network-card network-population">
+          <div className="network-card-title"><div><span>POPULATION-WEIGHTED HEALTHCARE ACCESS · {populationMetrics.population_year}</span><h3>Active scenario population impact</h3></div><small>WorldPop model · 100 m cells</small></div>
+          {populationCells.length ? <p className="network-muted">Live recalculation from {dynamicPopulationMetrics.cellCount.toLocaleString()} boundary-weighted population cells against the currently selected road closures and mapped healthcare network.</p> : <p className="network-muted">Per-cell WorldPop weights and road-node assignments are not yet published for this study area. Showing the committed reference result until the reproducible data build publishes them.</p>}
+          <div className="network-kpis network-population-kpis">
+            <div><span>ESTIMATED STUDY POPULATION</span><strong>{Math.round(dynamicPopulationMetrics.total || populationMetrics.population_estimate_exact_boundary).toLocaleString()}</strong></div>
+            <div><span>POPULATION WITH BASELINE ROUTE</span><strong>{Math.round(populationCells.length ? dynamicPopulationMetrics.baselineReachable : populationMetrics.population_with_baseline_route).toLocaleString()}</strong><small>{((populationCells.length ? dynamicPopulationMetrics.baselineReachable : populationMetrics.population_with_baseline_route) / populationMetrics.population_estimate_exact_boundary * 100).toFixed(1)}% of modelled study population</small></div>
+            <div><span>NEWLY UNREACHABLE IN ACTIVE SCENARIO</span><strong>{Math.round(populationCells.length ? dynamicPopulationMetrics.newlyUnreachable : populationMetrics.population_newly_unreachable_under_hypothetical_closure).toLocaleString()}</strong></div>
+            <div><span>BASELINE UNREACHABLE</span><strong>{Math.round(populationCells.length ? dynamicPopulationMetrics.total - dynamicPopulationMetrics.baselineReachable : populationMetrics.baseline_unreachable_population).toLocaleString()}</strong></div>
+          </div>
+          <div className="network-route-stats">
+            <div><small>WEIGHTED MEAN NETWORK DISTANCE · BASELINE</small><b>{formatKm(dynamicPopulationMetrics.meanBaseline ?? populationMetrics.population_weighted_mean_nearest_healthcare_distance_baseline_m)}</b></div>
+            <div><small>WEIGHTED MEAN NETWORK DISTANCE · ACTIVE CLOSURES</small><b>{formatKm(dynamicPopulationMetrics.meanClosure ?? populationMetrics.population_weighted_mean_nearest_healthcare_distance_closure_m)}</b></div>
+            <div><small>POPULATION-WEIGHTED MEAN DETOUR</small><b>{formatKm(dynamicPopulationMetrics.meanDetour ?? populationMetrics.population_weighted_mean_detour_m)}</b></div>
+          </div>
+          <p className="network-route-note">{populationCells.length ? Math.round(dynamicPopulationMetrics.longerRoute).toLocaleString() + ' people have a longer nearest-healthcare route in the active scenario' : 'Reference closure: OSM way ' + populationMetrics.closure_way_id} · population-weighted P90 road snap: {Math.round(populationMetrics.population_weighted_p90_nearest_road_snap_m)} m · maximum cell snap: {Math.round(populationMetrics.maximum_population_cell_snap_distance_m)} m.</p>
+          <details className="details"><summary>Population model and interpretation limits</summary><p>{populationMetrics.interpretation}</p><ul>{populationMetrics.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></details>
+          <p className="network-method">Source: {populationMetrics.population_source}. Population is modelled and boundary-weighted, not a census count. Distances are network distances, not travel times; this precomputed closure is hypothetical, not an observed flood impact.</p>
+        </article>}
+        <CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} />
+        <div id="evidence-audit"><EvidenceValidationPanel studyId={studyId} /></div>
         <p className="network-method">Method: OSM road segments retain unique source-feature identities; selected closures remove only the matching source road segment. Condition presets use overlap-ranked intersections with stable and conditioning-sensitive terrain-flow corridors; depth-aware speeds use the cited Pregnolato et al. (2017) literature curve, transferred without local calibration. The selected depth is a user-defined scenario assumption, not measured water. Flow velocity and rainfall-to-depth hydrology are not modelled. Population cells are boundary-weighted WorldPop estimates snapped to their nearest road node by the reproducible data build; nearest-healthcare network distances are recalculated for the active closure set. This remains a hypothetical network stress test, not an observed flood impact.</p>
       </>}
     </section>
