@@ -295,7 +295,7 @@ describe("App", () => {
   });
 
 
-  it("keeps the Leaflet map mounted when switching to Operations and back", async () => {
+  it("keeps the Leaflet map mounted when switching to Network Analysis and back", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       mockResponse({ type: "FeatureCollection", features: [] }),
     );
@@ -307,8 +307,8 @@ describe("App", () => {
     const mapView = mapHost.closest(".map-view") as HTMLElement;
     expect(mapView.hidden).toBe(false);
 
-    fireEvent.click(screen.getByRole("button", { name: "Operations" }));
-    expect(await screen.findByText("Incident operations")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Network Analysis" }));
+    expect(await screen.findByText("Network & hazard analysis")).toBeInTheDocument();
     expect(mapView.hidden).toBe(true);
     expect(mapHost.isConnected).toBe(true);
 
