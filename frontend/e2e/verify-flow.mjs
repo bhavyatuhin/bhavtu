@@ -173,12 +173,18 @@ async function verifyMapLayers(studyId) {
   await gfmDate.waitFor({ state: 'visible' });
   const studyExtent = studyBbox.split(',').map(Number);
   const studyCenter = [(studyExtent[0] + studyExtent[2]) / 2, (studyExtent[1] + studyExtent[3]) / 2];
+  const projectedCenter = [
+    studyCenter[0] * 20037508.34 / 180,
+    Math.log(Math.tan((90 + Math.max(-85.05112878, Math.min(85.05112878, studyCenter[1]))) * Math.PI / 360)) / (Math.PI / 180) * 20037508.34 / 180,
+  ];
   const gfmResponsePromise = page.waitForResponse((response) => {
     const url = new URL(response.url());
     const tileBounds = (url.searchParams.get('BBOX') ?? '').split(',').map(Number);
-    const coversStudyCenter = tileBounds.length === 4
-      && tileBounds[0] <= studyCenter[0] && tileBounds[2] >= studyCenter[0]
-      && tileBounds[1] <= studyCenter[1] && tileBounds[3] >= studyCenter[1];
+    if (tileBounds.length !== 4 || tileBounds.some((value) => !Number.isFinite(value))) return false;
+    const projected = Math.max(...tileBounds.map(Math.abs)) > 1000;
+    const center = projected ? projectedCenter : studyCenter;
+    const coversStudyCenter = tileBounds[0] <= center[0] && tileBounds[2] >= center[0]
+      && tileBounds[1] <= center[1] && tileBounds[3] >= center[1];
     return url.hostname === 'geoserver.gfm.eodc.eu'
       && url.pathname === '/geoserver/gfm/wms'
       && url.searchParams.get('TIME') === gfmDateValue
