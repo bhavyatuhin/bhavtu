@@ -2634,3 +2634,23 @@ input.select {
     padding-inline: 8px;
   }
 }
+
+/* Official GFM catalogue preview: source imagery is shown separately from WMS tile status. */
+.gfm-catalog-evidence {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-1);
+}
+.gfm-catalog-evidence .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gfm-catalog-evidence strong { color: var(--text); font-size: 11px; }
+.gfm-catalog-evidence .note { margin: 0; }
+.gfm-catalog-evidence a { color: var(--signal); font-size: 11px; overflow-wrap: anywhere; }
+.gfm-preview-link { display: grid; gap: 5px; text-decoration: none; }
+.gfm-preview-link img { display: block; width: 100%; max-height: 210px; object-fit: contain; border: 1px solid var(--line); border-radius: 5px; background: #101820; }
+.mini-status { flex: 0 0 auto; padding: 3px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-dim); font: 9px var(--font-data); }
+.mini-status.ready { color: #8ed5b4; border-color: rgba(92, 190, 140, .35); }
+.mini-status.error { color: #f0a0a0; border-color: rgba(230, 100, 100, .35); }
