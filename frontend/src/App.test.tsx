@@ -295,6 +295,28 @@ describe("App", () => {
   });
 
 
+  it("keeps the Leaflet map mounted when switching to Operations and back", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      mockResponse({ type: "FeatureCollection", features: [] }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+
+    const mapHost = await screen.findByRole("application", { name: /Map of Savar/ });
+    const mapView = mapHost.closest(".map-view") as HTMLElement;
+    expect(mapView.hidden).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "Operations" }));
+    expect(await screen.findByText("Incident operations")).toBeInTheDocument();
+    expect(mapView.hidden).toBe(true);
+    expect(mapHost.isConnected).toBe(true);
+
+    fireEvent.click(screen.getByRole("button", { name: "Map" }));
+    await waitFor(() => expect(mapView.hidden).toBe(false));
+    expect(screen.getByRole("application", { name: /Map of Savar/ })).toBe(mapHost);
+  });
+
   it("loads the Bhayli TP-3 and TP-4 reported waterlogging context separately from confirmed flood evidence", async () => {
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       if (input.endsWith("/api/health")) return Promise.resolve(mockResponse({ status: "ok" }));
