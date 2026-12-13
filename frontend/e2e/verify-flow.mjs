@@ -144,18 +144,30 @@ async function verifyMapLayers(studyId) {
   const gfmToggle = gfmRow.locator('input[type="checkbox"]');
   if (!(await gfmToggle.isChecked())) await gfmRow.locator('.check').click();
   const studyBbox = studyId === 'savar' ? '90.15,23.75,90.35,23.90' : '73.10,22.20,73.30,22.40';
-  const stacUrl = new URL('https://stac.eodc.eu/api/v1/search');
-  stacUrl.searchParams.set('collections', 'GFM');
-  stacUrl.searchParams.set('bbox', studyBbox);
-  stacUrl.searchParams.set('datetime', '2023-10-01T00:00:00Z/2023-10-31T23:59:59Z');
-  stacUrl.searchParams.set('limit', '100');
-  const stacResponse = await fetch(stacUrl);
-  assert.equal(stacResponse.status, 200, `${studyId}: official GFM STAC catalogue is unavailable`);
-  const stac = await stacResponse.json();
-  const gfmItem = (stac.features ?? []).find((item) => item.assets?.ensemble_flood_extent?.href);
-  assert.ok(gfmItem, `${studyId}: no GFM ensemble flood-extent asset intersects the study area in October 2023`);
+  const independentEventWindow = studyId === 'savar'
+    ? '2023-10-05T00:00:00Z/2023-10-08T23:59:59Z'
+    : '2024-07-22T00:00:00Z/2024-07-28T23:59:59Z';
+  const productWindow = studyId === 'savar'
+    ? '2023-10-01T00:00:00Z/2023-10-31T23:59:59Z'
+    : '2024-07-01T00:00:00Z/2024-07-31T23:59:59Z';
+  const queryGfmStac = async (datetime) => {
+    const url = new URL('https://stac.eodc.eu/api/v1/search');
+    url.searchParams.set('collections', 'GFM');
+    url.searchParams.set('bbox', studyBbox);
+    url.searchParams.set('datetime', datetime);
+    url.searchParams.set('limit', '100');
+    const response = await fetch(url);
+    assert.equal(response.status, 200, `${studyId}: official GFM STAC catalogue is unavailable`);
+    const result = await response.json();
+    return (result.features ?? []).filter((item) => item.assets?.ensemble_flood_extent?.href);
+  };
+  const eventItems = await queryGfmStac(independentEventWindow);
+  const monthItems = await queryGfmStac(productWindow);
+  const gfmItem = eventItems[0] ?? monthItems[0];
+  assert.ok(gfmItem, `${studyId}: no GFM ensemble flood-extent asset intersects the study area in the event window or reference month`);
   const gfmDateValue = String(gfmItem.properties?.datetime ?? '').slice(0, 10);
-  assert.match(gfmDateValue, /^2023-10-\d{2}$/, `${studyId}: STAC item has no valid October 2023 acquisition date`);
+  assert.match(gfmDateValue, /^\\d{4}-\\d{2}-\\d{2}$/, `${studyId}: STAC item has no valid acquisition date`);
+  const eventWindowMatch = eventItems.some((item) => item.id === gfmItem.id);
 
   const gfmDate = page.locator('.layer-extra input[type="date"]');
   await gfmDate.waitFor({ state: 'visible' });
@@ -168,12 +180,28 @@ async function verifyMapLayers(studyId) {
   await gfmDate.fill(gfmDateValue);
   const gfmResponse = await gfmResponsePromise;
   assert.equal(gfmResponse.status(), 200, `${studyId}: live GFM WMS-T request failed`);
-  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\/png/i, `${studyId}: live GFM did not return a PNG map tile`);
+  assert.match(gfmResponse.headers()['content-type'] ?? '', /image\\/png/i, `${studyId}: live GFM did not return a PNG map tile`);
   const gfmTile = await gfmResponse.body();
   assert.ok(gfmTile.length > 1000, `${studyId}: live GFM map tile is unexpectedly empty`);
   assert.deepEqual([...gfmTile.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${studyId}: live GFM response is not a PNG image`);
+  const pixelStats = await page.evaluate(async (base64) => {
+    const binary = atob(base64);
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw new Error('Canvas 2D context is unavailable for GFM tile inspection');
+    context.drawImage(bitmap, 0, 0);
+    const pixels = context.getImageData(0, 0, bitmap.width, bitmap.height).data;
+    let visiblePixels = 0;
+    for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 0) visiblePixels += 1;
+    return { width: bitmap.width, height: bitmap.height, visiblePixels, pixelCount: bitmap.width * bitmap.height };
+  }, gfmTile.toString('base64'));
+  assert.ok(pixelStats.visiblePixels > 0, `${studyId}: GFM WMS returned a fully transparent tile; no observed flood pixels were rendered in this map tile`);
 
-  console.log(`PASS ${studyId}: official GFM STAC item ${gfmItem.id} supplies ensemble_flood_extent for ${gfmDateValue}; live WMS-T returned an actual PNG tile (${gfmTile.length} bytes).`);
+  console.log(`PASS ${studyId}: official GFM STAC item ${gfmItem.id} supplies ensemble_flood_extent for ${gfmDateValue}; event-window match=${eventWindowMatch}; live WMS-T returned ${gfmTile.length}-byte PNG with ${pixelStats.visiblePixels}/${pixelStats.pixelCount} visible pixels; STAC metadata=${JSON.stringify(gfmItem.properties)}.`);
   console.log(`PASS ${studyId}: study boundary, roads, intersections, facilities, stable-flow and sensitivity-flow layers loaded from committed GeoJSON.`);
 }
 
