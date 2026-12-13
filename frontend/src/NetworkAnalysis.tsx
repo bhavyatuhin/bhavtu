@@ -933,11 +933,11 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
       <div className="network-disclaimer">SCENARIO MODEL · Road closures are hypothetical. Flow-corridor intersections indicate screening candidates, not confirmed floodwater or live road conditions. Estimated travel times use parseable OSM maxspeed tags or indicative road-class defaults, not measured traffic.</div>
       <nav className="network-jump-nav" aria-label="Network analysis sections">
         <a href="#hazard-screening">Hazard screening</a>
-        <a href="#intervention-screening">Intervention options</a>
-        <a href="#road-criticality">Critical roads</a>
         <a href="#network-scenario-controls">Disruption scenarios</a>
-        <a href="#evidence-audit">Evidence audit</a>
         <a href="#route-analysis">Route comparison</a>
+        <a href="#road-criticality">Critical roads</a>
+        <a href="#intervention-screening">Intervention options</a>
+        <a href="#evidence-audit">Evidence audit</a>
         <a href="#operations-workflow">Operational workflow</a>
       </nav>
       {loading && <div className="network-empty">Loading roads, facilities and terrain-derived exposure candidates…</div>}
