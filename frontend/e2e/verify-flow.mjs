@@ -202,14 +202,13 @@ async function verifyMapLayers(studyId) {
   // of mistaking a transparent map tile for missing source imagery.
   const previewEntry = Object.entries(gfmItem.assets ?? {}).find(([key, asset]) =>
     /thumbnail|preview|rendered|quicklook/i.test(key)
-    && (/^image\\//i.test(asset.type ?? '') || /\\.(png|jpe?g|webp)(?:\\?|$)/i.test(asset.href ?? '')),
+    && (/^image\//i.test(asset.type ?? '') || /\.(png|jpe?g|webp)(?:\?|$)/i.test(asset.href ?? '')),
   );
   assert.ok(previewEntry?.[1]?.href, `${studyId}: official GFM STAC scene has no rendered preview asset; asset keys=${Object.keys(gfmItem.assets ?? {}).join(', ')}`);
   const previewResponse = await fetch(previewEntry[1].href);
   assert.equal(previewResponse.status, 200, `${studyId}: official GFM rendered preview download failed`);
-  assert.ok(/image\\/(png|jpeg|webp)/i.test(previewType), `${studyId}: GFM preview is not an image; content-type=${previewType}`);
-  assert.ok(/image\\/(png|jpeg|webp)/i.test(previewType), `${studyId}: GFM preview is not an image; content-type=${previewType}`);
-  const previewBuffer = Buffer.from(await previewResponse.arrayBuffer());
+  const previewType = (previewResponse.headers.get('content-type') ?? '').toLowerCase();
+  assert.ok(/image\/(png|jpeg|webp)/i.test(previewType), `${studyId}: GFM preview is not an image; content-type=${previewType}`);
   assert.ok(previewBuffer.length > 1000, `${studyId}: GFM rendered preview is unexpectedly small`);
   const previewStats = await page.evaluate(async (base64, mimeType) => {
     const binary = atob(base64);
