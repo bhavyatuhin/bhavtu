@@ -93,8 +93,20 @@ async function verifyMapLayers(studyId) {
   const layerRow = (name) => page.locator('.layers label').filter({ hasText: name }).first();
   const waitForLoaded = async (name) => {
     const row = layerRow(name);
-    await row.getByText(/Loaded · [1-9][0-9,]* features/).waitFor({ state: 'visible', timeout: 180_000 });
-    return row.getByText(/Loaded · [1-9][0-9,]* features/).textContent();
+    await page.waitForFunction((layerName) => {
+      const match = Array.from(document.querySelectorAll('.layers label'))
+        .find((item) => item.textContent?.includes(layerName));
+      const text = match?.textContent ?? '';
+      return /Loaded · [1-9][0-9,]* features/.test(text) || /\\bError\\b/.test(text);
+    }, name, { timeout: 60_000 }).catch(async (error) => {
+      const status = await row.textContent();
+      const title = await row.getAttribute('title');
+      const selectedStudy = await page.getByLabel('Study region').inputValue();
+      throw new Error(`${studyId}: ${name} did not load for selected study ${selectedStudy}; row=${status}; detail=${title}; ${error.message}`);
+    });
+    const status = await row.textContent();
+    assert.match(status ?? '', /Loaded · [1-9][0-9,]* features/, `${studyId}: ${name} failed to load: ${status}; detail=${await row.getAttribute('title')}`);
+    return status;
   };
 
   await waitForLoaded('Study-area boundary');
