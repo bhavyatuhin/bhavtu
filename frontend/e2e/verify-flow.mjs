@@ -144,12 +144,17 @@ async function openOperations(studyId) {
   await interventionPanel.getByText('Proposed alternative connection').waitFor({ state: 'visible' });
   await interventionPanel.getByText(/Stress-test access-loss (?:reduction|increase)/).waitFor({ state: 'visible' });
   const jumpLinks = workspace.locator('.network-jump-nav a');
-  assert.equal(await jumpLinks.count(), 6, `${studyId}: expected six section shortcuts`);
+  assert.equal(await jumpLinks.count(), 7, `${studyId}: expected seven section shortcuts`);
   const jumpTargets = await jumpLinks.evaluateAll((links) => links.map((link) => {
     const id = (link.getAttribute('href') || '').slice(1);
     return { id, exists: Boolean(id && document.getElementById(id)) };
   }));
   assert.ok(jumpTargets.every((target) => target.exists), `${studyId}: a section shortcut points to a missing target: ${JSON.stringify(jumpTargets)}`);
+  assert.deepEqual(
+    jumpTargets.map((target) => target.id).sort(),
+    ['evidence-audit', 'hazard-screening', 'intervention-screening', 'network-scenario-controls', 'operations-workflow', 'road-criticality', 'route-analysis'].sort(),
+    `${studyId}: navigation shortcuts do not cover the required analysis sections`,
+  );
 
 
   const matrixRows = workspace.locator('.network-matrix tbody tr');
