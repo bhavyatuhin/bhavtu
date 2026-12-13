@@ -930,6 +930,8 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
         <a href="#hazard-screening">Hazard screening</a>
         <a href="#intervention-screening">Intervention screening</a>
         <a href="#network-scenario-controls">Disruption scenarios</a>
+        <a href="#evidence-audit">Evidence audit</a>
+        <a href="#route-analysis">Route comparison</a>
         <a href="#operations-workflow">Operational workflow</a>
       </nav>
       {loading && <div className="network-empty">Loading roads, facilities and terrain-derived exposure candidates…</div>}
@@ -1023,8 +1025,8 @@ export default function NetworkAnalysis({ studyId, studyName }: Props) {
           <p className="network-method">Source: {populationMetrics.population_source}. Population is modelled and boundary-weighted, not a census count. Distances are network distances, not travel times; this precomputed closure is hypothetical, not an observed flood impact.</p>
         </article>}
         <div id="intervention-screening"><CriticalityPanel studyId={studyId} onSelectLink={applyCriticalityLink} /></div>
-        <EvidenceValidationPanel studyId={studyId} />
-        <div className="network-route-grid">
+        <div id="evidence-audit"><EvidenceValidationPanel studyId={studyId} /></div>
+        <div id="route-analysis" className="network-route-grid">
           <article className="network-card">
             <div className="network-card-title"><div><span>ROUTE COMPARISON</span><h3>Baseline vs disrupted access</h3></div><select aria-label="Facility destination" value={selected?.id ?? ''} onChange={(event) => setSelectedFacility(event.target.value)}>{facilities.map((facility) => <option key={facility.id} value={facility.id}>{facility.name}</option>)}</select></div>
             {selected && <div className="network-route-stats">
