@@ -211,7 +211,7 @@ async function verifyMapLayers(studyId) {
   assert.ok(/image\/(png|jpeg|webp)/i.test(previewType), `${studyId}: GFM preview is not an image; content-type=${previewType}`);
   const previewBuffer = Buffer.from(await previewResponse.arrayBuffer());
   assert.ok(previewBuffer.length > 1000, `${studyId}: GFM rendered preview is unexpectedly small`);
-  const previewStats = await page.evaluate(async (base64, mimeType) => {
+  const previewStats = await page.evaluate(async ({ base64, mimeType }) => {
     const binary = atob(base64);
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     const bitmap = await createImageBitmap(new Blob([bytes], { type: mimeType }));
@@ -225,7 +225,7 @@ async function verifyMapLayers(studyId) {
     let visiblePixels = 0;
     for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 0) visiblePixels += 1;
     return { width: bitmap.width, height: bitmap.height, visiblePixels, pixelCount: bitmap.width * bitmap.height };
-  }, previewBuffer.toString('base64'), previewType.split(';')[0]);
+  }, { base64: previewBuffer.toString('base64'), mimeType: previewType.split(';')[0] });
   assert.ok(previewStats.visiblePixels > 0, `${studyId}: official GFM rendered preview is fully transparent`);
 
   console.log(`GFM_SOURCE_IMAGE ${studyId}: item=${gfmItem.id}; asset=${previewEntry[0]}; URL=${previewEntry[1].href}; size=${previewBuffer.length}; visiblePixels=${previewStats.visiblePixels}/${previewStats.pixelCount}; floodedPixels=${gfmItem.properties.flooded_pixels}; anomaly=${gfmItem.properties.anomaly_detected}; eventWindowMatch=${eventWindowMatch}`);
