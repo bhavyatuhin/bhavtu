@@ -124,6 +124,16 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
     [samples, sensorAvailable, staleInput, corruptInput, thresholdsValid, watchThreshold, warningThreshold],
   );
   const lastReading = samples.length ? samples[samples.length - 1] : null;
+  const recentSampleCount = samples.slice(-5).length;
+  const sampleReadiness = !sensorAvailable
+    ? "Demo feed unavailable · restore it before adding samples."
+    : !thresholdsValid
+      ? "Thresholds are invalid · warning must exceed watch."
+      : staleInput || corruptInput
+        ? "Latest sample is invalid · add a fresh synthetic sample."
+        : recentSampleCount < 3
+          ? `Add ${3 - recentSampleCount} more valid synthetic sample${3 - recentSampleCount === 1 ? "" : "s"} to reach the 3-of-5 minimum.`
+          : "Minimum met · the last five include at least three synthetic samples.";
   function clearScenarioResult() {
     setServerResult(null);
     setServerError(null);
@@ -357,7 +367,8 @@ export default function OperationsPrototype({ studyName, isBhayli, apiBase = "",
           <button className="ops-secondary" type="button" onClick={toggleSensor}>{sensorAvailable ? "Simulate feed outage" : "Restore demo feed"}</button>
           <button className="ops-secondary" type="button" onClick={simulateStaleInput} disabled={!sensorAvailable || samples.length === 0 || staleInput}>{staleInput ? "Stale input · add a fresh sample" : "Simulate stale reading"}</button>
           <button className="ops-secondary" type="button" onClick={simulateCorruptPayload} disabled={!sensorAvailable || samples.length === 0 || corruptInput}>Simulate corrupt payload</button>
-          <div className="ops-sample-meta"><span>Samples in rolling window</span><strong>{samples.slice(-5).length} / 5</strong></div>
+          <div className="ops-sample-meta"><span>Samples in rolling window</span><strong>{recentSampleCount} / 5</strong></div>
+          <p className="ops-muted" role="status">{sampleReadiness}</p>
         </article>
 
         <article className="ops-card">
