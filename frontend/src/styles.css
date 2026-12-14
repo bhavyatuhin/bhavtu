@@ -2654,3 +2654,194 @@ input.select {
 .mini-status { flex: 0 0 auto; padding: 3px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-dim); font: 9px var(--font-data); }
 .mini-status.ready { color: #8ed5b4; border-color: rgba(92, 190, 140, .35); }
 .mini-status.error { color: #f0a0a0; border-color: rgba(230, 100, 100, .35); }
+
+
+/* ==========================================================================
+   BHAVTU mobile layout hardening
+   Keep all four app rows explicit so the founders footer and status bar
+   remain in the viewport on narrow screens.
+   ========================================================================== */
+@media (max-width: 860px) {
+  html,
+  body,
+  #root {
+    min-width: 0;
+    min-height: 100%;
+  }
+
+  .app {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    grid-template-rows: auto minmax(0, 1fr) auto var(--bar-h);
+  }
+
+  .topbar {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .brand {
+    min-width: 0;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .brand > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .topbar-end {
+    min-width: 0;
+    justify-self: end;
+  }
+
+  .tabs {
+    min-width: 0;
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+
+  .workspace,
+  .stage {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .stage-head {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .stage-title {
+    font-size: clamp(16px, 4vw, 19px);
+    overflow-wrap: anywhere;
+  }
+
+  .stage-sub {
+    max-width: 72vw;
+    line-height: 1.4;
+  }
+
+  .founders-footer {
+    min-width: 0;
+    padding: 9px 12px;
+  }
+
+  .founders-inner {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .founders-kicker,
+  .founders-title,
+  .founders-contacts {
+    grid-column: 1;
+    grid-row: auto;
+    min-width: 0;
+  }
+
+  .founders-title {
+    font-size: 12px;
+  }
+
+  .founders-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 14px;
+  }
+
+  .founders-contacts a {
+    min-width: 0;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .statusbar {
+    min-width: 0;
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+
+  .statusbar > :first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding-inline: 9px;
+  }
+
+  .brand {
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .stage-head {
+    align-items: flex-start;
+  }
+
+  .stage-sub {
+    max-width: 88vw;
+    font-size: 11px;
+  }
+
+  .founders-kicker {
+    font-size: 9px;
+  }
+
+  .founders-contacts {
+    gap: 3px 10px;
+  }
+
+  .founders-contacts a {
+    font-size: 9px;
+  }
+
+  .statusbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .statusbar > :nth-child(2) {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar {
+    padding-inline: 7px;
+  }
+
+  .tab {
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+
+  .founders-footer {
+    padding-inline: 9px;
+  }
+
+  .founders-contacts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
