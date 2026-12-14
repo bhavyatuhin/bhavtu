@@ -2845,3 +2845,149 @@ input.select {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ==========================================================================
+   BHAVTU phone usability: reachable layer drawers and a balanced map viewport
+   ========================================================================== */
+@media (max-width: 700px) {
+  :root {
+    --panel-w: min(88vw, 360px);
+  }
+
+  .stage {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .map-view {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .map-frame {
+    flex: 0 0 auto;
+    height: clamp(260px, 48dvh, 430px);
+    min-height: 260px;
+  }
+
+  .map-controls {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    max-width: none;
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .map-controls .field {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .map-controls .select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+  }
+
+  .panel {
+    top: 0;
+    bottom: 0;
+    width: var(--panel-w);
+    max-width: calc(100vw - 12px);
+    overflow: hidden;
+  }
+
+  .panel-left {
+    left: 0;
+    right: auto;
+  }
+
+  .panel-right {
+    right: 0;
+    left: auto;
+  }
+
+  .panel-inner {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .panel-body {
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+
+  .layer {
+    min-height: 44px;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 9px 7px;
+    touch-action: manipulation;
+  }
+
+  .check {
+    width: 18px;
+    height: 18px;
+  }
+
+  .layer input:checked + .check::after {
+    left: 6px;
+    top: 1px;
+    width: 4px;
+    height: 9px;
+  }
+
+  .layer-name {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+
+  .layer .tag {
+    font-size: 9px;
+  }
+
+  .stage-head {
+    position: relative;
+    z-index: 1;
+  }
+
+  .readout {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: none;
+    gap: 6px 12px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .map-frame {
+    height: 44dvh;
+    min-height: 240px;
+  }
+
+  .panel-head {
+    padding-inline: 12px 8px;
+  }
+
+  .panel-body {
+    padding-inline: 11px;
+  }
+
+  .layer {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+
+  .layer .tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
